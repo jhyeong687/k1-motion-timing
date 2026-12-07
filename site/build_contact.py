@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 RESULTS=ROOT/"results/contact"
 ASSETS=ROOT/"docs/assets"
 R="rejoin_1500"
+REPORT_NAME="Contact-Timing-Under-Pushes.pdf"
+REPORT_URL=REPORT_NAME+"?v=attitude-final"
 
 
 def signed(value):
@@ -130,7 +132,7 @@ def shadow_section(result):
 
 def build():
     source=RESULTS/"summary.json"
-    report=ROOT/"docs/Contact-Timing-Under-Pushes.pdf"
+    report=ROOT/"docs"/REPORT_NAME
     if not source.is_file() or not (RESULTS/"replays.json").is_file():
         return ""
     result=json.loads(source.read_text())
@@ -223,7 +225,7 @@ def build():
   {attitude_section(result)}
   {shadow_section(result)}
   <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
-  <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf?v=attitude-final" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li>{assets}</ul></details>
+  <ul class="downloads"><li><a href="{REPORT_URL}" download="{REPORT_NAME}">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li>{assets}</ul></details>
 </section>
 """
 
