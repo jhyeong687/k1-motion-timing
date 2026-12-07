@@ -1,0 +1,65 @@
+{
+  "seed": 2026120785,
+  "scenes": 4,
+  "doses_m_s": [
+    1.3,
+    1.7
+  ],
+  "directions_deg": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "controls": [
+    [
+      0,
+      0
+    ],
+    [
+      60,
+      -40
+    ],
+    [
+      60,
+      40
+    ],
+    [
+      80,
+      40
+    ]
+  ],
+  "candidates": [
+    "jumpjack",
+    "high5",
+    "wave",
+    "library-0",
+    "library-1",
+    "library-2",
+    "library-3",
+    "library-4",
+    "library-5",
+    "library-6",
+    "library-7",
+    "library-8"
+  ],
+  "eligible_motions": 6,
+  "motions_seen_in_development": [
+    "walk",
+    "dance"
+  ],
+  "clean_terminal_gate": "All four unpushed scenes complete without trunk fall and end on the reference",
+  "sample": "three equally spaced duration anchors plus up to three persistent contact events",
+  "upstream_sha": "ad3be4df7d0841c30d2cb1e26d2a60262ce43b6d",
+  "source_sha256": "9528cbcc9a6267ca189a15a03af6251c76c3ad0d4d6af04b9c10321213f184d5",
+  "contract_sha256": "0634cd0e9a8e93a56aa5aaa8d4a17032b7012d21449e7c7f4d62f6e4dd05dadf",
+  "onnx_sha256": "fbbcf33a3fbcc939a5765161947f390b7911800011ca535ab896acf9f40e12a3",
+  "motion_library_sha256": "fa36ece31f99c56f218e51d0db54def318fae163f05c4b66eb7b41649336ef5e",
+  "motion_files_sha256": {
+    "dance": "934309f9357dbb833b7d68411c6c41fd6e31e14d792d5eca43952a9c5f28f784",
+    "walk": "09061b8fa0df9e99daaf857293b32cfa8d2faa68631ff20ed0fdde0683e80884",
+    "jumpjack": "5349a1acc3b2f8cf06d89ae6080dc957591a512223cbc43132d5ab7a4d1f89ef",
+    "high5": "ef666262b8cccfd5279ce07b84eba9684e39ba2ca1a1cd1e2b55715a0394cf44",
+    "wave": "cb23fb229ca49116462624a8164d1755eff1c2e57dce75dfd896a1c24113bc93"
+  }
+}
