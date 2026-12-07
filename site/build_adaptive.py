@@ -105,7 +105,7 @@ def section(result,demos,values):
                f"같은 센서 검출 시점에서 {KO[k['fixed']]} 규칙은 {values['FixedCount']}개, "
                f"기준 박자는 {values['KeepCount']}개 조건에서 복귀했다.")
     gate=('사전에 고정한 성공 기준을 충족했다.' if result['passed'] else
-          '사전에 고정한 성공 기준을 모두 충족하지 못했다.')
+          '사전에 고정한 복귀율 기준에 미달했다.')
     rows=[]
     for name in POLICIES:
         cells=[]
@@ -126,7 +126,7 @@ def section(result,demos,values):
                   for key,passed in result['gate'].items())
     vals=dict(ADAPTIVE_SUMMARY=statement,ADAPTIVE_GATE=gate,ADAPTIVE_ROWS=''.join(rows),
               ADAPTIVE_CHECKS=gates,
-              ADAPTIVE_ALARMS=f"외란 {n:,}개 중 낙상 전에 정확한 순서로 감지한 것은 {values['AlarmCount']}개였다. "
+              ADAPTIVE_ALARMS=f"Dance2 외란 {n:,}개 중 {values['AlarmCount']}개를 외란 발생 뒤 낙상 기록 전에 감지했다. "
                               f"검출 지연의 중앙값은 {values['AlarmMedian']} ms, 90번째 백분위수는 {values['AlarmNinety']} ms였다. "
                               f"외란 없는 Dance2 장면 {values['ShamN']}개 중 {values['ShamCount']}개에서 경보가 발생했고, "
                               f"센서 선택기는 그중 {values['ShamChanges']}개에서 실제로 박자를 바꿨다.",
