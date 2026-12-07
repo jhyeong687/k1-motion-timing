@@ -1,0 +1,137 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[no-math]{fontspec}
+\usepackage{times}
+\usepackage[numbers]{natbib}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+\IfFontExistsTF{Apple SD Gothic Neo}{\newfontfamily\koreanauthor{Apple SD Gothic Neo}}{\newfontfamily\koreanauthor{Noto Sans CJK KR}}
+\input{results}
+\title{Reference Timing Under Pushes:\\Same-State Evaluation of Two K1 Motion Trackers}
+\author{\authorblockN{Lee Jin Hyeong (\koreanauthor{이진형})}}
+\hypersetup{pdftitle={Reference Timing Under Pushes},pdfauthor={Lee Jin Hyeong}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A perturbation benchmark can label a rollout successful while a fall is still developing or while the robot remains off-reference. We evaluate a transient reference-clock displacement on two frozen ROBOTIS K1 motion trackers in MuJoCo. Matched branches start from the same simulation and controller state, vary reference timing by $\pm 40$~ms, and include a no-push control. Across \TotalRuns{} rollouts, we use Dance1 to map vulnerability and calibrate sample size, and Dance2 to evaluate a fixed decision rule. On Dance2 the 40~ms delay changes acute fall risk by $\AcuteEffect$ percentage points (95\% scene-bootstrap interval $[\AcuteInterval]$), below the prespecified 8-point improvement target. The same contrast increases full-clip fall risk by $\FullEffect$ points ($[\FullInterval]$) and changes terminal rejoin by $\RejoinEffect$ points ($[\RejoinInterval]$). These outcomes establish an evaluation-horizon reversal on the tested Dance2 policy and show the value of scoring rejoin separately from survival.
+\end{abstract}
+
+\section{Introduction}
+A whole-body tracker is expected to preserve the intended motion after a disturbance. In a dynamic clip, a brief loss of balance can unfold across several reference poses. A fall may become evident only after a short test ends. A rollout may also stay upright by departing from the intended motion. These possibilities lead to distinct measurements for fall onset, survival through the remaining clip, and reference rejoin.
+
+We ask whether a small, temporary displacement of reference time is enough to improve push recovery in a pretrained humanoid tracker. A reference delay can give a robot more time to establish support. It can also place an upcoming target out of step with the body state. We isolate the clock by branching from the exact same nominal state and holding the policy weights fixed. The simulator supplies the push onset to the intervention. This design estimates the effect of timing under controlled disturbances with two public policy--clip pairs.
+
+Our contributions are an onset-by-direction perturbation map for the public K1 Dance1 tracker, a locked evaluation of a reference clock delay on Dance2, and matched full-clip outcomes and replay code. In the held-out evaluation, fewer acute falls coincide with more late falls and fewer terminal rejoins. An individual replay can demonstrate recovery even when the grid-average result is adverse.
+
+\section{Related Work}
+Phase adaptation has a long history in humanoid locomotion. Nakanishi et al.~\cite{nakanishi} used feedback to reset the phase of a rhythmic gait. AdaMimic learns a speed adapter with low-level action refinement for adaptive reference tracking~\cite{adamimic}. ILA learns to modify the reference at the interface to a pretrained tracker from observation history~\cite{ila}. Our open-loop, event-triggered displacement has a smaller scope and makes a controlled comparison possible without training an additional policy.
+
+Contact-UAN identifies the importance of contact-consistent state initialization when replay is used to learn actuator residuals~\cite{contactuan}. Our same-state branch controls initialization within each simulation comparison. Hardware discrepancy and protective falling are separate questions. We measure trunk contact and motion fidelity under the simulator settings described below.
+
+\section{Experimental Design}
+\subsection{Pinned tracker and same-state branches}
+We use the K1 Rev.2 MuJoCo model~\cite{mujoco} and the public Dance1 and Dance2 policies from ROBOTIS~\cite{robotis}. Each clip has its own exported network. The policy receives the joint reference, reference joint velocity, a torso orientation error representation, IMU angular velocity, joint state and the previous action. We run ONNX Runtime on CPU at 50~Hz and step MuJoCo at 2~ms in the primary grid. The action targets joint position through the supplied gains and actuator force limits.
+
+For each scene, we play the clip from its initial reference pose with an independent floor/sole friction draw from $[0.8,1.2]$ and roll and pitch offsets from $[-1^\circ,1^\circ]$. The measured active sole contact friction agrees with the configured value when observed. A checkpoint is eligible if the nominal rollout has registered no fall before onset. The saved state includes MuJoCo integration and solver warm-start fields, previous action, and the histories required for delayed sensor or actuation branches. The equality of uninterrupted and restored trajectories is checked with matching numerical inputs. All scheduled states were eligible.
+
+\subsection{Force pulse and clock displacement}
+At checkpoint $t_0$, we apply a horizontal force to the torso body with direction defined relative to the pre-push pelvis IMU yaw. If $j$ is the mass-normalized impulse, $m$ is the simulated mass, and $T$ is the pulse duration, the force magnitude is $mj/T$. The primary pulse is rectangular and lasts $T=100$~ms. The confirmation grid spans four directions (forward, left, backward and right) and $j\in\{1.30,1.50,1.70\}$~m/s, corresponding to approximately 488--638~N. The sham uses the same checkpoint and timing arm with zero force. No additional random variables differ within the pair.
+
+Let $u=t-t_0$ and $g(u)$ rise from zero to one over 160~ms using a half cosine, hold for 160~ms, and return to zero with another half cosine over 160~ms. With $\delta\in\{-0.04,0,+0.04\}$ seconds, the policy receives reference position via
+\begin{equation}
+   t_{\mathrm{ref}}(t;\delta)=t+\delta g(u),\quad
+   \dot q_{\mathrm{target}}=\dot q_{\mathrm{ref}}(t_{\mathrm{ref}})\,[1+\delta g'(u)].
+   \label{eq:clock}
+\end{equation}
+Positions use linear interpolation and rotations use shortest-path quaternion interpolation. The clock returns exactly to the original timeline at 480~ms. Every outcome uses the original clip time to evaluate fidelity.
+
+\subsection{Fall and motion fidelity}
+A fall is recorded at the first physics substep when floor contact on pelvis, torso or head reaches 10~N in at least 20~ms of the trailing 100~ms. We use the largest eligible contact-point normal at each substep. Acute falls occur at $u\leq1.20$~s and late falls occur after that cutoff. We simulate to the end of the clip even after a fall. In the confirmation grid, follow-up ranges from 1.40 to 5.36~s and is identical across branches of each comparison.
+
+A rejoin dwell requires joint-angle RMS error $\leq 0.20$~rad and torso angular distance $\leq15^\circ$ for 200~ms after the clock is fully restored. Terminal rejoin additionally requires no fall in the rollout and acceptable error throughout the final dwell. These criteria give four disjoint outcomes: acute fall, late fall, no fall without terminal rejoin, and terminal rejoin. Sham fidelity is the rollout-wide RMS joint error in degrees after the checkpoint.
+
+\subsection{Stages and inference}
+Dance1 development sweeps 40 onsets (0.60--4.50~s), six scene draws and five impulse levels (0.50--2.10~m/s) using the original clock. Dance1 calibration runs all three offsets at 24 onsets (0.60--4.56~s) using the confirmation doses, directions and six scene draws. The calibration scene-level standard deviation was \CampSD{}~pp. A normal approximation targeted 80\% power at an 8~pp acute difference and selected the smallest allowed confirmation size from $\{12,24,48\}$. We saved the resulting lock with \Scenes{} independent Dance2 scenes, code and asset hashes, and the calibration-data hash before opening the Dance2 perturbation outcomes.
+
+For binary outcome $Y$, force condition $p$, scene $s$, checkpoint $t$ and clock offset $\delta$, the effect subtracts the corresponding sham difference:
+\begin{align}
+  d_{s,t,p}(\delta) ={}& [Y_{s,t,p}(\delta)-Y_{s,t,p}(0)] \nonumber\\
+   &-[Y_{s,t,0}(\delta)-Y_{s,t,0}(0)]. \label{eq:contrast}
+\end{align}
+We average over the fixed onset, direction and dose grid within scene, then over scenes. Confidence intervals use 12,000 percentile-bootstrap replicates of the scene means, preserving all paired branches. These intervals quantify uncertainty over the sampled scene distribution at fixed onsets, assets and doses. A 40~ms delay passes the locked rule when its acute estimate is at most $-8$~pp, the two-sided 95\% upper confidence endpoint is below zero, and the one-sided 95\% upper bound on the mean paired increase in sham joint RMS error is at most $2^\circ$. Remaining comparisons are secondary and descriptive.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{figures/development-map.pdf}
+ \caption{Dance1 development. Each cell summarizes the six scene draws at fixed onset, impulse and direction. Forward and lateral directions are defined at the saved checkpoint.}
+ \label{fig:map}
+\end{figure}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.95\textwidth]{figures/confirmation.pdf}
+ \caption{Dance2 confirmation. (A) Outcome proportions for 3,456 pushes per clock arm. (B) Sham-adjusted paired changes with scene-bootstrap 95\% intervals. Any fall includes acute and late falls. A negative change in terminal rejoin means fewer recoveries.}
+ \label{fig:results}
+\end{figure*}
+
+\section{Results}
+\subsection{Dance1 onset maps and the initial diagnostic}
+The original-clock sweep records 1,736 acute falls and 782 late falls across 4,800 pushes. At 1.70~m/s leftward, 0/6 trials fall acutely at clip time 1.30~s, 6/6 at 1.40~s, and 0/6 at 1.60~s (Fig.~\ref{fig:map}). In an illustrative Dance1 trial, a 560~N lateral pulse at clip time 1.32~s induces original-clock trunk contact at $+0.934$~s at a 2~ms physics step. The delayed branch rejoins at 2~ms and records a late fall at $+2.153$~s at 1~ms (Fig.~\ref{fig:pilot}). This example motivates scoring later outcomes and checking solver settings explicitly.
+
+\subsection{The Dance2 result reverses with the evaluation horizon}
+Dance2 contains \PushRuns{} pushed branches and 864 sham branches. The delay estimate for acute falls is $\AcuteEffect$~pp ($[\AcuteInterval]$), below the required magnitude of 8~pp. All sham branches record terminal rejoin and zero falls. The delay increases sham RMS error by $\ShamMean^\circ$ on average (one-sided 95\% upper bound $\ShamUpper^\circ$), within the specified tolerance. The combined decision rule therefore fails on acute improvement magnitude.
+
+Across all pushed arms, \LateRuns{} branches fall after the acute window. Relative to the original clock, delay changes late fall risk by $\LateEffect$~pp ($[\LateInterval]$), full-clip fall risk by $\FullEffect$~pp ($[\FullInterval]$), and terminal rejoin by $\RejoinEffect$~pp ($[\RejoinInterval]$). There are \AcuteToLate{} paired switches from acute to late fall and \LateToAcute{} switches in the other direction. Counts and paired effects in Table~\ref{tab:outcomes} and Fig.~\ref{fig:results} describe different aspects of the same comparisons. The 40~ms advance shows $\AdvanceAcute$~pp for acute falls and $\AdvanceFull$~pp for full-clip falls ($[\AdvanceFullInterval]$).
+
+\begin{table*}[t]
+ \centering
+ \caption{Dance2 pushed branches and their mutually exclusive outcomes. The sham results are reported separately in the text.}
+ \begin{tabular}{lrrrrr}
+ \toprule
+ Clock arm & Pushes & Acute fall & Late fall & No fall, no rejoin & Terminal rejoin \\
+ \midrule
+ \OutcomeRows
+ \bottomrule
+ \end{tabular}
+ \label{tab:outcomes}
+\end{table*}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.90\textwidth]{figures/pilot.pdf}
+ \caption{Exploratory Dance1 diagnostic. The 100~ms pulse begins at zero, the vertical dotted line marks the acute cutoff, and circles mark first qualifying trunk contact. The horizontal dotted line is the joint-error threshold, one of two requirements for rejoin.}
+ \label{fig:pilot}
+\end{figure*}
+
+\subsection{Directions and computation}
+Directional delay effects for acute falls range from $\BackEffect$~pp for backward pushes and $\LeftEffect$~pp for leftward pushes to $\RightEffect$~pp for rightward pushes and $\FrontEffect$~pp for forward pushes. These breakdowns describe a fixed grid and serve as hypotheses for future directional evaluation.
+
+The sensitivity subset fixes four scenes, four onsets each, and 1.50~m/s. Its nominal acute effect is $\MatchedSubset$~pp, compared with $\StepOne$~pp at 1~ms and $\StepHalf$~pp at 0.5~ms (Fig.~\ref{fig:sensitivity}). Adding a single 20~ms action delay changes the subset estimate to $\DelayedCommand$~pp. Because this subset differs from the primary grid, we compare each variant with the matched nominal subset. Four scene draws limit precision. The protocol also tests shorter and longer pulses with equal impulse, fewer solver iterations, lower friction, and a one-tick sensor delay.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.88\textwidth]{figures/sensitivity.pdf}
+ \caption{Dance2 sensitivity on the same four scenes, four onsets and 1.50~m/s dose. Each row changes one setting. The matched nominal row restricts the confirmation data to that same grid.}
+ \label{fig:sensitivity}
+\end{figure*}
+
+\section{Limitations and Conclusion}
+These findings are conditional on two public K1 policies, their individual reference clips, the selected disturbance grid, and the MuJoCo configuration. The shift is driven by a simulator-supplied onset. Online detection, reference selection from live proprioception, and physical robot transfer would require separate evaluation. All branches follow the rest of their clip, which yields shorter observation windows at later onsets. A terminal dwell is a finite-clip outcome. This assessment leaves longer-term stability and hardware behavior open.
+
+On the Dance2 grid, an acute endpoint alone would favor a 40~ms delay. Full-clip tracking shows more falls and fewer terminal rejoins. Evaluating the complete motion and publishing paired failure trajectories provide a more informative diagnostic for future timing policies.
+
+\subsection{Reproducibility}
+The four simulation stages took \PhaseMinutes{} minutes in aggregate on an Apple M5 Pro (24~GB, eight workers). MuJoCo 3.3.7 and ONNX Runtime 1.32.0 ran on CPU. Code, protocol lock, trial tables, configuration checks and replays are available on the \href{https://jhyeong687.github.io/k1-motion-timing/}{project page} and in the \href{https://github.com/jhyeong687/k1-motion-timing}{repository}. This is an independent simulation research report formatted with the RSS author template.
+
+\begin{thebibliography}{10}
+\bibitem{nakanishi} J. Nakanishi, J. Morimoto, G. Endo, G. Cheng, S. Schaal, and M. Kawato. Learning from demonstration and adaptation of biped locomotion. \emph{Robotics and Autonomous Systems}, 47(2--3):79--91, 2004. \href{https://www.sciencedirect.com/science/article/abs/pii/S0921889004000399}{Article}.
+\bibitem{adamimic} T. Huang et al. Towards adaptable humanoid control via adaptive motion tracking. \emph{arXiv:2510.14454}, 2025. \href{https://arxiv.org/abs/2510.14454}{Preprint}.
+\bibitem{ila} Z. Cai, Z. Yan, J. Zhu, Y. Li, and H. Xiong. ILA: A transferable interface-level adapter for compliant humanoid motion tracking. \emph{arXiv:2611.14985}, 2026. \href{https://arxiv.org/abs/2611.14985}{Preprint}.
+\bibitem{contactuan} N. Fey, K. Nguyen, Y. Prabhu, G. B. Margolis, and P. Agrawal. Contact-UAN: Unsupervised actuator networks as a residual world model for humanoid control. CoRL, 2026. \href{https://contact-uan.csail.mit.edu/static/contact-uan.pdf}{Paper}.
+\bibitem{mujoco} E. Todorov, T. Erez, and Y. Tassa. MuJoCo: A physics engine for model-based control. In \emph{IEEE/RSJ IROS}, pp. 5026--5033, 2012. \href{https://doi.org/10.1109/IROS.2012.6386109}{DOI}.
+\bibitem{robotis} ROBOTIS. Open Humanoid AI Sapiens. \href{https://github.com/ROBOTIS-GIT/ai_sapiens/tree/30631037c58b9bfdb20044bfb5670f1c754c600e}{Pinned repository revision}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,53 @@
+[
+  {
+    "physics_step_ms": 2.0,
+    "offset_ms": -40,
+    "horizon_s": 4.66,
+    "acute_fall": false,
+    "late_fall": false,
+    "full_fall": false,
+    "first_fall_s": null,
+    "first_rejoin_s": 2.42,
+    "terminal_rejoin": true,
+    "stable_unrejoined": false,
+    "tracking_rmse_deg": 11.462658048868326,
+    "min_pelvis_m": 0.6169658060014214,
+    "peak_trunk_contact_n": 0.0,
+    "trunk_contact_dwell_s": 0.0,
+    "torque_limit_tick_fraction": 0.06837606837606838
+  },
+  {
+    "physics_step_ms": 1.0,
+    "offset_ms": -40,
+    "horizon_s": 4.66,
+    "acute_fall": false,
+    "late_fall": true,
+    "full_fall": true,
+    "first_fall_s": 2.153,
+    "first_rejoin_s": null,
+    "terminal_rejoin": false,
+    "stable_unrejoined": false,
+    "tracking_rmse_deg": 34.257822777212645,
+    "min_pelvis_m": 0.07783390888461594,
+    "peak_trunk_contact_n": 1453.1943565901865,
+    "trunk_contact_dwell_s": 0.891,
+    "torque_limit_tick_fraction": 0.38461538461538464
+  },
+  {
+    "physics_step_ms": 2.0,
+    "offset_ms": 0,
+    "horizon_s": 4.66,
+    "acute_fall": true,
+    "late_fall": false,
+    "full_fall": true,
+    "first_fall_s": 0.934,
+    "first_rejoin_s": null,
+    "terminal_rejoin": false,
+    "stable_unrejoined": false,
+    "tracking_rmse_deg": 36.28771006674395,
+    "min_pelvis_m": 0.1457795728506673,
+    "peak_trunk_contact_n": 2416.94148950942,
+    "trunk_contact_dwell_s": 0.3,
+    "torque_limit_tick_fraction": 0.5128205128205128
+  }
+]

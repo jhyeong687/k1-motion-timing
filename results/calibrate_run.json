@@ -1,0 +1,11 @@
+{
+  "stage": "calibrate",
+  "planned_checkpoints": 144,
+  "eligible_checkpoints": 144,
+  "rows": 5616,
+  "groups": 6,
+  "measured_runtime_s": 85.12,
+  "asset_commit": "30631037c58b9bfdb20044bfb5670f1c754c600e",
+  "mujoco": "3.3.7",
+  "onnxruntime": "1.32.0"
+}

@@ -1,0 +1,11 @@
+{
+  "stage": "confirm",
+  "planned_checkpoints": 288,
+  "eligible_checkpoints": 288,
+  "rows": 11232,
+  "groups": 12,
+  "measured_runtime_s": 166.44,
+  "asset_commit": "30631037c58b9bfdb20044bfb5670f1c754c600e",
+  "mujoco": "3.3.7",
+  "onnxruntime": "1.32.0"
+}

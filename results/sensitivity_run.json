@@ -1,0 +1,11 @@
+{
+  "stage": "sensitivity",
+  "planned_checkpoints": 128,
+  "eligible_checkpoints": 128,
+  "rows": 1920,
+  "groups": 32,
+  "measured_runtime_s": 52.47,
+  "asset_commit": "30631037c58b9bfdb20044bfb5670f1c754c600e",
+  "mujoco": "3.3.7",
+  "onnxruntime": "1.32.0"
+}

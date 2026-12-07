@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A paired intervention study of fall timing and motion rejoin in frozen ROBOTIS K1 whole-body trackers.">
+<title>Reference Timing Under Pushes | K1 Motion Tracking</title>
+<link rel="stylesheet" href="style.css">
+<script src="explorer.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="#top">K1 Motion Timing</a>
+    <nav aria-label="Page sections"><a href="#method">Experiment</a><a href="#results">Results</a><a href="#explore">Explore</a><a href="#reproduce">Reproduce</a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="intro wrap" aria-labelledby="title">
+    <div class="intro-copy">
+      <p class="eyebrow">Humanoid control · simulation study</p>
+      <h1 id="title">Reference Timing Under Pushes</h1>
+      <p class="lede">A same-state intervention study of when a frozen K1 tracker falls, stays upright, or rejoins the intended motion.</p>
+      <p class="author">Lee Jin Hyeong <span lang="ko">(이진형)</span></p>
+      <div class="actions">
+        <a class="button primary" href="paper.pdf">Read the paper</a>
+        <a class="button" href="https://github.com/jhyeong687/k1-motion-timing">Code &amp; data</a>
+      </div>
+    </div>
+    <figure class="lead-media">
+      <video controls muted loop playsinline preload="metadata" poster="assets/holdout-poster.jpg" aria-label="Matched Dance2 simulation replays">
+        <source src="assets/holdout.mp4" type="video/mp4">
+        <track kind="captions" label="English" srclang="en" src="assets/holdout.vtt">
+      </video>
+      <figcaption>@@DEMO_CAPTION@@</figcaption>
+    </figure>
+  </section>
+  <div class="measure-band">
+    <dl class="wrap measure-grid">
+      <div><dt>@@TOTAL@@</dt><dd>systematic rollouts across four stages</dd></div>
+      <div><dt>@@PRIMARY@@</dt><dd>acute fall change with a 40 ms delay</dd></div>
+      <div><dt>@@WHOLE@@</dt><dd>full-clip fall change with a 40 ms delay</dd></div>
+    </dl>
+  </div>
+
+  <section class="wrap section" aria-labelledby="overview">
+    <div class="narrow">
+      <h2 id="overview">Why follow the robot after the push?</h2>
+      <p>Small changes in reference timing can change whether a tracking policy stays upright following a disturbance. A short test can also end while a fall is still developing or while the robot is far from the reference. We restore identical MuJoCo states and apply the same push while varying only the clock supplied to a frozen ROBOTIS K1 tracker.</p>
+      <p>@@VERDICT@@</p>
+      <details><summary lang="ko">한국어 요약</summary><p lang="ko">40ms 지연으로 조기 낙상은 2.89%p 줄었지만 전체 낙상은 2.17%p 늘었습니다. 같은 로봇 상태에서 동일한 외란을 가한 뒤 기준 동작의 시간만 바꿨습니다. 외란 후 1.2초 이내 낙상, 그 이후 낙상, 원래 동작에 다시 합류했는지를 구분해 기록했습니다. 공개 K1 정책을 사용한 MuJoCo 시뮬레이션 연구입니다.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap section" id="method">
+    <div class="section-head">
+      <p class="eyebrow">Experimental design</p><h2>One state, matched branches</h2>
+      <p>Preserve the robot, solver and policy state. Apply a known push, vary the reference clock smoothly, and score against the original timeline.</p>
+    </div>
+    <ol class="protocol">
+      <li><strong>Restore</strong><span>Re-enter the exact MuJoCo state and policy history.</span></li>
+      <li><strong>Push or sham</strong><span>Pair a fixed impulse with a no-push control.</span></li>
+      <li><strong>Displace the clock</strong><span>Delay 40 ms, preserve timing, or advance 40 ms. Return the clock by 480 ms.</span></li>
+      <li><strong>Follow the clip</strong><span>Score acute fall, late fall and terminal rejoin separately.</span></li>
+    </ol>
+    <div class="paired-figures">
+      <figure class="figure">
+        <img loading="lazy" src="assets/pilot.png" alt="Two Dance1 time series for pelvis height and joint error, comparing the original clock and the delayed clock at two simulation step sizes.">
+        <figcaption><strong>Exploratory Dance1 diagnostic.</strong> The dotted line marks the 1.20 s evaluation horizon. Circles mark measured trunk-contact falls.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img loading="lazy" src="assets/development-map.png" alt="Four maps of acute fall fraction by push time, impulse and direction on Dance1.">
+        <figcaption><strong>Directional fall map.</strong> At 1.70 m/s leftward, acute falls go from 0/6 at 1.30 s to 6/6 at 1.40 s and back to 0/6 at 1.60 s.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="results">
+    <div class="section-head">
+      <p class="eyebrow">Held-out Dance2</p><h2>Short-horizon survival and full-clip outcomes</h2>
+      <p>@@CONFIRM_NOTE@@ Across the three timing arms, @@LATECOUNT@@ of @@CONFIRMPUSH@@ pushed branches first fell after 1.20 s.</p>
+    </div>
+    <figure class="figure wide">
+      <img loading="lazy" src="assets/confirmation.png" alt="Stacked Dance2 outcome bars and paired changes for acute falls, any fall, and terminal rejoin.">
+      <figcaption><strong>Confirmation.</strong> Intervals resample scene draws. The fixed timing grid and matched sham branches are held together.</figcaption>
+    </figure>
+    <div class="table-scroll">
+      <table aria-label="Dance2 pushed trials by timing arm">
+        <thead><tr><th scope="col">Reference timing</th><th scope="col">Push trials</th><th scope="col">Acute falls</th><th scope="col">Late falls</th><th scope="col">No fall, no rejoin</th><th scope="col">Terminal rejoin</th></tr></thead>
+        <tbody>@@TABLE@@</tbody>
+      </table>
+    </div>
+    <div class="paired-figures">
+      <figure class="figure">
+        <img loading="lazy" src="assets/sensitivity.png" alt="Paired effects at two shorter integration steps and variations in solver, pulse width, friction and delay.">
+        <figcaption><strong>Sensitivity.</strong> Independent changes to the integrator, solver, force pulse, friction, and sensing or actuation timing on a fixed matched subset.</figcaption>
+      </figure>
+      <figure class="figure">
+        <video controls muted loop playsinline preload="none" poster="assets/pilot-poster.jpg" aria-label="Original pilot replay with different push onset times">
+          <source src="assets/pilot.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="assets/pilot.vtt">
+        </video>
+        <figcaption><strong>Exploratory pilot.</strong> Same force with two different onset times. This pilot uses a sustained pelvis-height threshold. The main study uses trunk contact.</figcaption>
+      </figure>
+    </div>
+    <figure class="figure wide">
+      <video controls muted loop playsinline preload="none" poster="assets/rejoin-poster.jpg" aria-label="Matched Dance2 replay with terminal rejoin">
+        <source src="assets/rejoin.mp4" type="video/mp4">
+        <track kind="captions" label="English" srclang="en" src="assets/rejoin.vtt">
+      </video>
+      <figcaption><strong>Terminal rejoin example.</strong> @@REJOIN_CAPTION@@</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="explore">
+    <div class="section-head"><p class="eyebrow">Outcome explorer</p><h2>Inspect the Dance2 perturbation grid</h2>
+    <p>Choose a timing condition and force direction. Each cell summarizes the observed trials at one onset time and one impulse level.</p></div>
+    <div class="explorer">
+      <div class="controls">
+        <label>Clock offset <select id="clock"><option value="0">Original</option><option value="-40">40 ms delay</option><option value="40">40 ms advance</option></select></label>
+        <label>Direction <select id="direction"><option value="0">Forward</option><option value="90">Left</option><option value="180">Backward</option><option value="270">Right</option></select></label>
+        <label>Outcome <select id="metric"><option value="1">Acute fall</option><option value="2">Late fall</option><option value="4">Terminal rejoin</option></select></label>
+      </div>
+      <p class="small">Impulse / mass (m/s) by push onset (s). Darker cells indicate larger observed fractions.</p>
+      <div class="table-scroll explorer-grid" id="grid"></div>
+      <p id="cell" class="small" aria-live="polite">Select a cell to inspect its outcome counts.</p>
+      <noscript><p>The static figures and CSV report the same outcomes with scripting disabled.</p></noscript>
+    </div>
+  </section>
+
+  <section class="wrap section" id="reproduce">
+    <div class="narrow">
+      <h2>Reproduce the experiment</h2>
+      <p>Download the trial-level tables or use the repository to replay the experiment with the pinned ROBOTIS assets. The analysis lock records source, model and calibration-data hashes. The paper details outcome definitions, paired analysis, and simulation scope.</p>
+      <ul class="asset-links">
+        <li><a href="paper.pdf">RSS-format research report (PDF)</a></li>
+        <li><a href="assets/confirm.csv.gz">Dance2 confirmation data (CSV.GZ)</a></li>
+        <li><a href="assets/sensitivity.csv.gz">Sensitivity data (CSV.GZ)</a></li>
+        <li><a href="https://github.com/jhyeong687/k1-motion-timing">Experiment code and all results</a></li>
+      </ul>
+      <p class="small">K1 models and policy weights are provided by ROBOTIS. This page reports a simulation study of two public trackers and an experimenter-triggered clock intervention. All robot footage on this page is MuJoCo simulation.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Lee Jin Hyeong <span lang="ko">(이진형)</span> · K1 Motion Timing</div></footer>
+</body></html>
