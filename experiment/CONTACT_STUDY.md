@@ -11,6 +11,8 @@ This study pairs interventions within a saved MuJoCo state. It separates the out
 | Frozen detector | contact_sensor_audit.py | Equal-impulse short versus long pulses and synthetic acquisition noise |
 | New detector | contact_alert.py | Original alarm versus causal phase-normalized temporal residual score |
 | Independent detector test | contact_alert_verify.py | Phase-temporal detector versus raw recalibrated and pooled-temporal comparisons |
+| Detector with fixed timing | contact_alert_coupling.py | Exchange detectors while keeping the 40 ms advance |
+| Local reference-phase match | contact_pose_timing.py | Pose and extrapolated pose matching versus fixed timing |
 | Attitude feedback pilot | contact_attitude.py | Bounded torso orientation correction, a clock shift, and the combination |
 | Independent attitude confirmation | contact_attitude_verify.py | Locked combination versus fixed advance and keep, with two timing and dynamics checks |
 | Attitude after causal alarm | contact_attitude_alert.py | Replay with control and detector crossed, including no-push replays |
@@ -29,8 +31,10 @@ python experiment/contact_replays.py
 python experiment/contact_attitude_replays.py
 python site/contact_report_data.py
 (cd paper && tectonic contact.tex)
-cp paper/contact.pdf docs/Contact-Timing-Under-Pushes.pdf
+cp paper/contact.pdf docs/Push-Detection-and-Motion-Recovery-on-K1.pdf
 python site/build.py
 ```
 
 The paired replay videos are illustrative successes and failures. The selecting script checks the original pose trajectory prefix and reproduces the recorded outcomes before rendering.
+
+The same-alarm attitude-only versus advance contrast is a secondary reanalysis of the archived alarm replay outcomes. It uses the same phase detector and resamples clip–scene pairs. It can be regenerated with `contact_analysis.py` without rerunning a simulation.

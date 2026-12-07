@@ -1,130 +1,115 @@
 \documentclass[conference]{IEEEtran}
-\usepackage{times,graphicx,booktabs,amsmath}
+\usepackage{times,graphicx,booktabs,amsmath,caption}
 \usepackage[hidelinks]{hyperref}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
+\captionsetup{font=footnotesize,labelfont=bf}
 \input{contact-results}
-\title{Contact Timing Under Pushes:\\Reference-Clock Interventions on K1 and G1}
+\title{Push Detection and Motion Recovery on K1}
 \author{\IEEEauthorblockN{Lee Jin Hyeong}}
-\hypersetup{pdftitle={Contact Timing Under Pushes},pdfauthor={Lee Jin Hyeong},pdfsubject={Experimental report}}
+\hypersetup{pdftitle={Push Detection and Motion Recovery on K1},pdfauthor={Lee Jin Hyeong},pdfsubject={MuJoCo experimental report}}
+\newcommand{\plate}[3]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}
+  \centering\includegraphics[width=.85\linewidth]{figures/#1.pdf}
+  \captionof{figure}{#2}\label{#3}
+  \end{minipage}\par\smallskip
+}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-A short displacement of a humanoid's reference clock can change whether it rejoins a prescribed motion after a push. We test this around support transitions, under timing and physics variations, and on a second tracker. In \DevN{} matched K1 development conditions, a 40~ms advance at 60~ms changes 1.50~s rejoin by \DevEffect{} percentage points (pp). Time warps that preserve or shift a planned touchdown landmark produce little separation in observed touchdown. Over \JitterN{} scenarios, hindsight improvement over the strongest fixed timing is \NominalHead{}~pp with nominal 60~ms decisions and \JointHead{}~pp when one timing must work across jitter and four physics settings. In \GOneN{} push conditions on six G1 motions, fixed advance and keep each produce \GOneFixed{} rejoin events at 1.50~s. We further find that longer impulses expose detection latency at equal impulse, and that a phase-normalized temporal detector increases within-120~ms detection by \ConfirmGain{}~pp under 240~ms pulses. Coupling it to the same fixed timing action does not yield a corresponding rejoin gain.
+We replay matched MuJoCo states with frozen ROBOTIS K1 trackers to test how push detection affects recovery. Under 240~ms pulses, phase-normalized temporal detection produces \ConfirmPhase{} timely alarms in \ConfirmSlowN{} conditions versus \ConfirmRaw{} for a recalibrated raw score (\ConfirmGain{} percentage points, pp; 95\% interval \ConfirmCI{}). With both detectors triggering the same 40~ms reference advance, rejoin at 1.50~s changes by \CoupSlowDiff{}~pp (\CoupSlowCI{}). A locked clock-plus-attitude controller misses its recovery and fall criteria. In a secondary reanalysis under the same phase detector, replacing advance with a bounded attitude correction changes rejoin by \AttitudeSameAlarm{}~pp (\AttitudeSameAlarmCI{}) and whole-clip falls by \AttitudeSameAlarmFall{}~pp (\AttitudeSameAlarmFallCI{}). A separate G1 test evaluates the scheduled clock action only.
 \end{abstract}
 
-\section{Tracking, intervention, and outcomes}
-Phase resetting, learned time warping, and history-conditioned reference adaptation have been demonstrated for humanoids~\cite{reset,adamimic,ila}. In the previous K1 experimental report, an earlier reference at a sensor alarm improved Dance2 clip-end rejoin, while the learned selector underperformed the strongest frozen comparator. Here we test how much of an improvement survives timing jitter, changed dynamics, and transfer.
+\section{Introduction}
+After a push, a humanoid must regain the original motion and avoid falling through the rest of the clip. In earlier K1 tests a 40~ms delay reduced acute falls by 2.89~pp and increased whole-clip falls by 2.17~pp. A learned timing selector reduced terminal rejoin by 3.30~pp relative to a locked comparator~\cite{archive}. We isolate the detector and the response by changing one at a time in matched runs.
 
-We use public K1 Dance1 and Dance2 ONNX trackers~\cite{k1} and a public ProtoMotions Unitree G1 tracker~\cite{proto}. Each intervention retimes the input reference while retaining frozen policy weights. The 50~Hz simulations branch from a common integration state and controller history. Body-relative pushes act on the torso with impulse normalized by robot mass. G1 receives retimed future-reference inputs and preserves native action feedback. Its candidate motion order was locked and the first six candidates that tracked cleanly in all four scenes were evaluated. This screen does not establish separation from the tracker training corpus.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth,trim=110 4 95 9,clip]{../docs/assets/hero.jpg}
+\caption{ROBOTIS K1 in MuJoCo, 0.44~s after a left push in Dance2. From a common simulation and controller state, each branch delivers the same push. The assigned intervention changes the reference inputs to the frozen tracker.}
+\label{fig:setup}
+\end{figure}
 
-The fixed-horizon measure requires no recorded fall through 1.50~s with original-reference joint RMS $\leq0.20$~rad and torso error $\leq15^\circ$ for the prior 200~ms. Full-clip fall and final rejoin are reported separately. A fall is floor force on the pelvis, torso, or head of at least 10~N for at least 20~ms in a rolling 100~ms window. Intervals resample physical scene draws jointly across the motions that share them. The motions are fixed within each reported comparison.
+\begin{figure*}[!t]
+\centering\includegraphics[width=.96\textwidth]{figures/contact-summary.pdf}
+\caption{The same 240~ms push cohort for detection and recovery. \textbf{A.} Timely first alarms out of \ConfirmSlowN{}. \textbf{B.} The first contrast exchanges detectors with the same advance action. The second is a secondary reanalysis of the alarm replay, comparing attitude-only with advance under a shared detector. Recovery intervals are paired 95\% scene-bootstrap intervals.}
+\label{fig:summary}
+\end{figure*}
 
-\section{Paired experiments}
-\textbf{K1 atlas.} We choose two touchdowns, one liftoff, and three stable reference points per scene from the undisturbed K1 rollout. Each transition is sampled from $-40$ to $+40$~ms. The atlas uses four directions, two impulses (1.30 and 1.70~m/s) and four physical draws per motion. Three decision delays (0, 60, 120~ms) and four offsets ($\pm20$, $\pm40$~ms) share an unchanged baseline.
+\section{Related work}
+Perturbation-dependent phase resetting has been demonstrated in humanoid gait~\cite{reset}. Hierarchical predictive control has combined gait frequency and posture regulation for push recovery~\cite{li}. AdaMimic learns to adapt motion speed and refine actions~\cite{adamimic}. ILA modifies the input reference of frozen trackers using observation history~\cite{ila}. Our contribution is a controlled evaluation of the sensing-to-recovery chain for prescribed motions, with matched tests of the alarm, the ensuing response, and the recovery horizon.
 
-\textbf{Landmark ablation.} A separate cohort receives a push 240~ms before nominal touchdown. The command is decided 40~ms after the push. Both compared advances have the same duration, peak, signed area, velocity bounds, and first 120~ms of the trajectory. A cosine notch cancels the displacement at the nominal contact landmark in one intervention and 160~ms later in the other. The realised floor contact is measured separately.
-
-\textbf{Repeatability.} For a matched scenario $i$, each action $a$ is tested across a set $E$ of decision times and simulator settings. We combine 40, 60 and 80~ms decisions with nominal physics, 1~ms integration, a 120~ms pulse at fixed impulse, and friction reduced by 25\%. For binary rejoin label $Y_{iae}$, let $R_{ia}=\min_{e\in E} Y_{iae}$. The robust hindsight headroom is
+\section{Experimental design}
+\textbf{Simulation and actions.} We use the public K1 Dance1, Dance2 and Squat ONNX trackers~\cite{k1} at 50~Hz. Body-relative pushes act on the torso. Their impulse divided by robot mass is reported in m/s. Each branch starts from the paired integration state and controller history. Fixed advance moves the reference 40~ms forward with a 160~ms ramp, hold, and return (480~ms total). Attitude feedback adjusts reference roll and pitch from the current gravity direction $g$ and gyro $\omega$. Before applying the same envelope, the command is
 \[
-\frac{1}{N}\sum_i \max_a R_{ia} - \max_a\frac{1}{N}\sum_i R_{ia}.
+\delta_{xy}=\operatorname{clip}_{4^\circ}
+\bigl[-0.65(g\times g_r)_{xy}-0.10(\omega-\omega_r)_{xy}\bigr],
 \]
-It compares the best action for each scenario to the best action fixed across scenarios. Both must pass every specified setting.
+where $g_r,\omega_r$ come from the requested reference phase, and clipping caps the vector norm. Attitude-only keeps the joint-position reference and clock unchanged. Combined control also advances the clock.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-atlas.pdf}
-\caption{K1 development atlas and fixed-rule evaluation on G1. Estimates use the 1.50~s endpoint with 95\% scene bootstrap intervals. Positive offsets denote advance.}
-\end{figure*}
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-landmark.pdf}
-\caption{Matched touchdown landmark profiles. Touchdown is a sustained single-to-double support change. The touchdown-by-320-ms count includes all assigned executions.}
-\end{figure*}
+\textbf{Detector.} The phase-temporal score standardizes the gyro, gravity direction, joint position and joint velocity reference residual groups against phase-specific medians and regularized MAD scales from clean fit episodes. The standardized residuals are clipped to $[0,15]$, combined by RMS, and filtered causally with exponential poles 0.55 and 0.85. The larger filtered score triggers the first threshold crossing. A pooled version uses phase-independent normalization. The raw score uses a maximum across normalized residual groups with two-tick persistence. Thresholds are fit separately to episode maxima on the same 120 independent clean calibration episodes. A timely alarm is the first alarm after onset, within 120~ms, and before the first fall.
+
+\textbf{Outcomes and inference.} Rejoin at 1.50~s requires no recorded fall through that time and original-reference tracking for the preceding 200~ms (joint RMS $\leq0.20$~rad and torso error $\leq15^\circ$). A fall is floor contact on pelvis, torso, or head of at least 10~N for at least 20~ms in a rolling 100~ms window. We also report whole-clip falls and terminal rejoin. Intervals resample physical scene draws jointly across motions for scheduled experiments and clip--scene pairs for the alarm experiments. Motions are fixed. The secondary estimates use pointwise intervals. Missing alarms keep the original reference and remain in the assigned denominator.
+
 
 \section{Results}
-\begin{table}[h]
-\centering\small
-\caption{1.50~s rejoin and full-clip fall counts.}
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Cohort & Arm & Rejoin & Falls \\
-\midrule
-K1 atlas (\DevN{}) & Keep & \DevKeep{} & \DevKeepFall{} \\
-& +40~ms at 60~ms & \DevFixed{} & \DevFixedFall{} \\
-K1 ablation (\LandN{}) & Protected & \LandProtected{} & \LandProtectedFall{} \\
-& Later notch & \LandLater{} & \LandLaterFall{} \\
-G1 transfer (\GOneN{}) & Keep & \GOneKeep{} & \GOneKeepFall{} \\
-& +40~ms at 60~ms & \GOneFixed{} & \GOneFixedFall{} \\
-\bottomrule
-\end{tabular}
-\end{table}
-\textbf{K1 timing atlas.} Among \DevBranches{} branches including 96 shams, the designated advance rejoins \DevFixed{} scenarios versus \DevKeep{} under keep. The scene-bootstrap interval for the difference is \DevCI{}~pp. At 0, 60, and 120~ms the hindsight headroom is \HeadZero{}, \HeadSixty{}, and \HeadLate{}~pp.
+\subsection{Detection improves for slow pushes}
+The independent test varies pulse width (120 and 240~ms), impulse, scene, and acquisition delay (0 or 20~ms). Under 240~ms pulses, raw, pooled-temporal and phase-temporal scores give \ConfirmRaw{}, \ConfirmPool{} and \ConfirmPhase{} timely alarms out of \ConfirmSlowN{}. The phase-temporal change over recalibrated raw is \ConfirmGain{}~pp (\ConfirmCI{}; Fig.~\ref{fig:summary}A). Shams produce \RawShams{}, \PoolShams{} and \ConfirmSham{} alarms out of \ConfirmShamN{} respectively, with a one-sided upper 95\% limit of \ConfirmUpper\% for the phase score. Calibration is shared in procedure and uses clean motion. Observed false-alarm rates are reported separately.
 
-\textbf{Contact test.} Protecting the touchdown landmark yields \LandProtected{} early rejoins compared to \LandLater{} for the later notch, a difference of \LandEffect{}~pp (\LandCI{}). Touchdown by 320~ms occurs in \LandContactProtected{} and \LandContactLater{} assigned conditions. The difference in the contact mediator is small, so the experiment leaves open the effect of moving actual touchdown.
+\subsection{Exchanging detectors under a fixed action}
+The phase detector and raw baseline trigger the same +40~ms advance at their respective alarms, yielding \CoupSlowPhase{} and \CoupSlowRaw{} rejoin events on the same \CoupSlowN{} long-pulse trials. The effect is \CoupSlowDiff{}~pp (\CoupSlowCI{}; Fig.~\ref{fig:summary}B). Across both pulse widths, phase-triggered advance changes rejoin by \CoupAllDiff{}~pp (\CoupAllCI{}) versus keep. The detector comparison changes both alarm coverage and timing.
 
-\textbf{Robust opportunity and transfer.} Across \JitterBranches{} K1 runs, robust hindsight headroom is \NominalHead{}~pp in the nominal setting, \ClockHead{}~pp under jitter alone, \PhysicsHead{}~pp across physics checks, and \JointHead{}~pp (\JointCI{}) for the joint set. We compare this with a prespecified 4~pp progression target. In \GOneN{} G1 scenarios, fixed advance and keep produce \GOneFixed{} and \GOneKeep{} rejoins. The comparison uses a common scheduled event and changes both robot and tracker.
+\subsection{Locked scheduled attitude confirmation}
+In the \AttitudeCases{}-condition locked grid, the combined candidate missed the nominal 60~ms decision gate. Rejoin changes versus keep and advance were \AttitudeVersusKeep{} and \AttitudeVersusAdvance{}~pp, below the required 3 and 2~pp. In the secondary attitude-only arm, nominal rejoin changes by \AttitudeOnlyRejoin{}~pp (\AttitudeOnlyRejoinCI{}) and whole-clip falls by \AttitudeOnlyFall{}~pp (\AttitudeOnlyFallCI{}) versus keep.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-robustness.pdf}
-\caption{Left, opportunity when an action must work across the enumerated settings. Right, the first detector's within-120-ms detection counts. At the same total impulse, the longer pulse delivers less impulse by 120~ms.}
-\end{figure*}
-\textbf{Detection.} On a separate synthetic sensing test, the frozen detector raises \SensorShams{} alarms in \SensorN{} no-push trials (one-sided 95\% upper bound \SensorUpper{}\%). At 1.30~m/s, \FastDetect{}/60 100~ms pulses and \SlowDetect{}/60 220~ms pulses were detected within 120~ms. The synthetic noise is injected only into the detector.
+\subsection{Exchanging actions under the same alarm}
+We replay the acquisition cohort using the recorded first alarms. Under the same phase alarm, adding attitude to advance changes long-pulse rejoin by \AttitudeAlertDelta{}~pp (\AttitudeAlertCI{}).
 
-A separate held-out software test uses a detector that standardizes residuals around the normal motion phase, then pools two causal smoothing timescales. The calibration uses independent clean episodes. In \AlertN{} pushes, the frozen detector registers \AlertOld{} timely events and the phase-temporal version registers \AlertNew{}. False alarms are \AlertOldSham{}/90 and \AlertNewSham{}/90 respectively. This study tests detection alone. Matched-risk redetection and the effect on closed-loop rejoin are distinct validation questions.
+Compared with keep, the secondary attitude-only arm under the phase alarm changes rejoin for long pulses by \AttitudeOnlyAlert{}~pp (\AttitudeOnlyAlertCI{}) and whole-clip falls by \AttitudeOnlyAlertFall{}~pp (\AttitudeOnlyAlertFallCI{}). A further comparison of saved outcomes holds the phase detector fixed and replaces advance with attitude-only. Rejoin changes by \AttitudeSameAlarm{}~pp (\AttitudeSameAlarmCI{}) and falls by \AttitudeSameAlarmFall{}~pp (\AttitudeSameAlarmFallCI{}). For 120~ms pulses, attitude-only versus keep changes rejoin by \AttitudeShortRejoin{}~pp (\AttitudeShortRejoinCI{}). These secondary results reuse the tested alarm cohort.
 
 
-\textbf{Independent detection verification.} We confirmed the detection comparison on new scenes, acquisition delays of 0 or 20~ms, and new pulse widths and amplitudes. Both a raw-score baseline and a pooled-temporal ablation were recalibrated on the same clean episodes as the phase-normalized temporal score. Under 240~ms pulses, timely detection increases by \ConfirmGain{}~pp (\ConfirmCI{}) over raw recalibration. Timely counts are \ConfirmRaw{}/\ConfirmSlowN{} for raw recalibration, \ConfirmPool{}/\ConfirmSlowN{} for pooled temporal, and \ConfirmPhase{}/\ConfirmSlowN{} for phase-normalized temporal. Its sham alarm count is \ConfirmSham{}/\ConfirmShamN{}, with a one-sided 95\% upper bound of \ConfirmUpper{}\%. The independent study measures the acquisition event prior to intervention.
+\section{Discussion and limitations}
+The tested slow-push alarm gain carries little measurable benefit through the fixed clock advance. The attitude-only comparison is secondary and the shorter-pulse result bounds its scope. Evidence is limited to the assigned MuJoCo dynamics, perturbations and trackers. Hardware tests, measured sensor noise and dedicated balance-control baselines remain open. G1 tests a clock shift with both robot and tracker changed. Small realised touchdown separation limits conclusions about physical contact.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-detector.pdf}
-\caption{Independent validation with the same clean calibration for all candidate scores. Counts over the bars are timely events out of 720 per pulse width. False alarm limits are one-sided 95\% exact binomial limits.}
-\end{figure*}
-\textbf{Closed-loop acquisition contrast.} Each independently evaluated alarm triggers the same +40~ms action. A no-alarm branch keeps the reference. The intervention is also applied to pre-push alarms; alarms too late to restore the clock within the clip leave the reference unchanged. Across \CoupSlowN{} long pulses, the phase-normalized detector and the raw recalibrated baseline yield \CoupSlowPhase{} and \CoupSlowRaw{} rejoins respectively with the same timing action, a paired difference of \CoupSlowDiff{}~pp (\CoupSlowCI{}). Across the full \CoupN{} push scenarios, the new detector and fixed advance together change rejoin by \CoupAllDiff{}~pp (\CoupAllCI{}) versus keeping the reference. Faster detection and a recovery action appropriate to the detected state are separate control requirements.
+\textbf{Artifacts.} Paired simulation videos and trial data are on the \href{https://jhyeong687.github.io/k1-motion-timing/}{project page}. Protocols and analysis are in the \href{https://github.com/jhyeong687/k1-motion-timing}{repository}.
 
-\ifdefined\AttitudeAvailable
-\section{Attitude feedback confirmation}
-We modify the reference torso orientation using the current gravity-direction and angular-rate residuals. The joint reference stays unchanged. The attitude term is bounded by $4^\circ$ and follows the same 480~ms envelope as the phase intervention. The selected candidate uses both this term and a 40~ms advance. In a 576-condition pilot it changes 1.50~s rejoin by \AttitudePilotVersusKeep{}~pp versus keeping the reference. The pilot is kept separate from the independent estimate.
-
-The locked confirmation changes the scene seed, push anchors, and impulses. It crosses Dance1, Dance2 and Squat with 12 physical draws, four times, four directions, and two impulses. A nominal 60~ms decision is the primary test. The secondary conditions add 20~ms decision latency or extend the impulse to 120~ms at the same total dose. Every condition uses the same five intervention arms. Deployment on hardware and new motions are outside this test.
-
-There are \AttitudeCases{} matched scenarios and \AttitudeBranches{} branches. In the \AttitudeNominal{} nominal scenarios, the combined action rejoins \AttitudeCombined{}, compared with \AttitudeKeep{} for keep and \AttitudeAdvance{} for fixed advance. The scene-paired effects are \AttitudeVersusKeep{}~pp (\AttitudeKeepCI{}) versus keep and \AttitudeVersusAdvance{}~pp (\AttitudeAdvanceCI{}) versus fixed advance. Full-clip fall effects are \AttitudeFallVersusKeep{}~pp and \AttitudeFallVersusAdvance{}~pp, with one-sided 95\% upper bounds \AttitudeFallUpperKeep{}~pp and \AttitudeFallUpperAdvance{}~pp respectively. The candidate \AttitudeGate{} the joint gate: a $+3$~pp change versus keep, $+2$~pp versus advance, both lower rejoin confidence limits above zero, and both fall upper limits at most $+1$~pp.
-
-The attitude-only comparator changes nominal rejoin by \AttitudeOnlyRejoin{}~pp (\AttitudeOnlyRejoinCI{}) and full-clip falls by \AttitudeOnlyFall{}~pp (\AttitudeOnlyFallCI{}) versus keep. This secondary comparison suggests a role for orientation feedback by itself. The combined action was the primary confirmation candidate.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-verification.pdf}
-\caption{Independent combined phase and attitude confirmation. Capped intervals are two-sided 95\% scene-bootstrap intervals. Short vertical ticks in the fall panel denote one-sided 95\% upper limits. The dashed line marks the allowed 1 pp increase in fall risk.}
-\end{figure*}
-\fi
-
-\ifdefined\AttitudeAlertAvailable
-\textbf{Causal alarm replay.} We replay the earlier independent detector cohort with the new control arms, using each detector's first alarm and retaining the original state and controller history. A missing alarm leaves the control unchanged. The 1.50~s endpoint includes 200~ms of rejoined tracking. Alarms after the endpoint cannot change earlier recovery. Across \AttitudeAlertCases{} pushes (\AttitudeAlertRollouts{} distinct rollouts), the long-pulse subset of \AttitudeAlertLongN{} is the primary contrast. Adding attitude feedback to advance at the phase detector's alarm changes rejoin by \AttitudeAlertDelta{}~pp (\AttitudeAlertCI{}). With the combined action held fixed, using the phase detector instead of the recalibrated raw detector changes rejoin by \AttitudeAlarmDelta{}~pp (\AttitudeAlarmCI{}). Of \AttitudeAlertShams{} no-push replays the phase detector triggers \AttitudeAlertActs{} combined interventions, with \AttitudeAlertFalls{} falls in that arm. This is a replay on a previously evaluated acquisition cohort.
-
-In a secondary contrast, the attitude-only action after the same phase detector changes rejoin by \AttitudeOnlyAlert{}~pp (\AttitudeOnlyAlertCI{}) and full-clip falls by \AttitudeOnlyAlertFall{}~pp (\AttitudeOnlyAlertFallCI{}) versus keep on long pulses.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-alert.pdf}
-\caption{Causal alarm replay for 240~ms pulses. Bars include every assigned scenario, including absent alarms. Differences use 95\% paired intervals over clip and randomized scene.}
-\end{figure*}
-\fi
-
-\ifdefined\ShadowAvailable
-\textbf{Force-blind short forecasts.} In a new grid of \ShadowCases{} matched scenarios, we initialize each counterfactual at the simulator state available 80~ms after the push begins. The two shadow plants use different fixed friction values and zero future applied force. The candidate minimizes the worst of two tracking-violation scores over the latter half of a 320~ms forecast, with a penalty for predicted falls. It retains the original reference when the improvement in score is below the frozen margin. The 320~ms candidate rejoins \ShadowChosen{} scenarios versus \ShadowKeep{} for keep, a paired change of \ShadowKeepDelta{}~pp (\ShadowKeepCI{}). Relative to the strongest fixed arm on this grid (\ShadowBest{}), the descriptive difference is \ShadowBestDelta{}~pp (\ShadowBestCI{}).
-
-Forecasts use privileged simulator integration state and a scheduled onset. The test applies every recorded decision at the shared synthetic latency. Measuring both shadow models and all actions out to 480~ms on the Mac gives a median \ShadowMedian{}~ms and 90th percentile \ShadowTail{}~ms of wall time per decision under concurrent execution. A real-time sensor-only implementation and a latency-adjusted comparison remain distinct tests.
-
-\begin{figure*}[t]
-\centering\includegraphics[width=.94\textwidth]{figures/contact-shadow.pdf}
-\caption{Force-blind shadow forecasts. Panel A compares the horizon and model variants to keeping the reference, with paired 95\% scene-bootstrap intervals. Panel B evaluates the primary 320~ms selection and each fixed arm in the same true simulator.}
-\end{figure*}
-\fi
-
-\section{Interpretation and artifacts}
-The state-conditioned timing opportunity in single simulations and the opportunity that persists under execution changes are different quantities. Effects are conditional on the frozen assets, simulated disturbance profiles, and evaluation horizon. The G1 results do not isolate tracker choice from morphology. Hardware contact instrumentation and measured IMU and joint-sensor noise are outside these experiments. Raw trajectories' outcomes, model and program hashes, summary calculations, and paired replay examples are archived with the public project.\footnote{\url{https://jhyeong687.github.io/k1-motion-timing/}}
-
-\begin{thebibliography}{5}
-\bibitem{reset} J.~Nakanishi et al., Phase resetting and frequency adaptation for humanoid locomotion, Humanoids, 2004.
-\bibitem{adamimic} T.~Huang et al., Towards Adaptable Humanoid Control via Adaptive Motion Tracking, arXiv:2510.14454, 2025.
-\bibitem{ila} Z.~Cai et al., ILA: A Transferable Interface-Level Adapter for Compliant Humanoid Motion Tracking, arXiv:2611.14985, 2026.
-\bibitem{k1} ROBOTIS, AI Sapiens: K1 motion imitation assets, public repository revision \texttt{30631037}.
-\bibitem{proto} NVIDIA, ProtoMotions G1 whole-body tracker, public repository revision \texttt{ad3be4df}.
+\begin{thebibliography}{7}
+\bibitem{archive} L.~J.~Hyeong, \emph{Reference Timing Under Pushes}, experimental report, 2026. \href{https://jhyeong687.github.io/k1-motion-timing/Reference-Timing-Under-Pushes.pdf}{PDF}.
+\bibitem{reset} M.~Nakanishi, T.~Nomura, and S.~Sato, \emph{Stumbling with optimal phase reset during gait can prevent a humanoid from falling}, Biological Cybernetics, 2006. \href{https://pubmed.ncbi.nlm.nih.gov/16969676/}{PMID 16969676}.
+\bibitem{li} J.~Li, Z.~Le, J.~Ma, and Q.~Nguyen, \emph{Adapting gait frequency for posture-regulating humanoid push-recovery via hierarchical model predictive control}, ICRA, 2025. \href{https://doi.org/10.1109/ICRA55743.2025.11127608}{DOI}.
+\bibitem{adamimic} T.~Huang et al., \emph{Towards adaptable humanoid control via adaptive motion tracking}, \href{https://arxiv.org/abs/2510.14454}{arXiv:2510.14454}, 2025.
+\bibitem{ila} Z.~Cai et al., \emph{ILA: A transferable interface-level adapter for compliant humanoid motion tracking}, \href{https://arxiv.org/abs/2611.14985}{arXiv:2611.14985}, 2026.
+\bibitem{k1} ROBOTIS, \emph{AI Sapiens: K1 motion imitation assets}, \href{https://github.com/ROBOTIS-GIT/ai_sapiens/tree/30631037c58b9bfdb20044bfb5670f1c754c600e}{revision \texttt{30631037}}.
+\bibitem{proto} NVIDIA, \emph{ProtoMotions G1 whole-body tracker}, \href{https://github.com/NVlabs/ProtoMotions/tree/ad3be4df7d0841c30d2cb1e26d2a60262ce43b6d}{revision \texttt{ad3be4df}}.
 \end{thebibliography}
+
+\onecolumn
+\section*{Supplementary results}
+\subsection*{S1. Detector calibration and attitude interventions}
+Detector development gives \AlertNew{} versus \AlertOld{} timely alarms in \AlertN{} pushes and \AlertNewSham{} versus \AlertOldSham{} alarms in 90 shams. A separate synthetic-noise audit holds impulse fixed at 1.30~m/s: the frozen detector identifies \FastDetect{}/60 100~ms pushes and \SlowDetect{}/60 220~ms pushes within 120~ms. There are \SensorShams{}/\SensorN{} sham alarms (upper 95\% limit \SensorUpper\%). Less impulse has arrived at a given deadline during a longer constant-force pulse. The synthetic noise is applied to the detector readout only.
+\plate{contact-detector}{Independent detector verification for both pulse widths. False-alarm limits are one-sided 95\% exact binomial limits.}{fig:detector}
+The locked grid contains \AttitudeBranches{} branches across three motions and 12 shared physical draws. After a 576-condition pilot, five arms were paired at a nominal 60~ms decision, with secondary 20~ms extra delay and 120~ms pulse settings.
+
+Under the nominal setting, combined control rejoins \AttitudeCombined{} cases in \AttitudeNominal{}, versus \AttitudeKeep{} for keep and \AttitudeAdvance{} for advance. The corresponding differences are \AttitudeVersusKeep{}~pp (\AttitudeKeepCI{}) and \AttitudeVersusAdvance{}~pp (\AttitudeAdvanceCI{}). The locked gate required improvements of 3 and 2~pp, positive lower confidence limits, and one-sided 95\% upper limits on added falls at most +1~pp. The fall upper limits are \AttitudeFallUpperKeep{} and \AttitudeFallUpperAdvance{}~pp. The combined candidate \AttitudeGate{} the gate.
+\plate{contact-attitude-verification}{Locked combined action versus keep and fixed advance. The fall panel reports two-sided 95\% intervals, one-sided upper limits (ticks), and the +1~pp decision margin (dashed).}{fig:scheduled}
+We replay the evaluated acquisition cohort using the originally recorded first alarms. In the \AttitudeAlertLongN{} long-pulse conditions, adding attitude to advance under the phase alarm changes rejoin by \AttitudeAlertDelta{}~pp (\AttitudeAlertCI{}). With the combined action fixed, substituting the phase alarm for the raw alarm changes rejoin by \AttitudeAlarmDelta{}~pp (\AttitudeAlarmCI{}). In \AttitudeAlertShams{} shams, the phase detector triggers \AttitudeAlertActs{} combined action and the arm records \AttitudeAlertFalls{} falls.
+\plate{contact-attitude-alert}{Alarm replay for 240~ms pulses. Recovery and fall rates count all assigned conditions. Intervals are paired across clip and scene.}{fig:alert}
+
+\clearpage
+\subsection*{S2. Reference timing, touchdown, and G1}
+The K1 atlas samples two touchdowns, one liftoff and three stable points per undisturbed scene with four directions, two impulses and four scene draws per motion. With the 60~ms scheduled decision, advance gives \DevFixed{}/\DevN{} rejoins versus \DevKeep{}/\DevN{} for keep (\DevEffect{}~pp, \DevCI{}). Whole-clip fall counts are \DevFixedFall{} and \DevKeepFall{} respectively. Within-delay hindsight opportunity at 0, 60 and 120~ms is \HeadZero{}, \HeadSixty{} and \HeadLate{}~pp. The G1 tracker~\cite{proto} receives retimed future-reference inputs and preserves native action feedback. The first six motions in a locked candidate order to track cleanly in four scenes are evaluated. Both arms give \GOneFixed{}/\GOneN{} rejoins. Advance and keep yield \GOneFixedFall{} and \GOneKeepFall{} whole-clip falls. Motion-library overlap with training is undetermined.
+\plate{contact-atlas}{K1 development and scheduled clock transfer to G1 with 95\% scene-bootstrap intervals. Positive offsets advance the reference.}{fig:atlas}
+
+The touchdown test applies a push 240~ms before nominal touchdown and decides 40~ms later. A cosine notch cancels advance at planned touchdown or 160~ms later. The profiles match duration, peak, signed area, velocity bounds and the first 120~ms. Protecting the landmark yields \LandProtected{} versus \LandLater{} rejoins in \LandN{} cases (\LandEffect{}~pp, \LandCI{}) and \LandProtectedFall{} versus \LandLaterFall{} falls. Realised touchdown by 320~ms occurs in \LandContactProtected{} versus \LandContactLater{} cases.
+\plate{contact-landmark}{The reference notch and corresponding effects on actual support change, rejoin and falls. Touchdown denotes a sustained single-to-double support transition.}{fig:landmark}
+
+\clearpage
+\subsection*{S3. Robustness of timing and action selection}
+Across \JitterN{} scenarios (\JitterBranches{} branches), for scenario $i$ and action $a$ let $R_{ia}$ be the minimum binary rejoin outcome across settings. Headroom is the mean of $\max_a R_{ia}$ minus the best fixed action's mean $R_{ia}$. Headroom is \NominalHead{}~pp nominally, \ClockHead{}~pp under 40/60/80~ms decision times, \PhysicsHead{}~pp over the physics settings and \JointHead{}~pp (\JointCI{}) jointly. Physics settings are nominal, 1~ms integration, a 120~ms pulse and 25\% lower friction.
+\plate{contact-robustness}{Left: finite-set hindsight opportunity. Right: synthetic sensor audit for both pulse widths and four impulses.}{fig:robust}
+
+A local reference-phase matcher uses a six-sample history of joint position and gravity direction. Comparing pose directly and with three ticks of joint-velocity extrapolation gives \PoseInstant{} and \PoseHistory{} rejoins out of \PoseN{}, versus \PoseKeep{} for keep and \PoseFixed{} for fixed advance.
+
+Two shadow models use different friction and zero future applied force from a privileged simulator state 80~ms after push onset. The chosen action minimizes the worse tracking-violation cost over the latter half of the forecast, with a fall penalty and a switching margin. The primary 320~ms forecast rejoins \ShadowChosen{}/\ShadowCases{} scenarios versus \ShadowKeep{}/\ShadowCases{} for keep (\ShadowKeepDelta{}~pp, \ShadowKeepCI{}), and differs from the best fixed action on that grid (\ShadowBest{}) by \ShadowBestDelta{}~pp (\ShadowBestCI{}).
+\plate{contact-shadow}{Forecast horizon and fixed-control comparisons. Computing all candidates through 480~ms on the Mac took a median of \ShadowMedian{}~ms and 90th percentile of \ShadowTail{}~ms under concurrent execution. The simulated 80~ms application time excludes computation.}{fig:shadow}
 \end{document}

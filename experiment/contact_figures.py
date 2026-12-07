@@ -180,6 +180,44 @@ def acquisition():
     output(fig,"contact-detector")
 
 
+def detection_and_recovery():
+    slow = SUMMARY["alert-verification"]["by_pulse_ms"]["240"]
+    clock = SUMMARY["coupling"]["240"]["phase_vs"]["raw-recalibrated"][R]
+    attitude = SUMMARY["attitude-alert"]["attitude_only_vs_advance_by_pulse"]["240"]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 2.75),
+                              gridspec_kw={"width_ratios": [1, 1.15]})
+    fig.subplots_adjust(left=.085, right=.96, top=.81, bottom=.24, wspace=.47)
+    scores = ("raw-recalibrated", "pooled-temporal", "phase-temporal")
+    counts = [slow["counts"][score] for score in scores]
+    a.bar(range(3), counts, width=.54, color=["#B6C6CF", "#7997A9", BLUE], zorder=3)
+    for index, count in enumerate(counts):
+        a.text(index, count + 7, str(count), va="bottom", ha="center", fontweight="bold")
+    a.set_xticks(range(3), ["Raw\nrecalibrated", "Pooled\ntemporal", "Phase-normalized\ntemporal"])
+    a.set_ylim(0, 300)
+    a.set_yticks([0, 100, 200, 300])
+    a.set_ylabel(f"Timely alarms (of {slow['n']})")
+    a.grid(axis="y", color="#DBE4E9", lw=.6)
+    title(a, "A   Detection within 120 ms")
+
+    points = [("Change detector\nSame +40 ms action", clock, GRAY, "o"),
+              ("Change action\nSame phase detector", attitude[R], BLUE, "s")]
+    b.axvline(0, color=GRAY, lw=.8, ls="--")
+    for index, (label, item, color, marker) in enumerate(points):
+        value = item["pp"]
+        low, high = item["ci"]
+        b.errorbar(value, index, xerr=[[value-low], [high-value]], fmt=marker,
+                   color=color, ms=5.5, lw=1.4, capsize=2.5, zorder=3)
+        b.text(value, index-.22, f"{value:+.2f}", ha="center", va="center", color=color)
+    b.set_yticks(range(2), [name for name, *_ in points])
+    b.set_ylim(1.5, -.5)
+    b.set_xlim(-4, 6)
+    b.set_xticks([-4, -2, 0, 2, 4, 6])
+    b.set_xlabel("1.50 s rejoin change (pp)")
+    b.grid(axis="x", color="#DBE4E9", lw=.6)
+    title(b, "B   Recovery in matched rollouts")
+    output(fig, "contact-summary")
+
+
 def attitude_check():
     check=SUMMARY["attitude-verification"]
     conditions=(("Nominal","nominal"),("20 ms extra delay","jitter-20"),("120 ms pulse","long-pulse"))
@@ -289,5 +327,7 @@ if __name__=="__main__":
         attitude_check()
     if "attitude-alert" in SUMMARY:
         attitude_after_alarm()
+        if "attitude_only_vs_advance_by_pulse" in SUMMARY["attitude-alert"]:
+            detection_and_recovery()
     if "shadow" in SUMMARY:
         shadow_comparison()

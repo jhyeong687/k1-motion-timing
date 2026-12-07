@@ -30,6 +30,7 @@ def run():
     slow=verified["by_pulse_ms"]["240"]
     differential=slow["phase_vs"]["raw-recalibrated"]
     checked_sham=verified["shams"]["phase-temporal"]
+    pose=d["pose-timing"]
     readiness={row["pulse_ms"]:row["detected_in_time"] for row in d["sensor"]["readiness_grid"]
                if row["dose"]==1.3 and row["noise"]=="synthetic"}
     dev_run=json.loads((RESULTS/"development-run.json").read_text())
@@ -71,6 +72,11 @@ def run():
         "ConfirmPhase":slow["counts"]["phase-temporal"],"ConfirmSlowN":slow["n"],
         "ConfirmSham":checked_sham["alarms"],"ConfirmShamN":checked_sham["n"],
         "ConfirmUpper":f"{100*checked_sham['upper95']:.2f}",
+        "RawShams":verified["shams"]["raw-recalibrated"]["alarms"],
+        "PoolShams":verified["shams"]["pooled-temporal"]["alarms"],
+        "PoseN":f"{pose['n']:,}",
+        "PoseKeep":pose["arms"]["keep"][R],"PoseFixed":pose["arms"]["fixed"][R],
+        "PoseInstant":pose["arms"]["pose-0"][R],"PoseHistory":pose["arms"]["pose-3"][R],
         "AlertOldSham":alert["shams"]["old"]["alarms"],"AlertNewSham":alert["shams"]["phase-temporal"]["alarms"],
     }
     if "attitude-verification" in d:
@@ -102,6 +108,8 @@ def run():
         q = primary["paired"]["raw-recalibrated-combined"]
         sham = closed["shams"]["phase-temporal-combined"]
         only = closed["attitude_only_vs_keep_long"]
+        short = closed["attitude_only_vs_keep_short"][R]
+        same_alarm = closed["attitude_only_vs_advance_by_pulse"]["240"]
         macro.update(
             AttitudeAlertAvailable=r"\relax", AttitudeAlertCases=f"{closed['manifest']['scenarios']:,}",
             AttitudeAlertRollouts=f"{closed['manifest']['rollouts']:,}",
@@ -111,6 +119,9 @@ def run():
             AttitudeAlertShams=sham["n"], AttitudeAlertActs=sham["alarms"], AttitudeAlertFalls=sham["falls"],
             AttitudeOnlyAlert=signed(only[R]["pp"]), AttitudeOnlyAlertCI=interval(only[R]),
             AttitudeOnlyAlertFall=signed(only[F]["pp"]), AttitudeOnlyAlertFallCI=interval(only[F]),
+            AttitudeShortRejoin=signed(short["pp"]), AttitudeShortRejoinCI=interval(short),
+            AttitudeSameAlarm=signed(same_alarm[R]["pp"]), AttitudeSameAlarmCI=interval(same_alarm[R]),
+            AttitudeSameAlarmFall=signed(same_alarm[F]["pp"]), AttitudeSameAlarmFallCI=interval(same_alarm[F]),
         )
     if "shadow" in d:
         study = d["shadow"]

@@ -304,6 +304,19 @@ def audit_attitude_alert():
         metric: comparison(primary, "phase-temporal-attitude", "keep", metric, scene_fields=groups)
         for metric in (R, "terminal_rejoin", F)
     }
+    result["attitude_only_vs_advance_by_pulse"] = {}
+    for width in sorted({row["pulse_ms"] for row in rows}):
+        cohort = [row for row in rows if row["pulse_ms"] == width]
+        result["attitude_only_vs_advance_by_pulse"][str(width)] = {
+            metric: comparison(cohort, "phase-temporal-attitude", "phase-temporal-advance", metric,
+                               scene_fields=groups)
+            for metric in (R, "terminal_rejoin", F)
+        }
+    result["attitude_only_vs_keep_short"] = {
+        metric: comparison([row for row in rows if row["pulse_ms"] == 120],
+                           "phase-temporal-attitude", "keep", metric, scene_fields=groups)
+        for metric in (R, F)
+    }
     result["shams"] = {
         name: {"alarms": sum(row["outcomes"][name]["effective_alarm"] is not None for row in shams),
                "falls": sum(row["outcomes"][name][F] for row in shams),

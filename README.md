@@ -2,7 +2,9 @@
 
 **Lee Jin Hyeong (이진형)** · Independent simulation experiment report
 
-[Project page](https://jhyeong687.github.io/k1-motion-timing/) · [Experiment report (PDF)](docs/Reference-Timing-Under-Pushes.pdf) · [Protocol](experiment/PROTOCOL.md) · [Trial data](results/)
+[Project page](https://jhyeong687.github.io/k1-motion-timing/) · [Latest experiment report (PDF)](docs/Push-Detection-and-Motion-Recovery-on-K1.pdf) · [Earlier timing report (PDF)](docs/Reference-Timing-Under-Pushes.pdf) · [Trial data](results/)
+
+The latest report separates alarm quality from the recovery action in matched K1 simulations. For 240 ms pushes, phase-normalized detection produced 255 timely alarms versus 22 with a recalibrated raw score, while the shared 40 ms advance produced 486 versus 489 rejoins. A secondary comparison at the same alarm found a 2.64 percentage-point rejoin gain for attitude-only versus advance. The locked combined controller missed its primary gate. The detector and attitude results are limited to the tested K1 simulations. See the [follow-up protocol](experiment/CONTACT_STUDY.md) for the independent verification and the limited G1 clock comparison.
 
 A temporary 40 ms delay in the reference clock reduced acute falls by **2.89 percentage points** on the held-out Dance2 grid. The 95% scene-bootstrap interval was −3.79 to −1.91 pp. The prespecified improvement threshold was 8 pp. Through the remainder of the clip, the delay increased overall fall risk by **2.17 pp** and reduced terminal rejoin by **2.31 pp**. In all arms, 2,640 of 10,368 pushed Dance2 branches registered a first fall after the 1.20 s acute horizon.
 

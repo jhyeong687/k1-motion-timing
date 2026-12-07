@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#132432">
-<meta name="description" content="ROBOTIS K1이 외란을 받은 뒤 언제 넘어지고 원래 동작으로 돌아오는지, 같은 상태에서 분기한 MuJoCo 실행으로 비교합니다.">
-<meta property="og:title" content="Reference Timing Under Pushes · K1 Motion Study">
-<meta property="og:description" content="같은 외란에서 기준 박자를 유지하거나 바꾼 K1의 낙상·재합류 비교. Dance2 센서 검출과 Squat 전이 실험.">
-<meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/holdout-poster.jpg">
-<title>Reference Timing Under Pushes · K1 Motion Study</title>
-<link rel="stylesheet" href="style.css?v=contact-cover-v2">
+<meta name="description" content="같은 상태에서 시작한 MuJoCo 실행으로 K1의 외란 검출, 기준 동작 복귀와 낙상을 비교한 실험 보고서.">
+<meta property="og:title" content="Push Detection and Motion Recovery on K1">
+<meta property="og:description" content="센서 경보와 경보 뒤 개입이 동작 복귀에 미치는 영향을 같은 외란에서 비교했습니다.">
+<meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/hero.jpg">
+<title>Push Detection and Motion Recovery on K1</title>
+<link rel="stylesheet" href="style.css?v=recovery-report-20261207">
 <script src="replay.js?v=motion-study" defer></script>
 <script src="explorer.js?v=motion-study" defer></script>
 </head>
@@ -17,18 +17,21 @@
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="#main">K1 Motion Study</a>
-  <nav aria-label="주요 메뉴">@@CONTACT_NAV@@@@ADAPTIVE_NAV@@<a href="#replays">실행 영상</a><a href="#results">실험 결과</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
+  <nav aria-label="주요 메뉴">@@CONTACT_NAV@@<a href="#replays">영상 탐색기</a>@@ADAPTIVE_NAV@@<a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
 </div></header>
 <main id="main">
   <section class="opening" aria-labelledby="title">
-    <div class="cover-art"><img src="assets/hero.jpg" width="1600" height="950" alt="외란을 받은 뒤 자세를 유지하는 MuJoCo의 ROBOTIS K1"></div>
+    <figure class="cover-art">
+      <img src="assets/hero.jpg" width="1600" height="950" fetchpriority="high" alt="Dance2 도중 외란을 받은 MuJoCo의 ROBOTIS K1 전신">
+      <figcaption class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 후 0.44초</span></figcaption>
+    </figure>
     <div class="wrap opening-copy">
       <p class="stamp">ROBOTIS K1 REV.2 / MUJOCO</p>
-      <h1 id="title" lang="en">Reference Timing<br>Under Pushes</h1>
+      <h1 id="title" lang="en">Push Detection<br>and Motion Recovery</h1>
       <p class="lede">@@LEDE@@</p>
+      <p class="byline" lang="en">Lee Jin Hyeong</p>
       <div class="actions"><a class="button primary" href="@@REPORT_URL@@" download="@@REPORT_NAME@@">실험 보고서 PDF</a><a class="button secondary" href="https://github.com/jhyeong687/k1-motion-timing">코드와 데이터</a></div>
     </div>
-    <div class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 · +0.44초</span></div>
   </section>
   <div class="wrap reading-layout">
 @@CONTACT@@

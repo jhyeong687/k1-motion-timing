@@ -159,7 +159,7 @@ def main():
     from build_contact import REPORT_NAME, REPORT_URL, build as build_contact
     contact = build_contact()
     page = page.replace('@@CONTACT@@', contact)
-    page = page.replace('@@CONTACT_NAV@@', '<a href="#contact-study">착지 실험</a>' if contact else '')
+    page = page.replace('@@CONTACT_NAV@@', '<a href="#contact-study">핵심 결과</a><a href="#featured-replays">비교 영상</a>' if contact else '')
     report_name = REPORT_NAME if contact else 'Reference-Timing-Under-Pushes.pdf'
     report_url = REPORT_URL if contact else report_name+'?v=author-20261207'
     page = page.replace('@@REPORT_URL@@', report_url).replace('@@REPORT_NAME@@', report_name)
@@ -167,7 +167,7 @@ def main():
     adaptive = RESULTS/'adaptive'
     followup = (adaptive/'summary.json').exists() and (adaptive/'demos.json').exists()
     page = page.replace('@@ADAPTIVE@@', build() if followup else '')
-    page = page.replace('@@LEDE@@', '밀린 K1이 센서로 외란을 감지하고 박자를 골랐을 때, 원래 동작으로 돌아올 수 있을까?' if followup
+    page = page.replace('@@LEDE@@', '외란을 빨리 감지하면 원래 동작으로 더 잘 돌아올까? 같은 상태에서 다시 실행해, 경보와 그 뒤에 취하는 동작의 효과를 비교했다.' if contact
                         else '같은 자세에서 같은 힘으로 밀었을 때, 기준 동작을 40&nbsp;ms 늦추면 로봇은 균형을 되찾을까?')
     page = page.replace('@@ADAPTIVE_NAV@@', '<a href="#adaptive">후속 실험</a>' if followup else '')
     for key, value in values.items():

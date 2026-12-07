@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#132432">
-<meta name="description" content="ROBOTIS K1이 외란을 받은 뒤 언제 넘어지고 원래 동작으로 돌아오는지, 같은 상태에서 분기한 MuJoCo 실행으로 비교합니다.">
-<meta property="og:title" content="Reference Timing Under Pushes · K1 Motion Study">
-<meta property="og:description" content="같은 외란에서 기준 박자를 유지하거나 바꾼 K1의 낙상·재합류 비교. Dance2 센서 검출과 Squat 전이 실험.">
-<meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/holdout-poster.jpg">
-<title>Reference Timing Under Pushes · K1 Motion Study</title>
-<link rel="stylesheet" href="style.css?v=contact-cover-v2">
+<meta name="description" content="같은 상태에서 시작한 MuJoCo 실행으로 K1의 외란 검출, 기준 동작 복귀와 낙상을 비교한 실험 보고서.">
+<meta property="og:title" content="Push Detection and Motion Recovery on K1">
+<meta property="og:description" content="센서 경보와 경보 뒤 개입이 동작 복귀에 미치는 영향을 같은 외란에서 비교했습니다.">
+<meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/hero.jpg">
+<title>Push Detection and Motion Recovery on K1</title>
+<link rel="stylesheet" href="style.css?v=recovery-report-20261207">
 <script src="replay.js?v=motion-study" defer></script>
 <script src="explorer.js?v=motion-study" defer></script>
 </head>
@@ -17,40 +17,44 @@
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="#main">K1 Motion Study</a>
-  <nav aria-label="주요 메뉴"><a href="#contact-study">착지 실험</a><a href="#adaptive">후속 실험</a><a href="#replays">실행 영상</a><a href="#results">실험 결과</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
+  <nav aria-label="주요 메뉴"><a href="#contact-study">핵심 결과</a><a href="#featured-replays">비교 영상</a><a href="#replays">영상 탐색기</a><a href="#adaptive">후속 실험</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
 </div></header>
 <main id="main">
   <section class="opening" aria-labelledby="title">
-    <div class="cover-art"><img src="assets/hero.jpg" width="1600" height="950" alt="외란을 받은 뒤 자세를 유지하는 MuJoCo의 ROBOTIS K1"></div>
+    <figure class="cover-art">
+      <img src="assets/hero.jpg" width="1600" height="950" fetchpriority="high" alt="Dance2 도중 외란을 받은 MuJoCo의 ROBOTIS K1 전신">
+      <figcaption class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 후 0.44초</span></figcaption>
+    </figure>
     <div class="wrap opening-copy">
       <p class="stamp">ROBOTIS K1 REV.2 / MUJOCO</p>
-      <h1 id="title" lang="en">Reference Timing<br>Under Pushes</h1>
-      <p class="lede">밀린 K1이 센서로 외란을 감지하고 박자를 골랐을 때, 원래 동작으로 돌아올 수 있을까?</p>
-      <div class="actions"><a class="button primary" href="Contact-Timing-Under-Pushes.pdf?v=attitude-final" download="Contact-Timing-Under-Pushes.pdf">실험 보고서 PDF</a><a class="button secondary" href="https://github.com/jhyeong687/k1-motion-timing">코드와 데이터</a></div>
+      <h1 id="title" lang="en">Push Detection<br>and Motion Recovery</h1>
+      <p class="lede">외란을 빨리 감지하면 원래 동작으로 더 잘 돌아올까? 같은 상태에서 다시 실행해, 경보와 그 뒤에 취하는 동작의 효과를 비교했다.</p>
+      <p class="byline" lang="en">Lee Jin Hyeong</p>
+      <div class="actions"><a class="button primary" href="Push-Detection-and-Motion-Recovery-on-K1.pdf" download="Push-Detection-and-Motion-Recovery-on-K1.pdf">실험 보고서 PDF</a><a class="button secondary" href="https://github.com/jhyeong687/k1-motion-timing">코드와 데이터</a></div>
     </div>
-    <div class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 · +0.44초</span></div>
   </section>
   <div class="wrap reading-layout">
 
 <section id="contact-study" class="chapter followup contact-study" aria-labelledby="contact-heading">
   <header>
-    <p class="stamp">CONTACT TIMING / K1 &amp; UNITREE G1</p>
-    <h2 id="contact-heading">착지 앞뒤로 박자를 바꾸면<br>원래 동작으로 돌아올까?</h2>
-    <p>Dance1·Dance2의 착지와 발 떼기 구간을 중심으로 같은 상태에서 타이밍을 바꿨다. 이어 명령 시각, 물리 설정, 별도의 G1 추종기에서도 회복 여지가 남는지 확인했다.</p>
+    <h2 id="contact-heading">외란은 더 잘 감지했다. 복귀율은 개입에 따라 달랐다.</h2>
+    <p>같은 K1 초기 상태와 외란에서 검출기와 개입을 하나씩 바꿨다. 느린 외란에서 경보는 크게 늘었지만, 두 검출기에 같은 앞당김을 적용했을 때 1.5초 복귀율 차이는 작았다.</p>
   </header>
   <div class="contact-key">
-    <div><strong>768조건</strong><span>K1 타이밍 지도</span></div>
-    <div><strong>+7.81%p</strong><span>지연·물리 변화에 모두 견딘 사후 개선 여지</span></div>
-    <div><strong>85/896</strong><span>G1 +40 ms의 1.5초 복귀 · 유지 85건</span></div>
+    <div><strong>+32.36%p</strong><span>120 ms 안에 검출 · 위상 정규화 검출기와 기준 검출기</span></div>
+    <div><strong>−0.42%p</strong><span>1.5초 복귀 · 같은 40 ms 앞당김에서 검출기 교체</span></div>
+    <div><strong>+2.64%p</strong><span>1.5초 복귀 · 같은 경보에서 자세 보정 단독과 앞당김 비교</span></div>
   </div>
-  <figure class="paper-figure"><a href="assets/contact-atlas.png"><img src="assets/contact-atlas.png" loading="lazy" alt="K1 외란 시각별 타이밍 효과와 G1 6개 모션의 앞당김 효과"></a><figcaption>왼쪽은 K1에서 결정 시각과 시계 이동량을 교차한 결과. 오른쪽은 G1에서 고정 앞당김을 검증한 결과다. 구간은 물리 장면을 기준으로 재표집했다.</figcaption></figure>
-  <h3>같은 외란에서 방향이 갈린 두 실행</h3>
-  <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-saved-poster.jpg" aria-label="앞당김으로 복귀한 실행"><source src="assets/contact-timing-saved.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-saved.vtt"></video><figcaption><b>앞당김으로 복귀한 실행</b><span>Dance1 · 외란 0.86초 · 1.30 m/s</span><span>원래 박자 +1.41초 낙상 · +40 ms 앞당김 1.5초 시점 복귀</span><a href="assets/contact-timing-saved.mp4" download>영상 다운로드</a></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-lost-poster.jpg" aria-label="앞당김으로 복귀를 놓친 실행"><source src="assets/contact-timing-lost.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-lost.vtt"></video><figcaption><b>앞당김으로 복귀를 놓친 실행</b><span>Dance1 · 외란 0.94초 · 1.30 m/s</span><span>원래 박자 1.5초 시점 복귀 · +40 ms 앞당김 +1.52초 낙상</span><a href="assets/contact-timing-lost.mp4" download>영상 다운로드</a></figcaption></figure></div>
-  <p class="note">두 영상은 전체 K1 개발 실행에서 고른 예시다. 앞당기기가 어떤 조건에서는 복귀를 만들고, 다른 조건에서는 복귀를 없앴다.</p>
-  <figure class="paper-figure"><a href="assets/contact-landmark.png"><img src="assets/contact-landmark.png" loading="lazy" alt="착지 기준점을 보호한 시계 변형과 비교 곡선"></a><figcaption>같은 크기와 길이의 두 변형으로 예정 착지 기준점을 보호하거나 이동시켰다. 1.5초 복귀 차이는 −2.34%p였고, 실제 착지 횟수 차이는 작았다.</figcaption></figure>
-  <figure class="paper-figure"><a href="assets/contact-robustness.png"><img src="assets/contact-robustness.png" loading="lazy" alt="지연과 물리 변화 아래의 복귀 가능성 및 충격량별 검출 결과"></a><figcaption>여러 조건에서 모두 복귀한 행동만 성공으로 셌다. 합성 센서 잡음에서 1.3 m/s 외란을 120 ms 안에 발견한 건 100 ms 펄스 57/60건, 220 ms 펄스 12/60건이었다.</figcaption></figure>
-  <p class="note">센서 합성 잡음에서 무외란 오경보 0/60건, 단측 95% 상한 4.87%. 실험은 모두 MuJoCo에서 수행했다. G1은 시뮬레이터에서 제공한 외란 시각을 사용했다.</p>
-  <h3>밀리는 속도까지 바꿔 검출기를 시험했다</h3>
+  <figure class="paper-figure"><a href="assets/contact-summary.png"><img src="assets/contact-summary.png" loading="lazy" alt="240 ms 외란에서 검출기별 경보 수와 제어 방식별 복귀율 변화"></a><figcaption>같은 240 ms 외란 720건을 비교했다. 오른쪽 첫 줄은 개입을 고정한 검출기 비교, 둘째 줄은 경보를 고정한 개입 비교다. 가로선은 95% 구간이다.</figcaption></figure>
+  <p class="note">자세 보정 단독은 저장된 경보 실행으로 계산한 부차 비교다. 앞당김과 자세 보정을 합친 주 검증군은 사전 기준을 충족하지 못했다. 모든 결과는 MuJoCo에서 얻었다.</p>
+
+  <div id="featured-replays">
+    <h3>같은 외란에서 복귀와 미복귀가 갈린 장면</h3>
+    <p>각 영상의 두 실행은 한 상태에서 시작한다. 낙상과 1.5초 복귀 판정은 각각 독립적으로 기록했다.</p>
+    <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-rejoined-poster.jpg" aria-label="자세 보정을 더해 복귀한 장면"><source src="assets/contact-attitude-rejoined.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-rejoined.vtt"></video><figcaption><b>자세 보정을 더해 복귀한 장면</b><span>Dance1 · 외란 2.24초 · 0.85 m/s</span><span>고정 앞당김 미복귀 · 자세 보정 추가 복귀</span><div class="video-links"><a href="assets/contact-attitude-rejoined.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-rejoined.mp4" download>MP4 다운로드</a></div></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-missed-poster.jpg" aria-label="자세 보정 후 복귀하지 못한 장면"><source src="assets/contact-attitude-missed.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-missed.vtt"></video><figcaption><b>자세 보정 후 복귀하지 못한 장면</b><span>Dance1 · 외란 1.16초 · 0.85 m/s</span><span>고정 앞당김 복귀 · 자세 보정 추가 미복귀</span><div class="video-links"><a href="assets/contact-attitude-missed.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-missed.mp4" download>MP4 다운로드</a></div></figcaption></figure></div><p class="note">독립 검증에서 고정 앞당김과 자세 보정의 1.5초 판정이 서로 다른 예시를 한 쌍씩 재현했다.</p>
+  </div>
+
+  <h3>외란 검출과 복귀를 각각 검증했다</h3>
   <p>정상 모션의 위상별 센서 오차를 기준으로 삼고, 두 시간 길이에서 오차를 누적한 검출기를 별도로 평가했다. 120 ms 안에 유효한 경보를 낸 외란은 기존 161/720건, 새 검출기 410/720건이었다. 무외란은 오경보 1/90건과 2/90건이었다.</p><p>새 시드와 240 ms 외란의 독립 확인에서도, 같은 방식으로 오경보를 보정한 기준법 22/720건과 새 검출기 255/720건을 비교했다. 차이는 +32.36%p (95% 구간 +28.33~+36.39%p)였고, 새 검출기의 오경보는 1/180건이었다.</p><p>두 검출기가 각각 경보를 낸 시점에 같은 +40 ms 앞당김을 적용했다. 240 ms 외란 720건의 1.5초 복귀는 새 검출기 486건, 기준 검출기 489건이었다. 복귀 차이는 −0.42%p (95% 구간 −2.78~+1.94%p)였다.</p>
   <figure class="paper-figure"><a href="assets/contact-detector.png"><img src="assets/contact-detector.png" loading="lazy" alt="별도 장면에서 세 검출기와 오경보 비교"></a><figcaption>검출기마다 같은 무외란 자료에서 기준을 맞춘 결과다. 오른쪽 막대 끝은 오경보율의 단측 95% 상한이다.</figcaption></figure>
   <div id="attitude-study">
@@ -61,8 +65,7 @@
 <p>부차 비교군인 자세 보정 단독은 기본 설정에서 유지 대비 복귀율 +3.39%p (95% 구간 +1.30~+5.30%p),
 전체 낙상률 −4.95%p (95% 구간 −5.99~−3.73%p)였다. 본 검증의 주 평가 대상은 앞당김과 자세 보정을 합친 동작이었다.</p>
 <figure class="paper-figure"><a href="assets/contact-attitude-verification.png"><img src="assets/contact-attitude-verification.png" loading="lazy" alt="기준 자세 보정의 복귀율과 클립 종료까지의 낙상률 변화"></a><figcaption>왼쪽은 1.5초 복귀율 변화, 오른쪽은 클립 종료까지의 낙상률 변화. 작은 수직선은 낙상률 변화의 단측 95% 상한이다.</figcaption></figure>
-<div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-rejoined-poster.jpg" aria-label="자세 보정을 더해 복귀한 장면"><source src="assets/contact-attitude-rejoined.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-rejoined.vtt"></video><figcaption><b>자세 보정을 더해 복귀한 장면</b><span>Dance1 · 외란 2.24초 · 0.85 m/s</span><span>고정 앞당김 미복귀 · 자세 보정 추가 복귀</span><a href="assets/contact-attitude-rejoined.mp4" download>영상 다운로드</a></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-missed-poster.jpg" aria-label="자세 보정 후 복귀하지 못한 장면"><source src="assets/contact-attitude-missed.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-missed.vtt"></video><figcaption><b>자세 보정 후 복귀하지 못한 장면</b><span>Dance1 · 외란 1.16초 · 0.85 m/s</span><span>고정 앞당김 복귀 · 자세 보정 추가 미복귀</span><a href="assets/contact-attitude-missed.mp4" download>영상 다운로드</a></figcaption></figure></div><p class="note">독립 검증에서 고정 앞당김과 자세 보정의 1.5초 판정이 서로 다른 예시를 한 쌍씩 재현했다.</p>
-<h4>센서 경보 시점에 적용했을 때</h4><p>240 ms 외란 720건에서 같은 경보에 자세 보정을 추가한 복귀율 차이는 +1.11%p (95% 구간 −0.83~+3.06%p)였다. 보정 동작을 고정하고 경보만 바꾼 차이는 +1.94%p (95% 구간 −0.56~+4.44%p)였다. 무외란 180건에서는 새 검출기가 1번 보정을 실행했고 낙상은 0건이었다.</p><p>부차 비교에서는 새 검출기가 자세 보정만 실행했을 때 유지 대비 복귀율이 +3.06%p (95% 구간 +0.83~+5.28%p), 전체 낙상률이 −2.22%p (95% 구간 −4.03~−0.56%p) 변했다.</p><figure class="paper-figure"><a href="assets/contact-attitude-alert.png"><img src="assets/contact-attitude-alert.png" loading="lazy" alt="느린 외란에서 센서 경보와 자세 보정을 조합한 비교"></a><figcaption>이전에 독립 검증한 검출기 자료를 새 보정 동작으로 다시 실행했다. 경보가 없었던 경우도 분모에 포함했다.</figcaption></figure>
+<h4>센서 경보 시점에 적용했을 때</h4><p>240 ms 외란 720건에서 같은 경보에 자세 보정을 추가한 복귀율 차이는 +1.11%p (95% 구간 −0.83~+3.06%p)였다. 보정 동작을 고정하고 경보만 바꾼 차이는 +1.94%p (95% 구간 −0.56~+4.44%p)였다. 무외란 180건에서는 새 검출기가 1번 보정을 실행했고 낙상은 0건이었다.</p><p>부차 비교에서는 새 검출기가 자세 보정만 실행했을 때 유지 대비 복귀율이 +3.06%p (95% 구간 +0.83~+5.28%p), 전체 낙상률이 −2.22%p (95% 구간 −4.03~−0.56%p) 변했다.</p><p>저장된 같은 경보 재실행을 다시 비교했다. 앞당김을 자세 보정 단독으로 바꾸자 240 ms 외란에서 복귀율은 +2.64%p (95% 구간 +0.14~+5.28%p), 전체 낙상률은 −2.64%p (95% 구간 −4.86~−0.56%p) 변했다. 120 ms 외란에서 자세 보정 단독과 유지의 복귀율 차이는 −0.42%p (95% 구간 −2.36~+1.53%p)였다.</p><figure class="paper-figure"><a href="assets/contact-attitude-alert.png"><img src="assets/contact-attitude-alert.png" loading="lazy" alt="느린 외란에서 센서 경보와 자세 보정을 조합한 비교"></a><figcaption>이전에 독립 검증한 검출기 자료를 새 보정 동작으로 다시 실행했다. 경보가 없었던 경우도 분모에 포함했다.</figcaption></figure>
 </div>
   <div id="shadow-study">
 <h3>짧은 예측으로 개입을 골랐을 때</h3>
@@ -74,8 +77,20 @@
 90백분위수 196.4 ms였다. 시뮬레이션에서 적용한 80 ms 개입 시각에는 계산 시간이 추가되지 않았다.</p>
 <figure class="paper-figure"><a href="assets/contact-shadow.png"><img src="assets/contact-shadow.png" loading="lazy" alt="예측 지평별 복귀율 변화와 고정 동작별 낙상·복귀율"></a><figcaption>왼쪽은 예측 길이에 따른 복귀율 변화와 95% 구간. 오른쪽은 주 비교인 320 ms 예측과 각 고정 동작의 결과다.</figcaption></figure>
 </div>
+
+  <details class="fold" id="timing-study"><summary>착지 전후의 타이밍, 물리 조건과 G1 결과</summary>
+  <p>K1의 착지와 발 떼기 부근 768조건에서 기준 시계를 바꿨다. 지연과 물리 설정 모두에서 성공해야 한다는 조건 아래, 사후에 고른 개입의 복귀 여지는 최선의 고정 개입 대비 +7.81%p (95% 구간 +5.86~+9.57%p)였다. G1 6개 동작에서는 고정 앞당김과 유지가 각각 85/896조건에서 복귀했다. G1은 시뮬레이터에서 제공한 외란 시각을 사용했다.</p>
+  <figure class="paper-figure"><a href="assets/contact-atlas.png"><img src="assets/contact-atlas.png" loading="lazy" alt="K1 외란 시각별 타이밍 효과와 G1 6개 모션의 앞당김 효과"></a><figcaption>왼쪽은 K1에서 결정 시각과 시계 이동량을 교차한 결과. 오른쪽은 G1에서 고정 앞당김을 검증한 결과다. 구간은 물리 장면을 기준으로 재표집했다.</figcaption></figure>
+  <h3>앞당김으로 결과가 바뀐 두 실행</h3>
+  <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-saved-poster.jpg" aria-label="앞당김으로 복귀한 실행"><source src="assets/contact-timing-saved.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-saved.vtt"></video><figcaption><b>앞당김으로 복귀한 실행</b><span>Dance1 · 외란 0.86초 · 1.30 m/s</span><span>원래 박자 +1.41초 낙상 · +40 ms 앞당김 1.5초 시점 복귀</span><div class="video-links"><a href="assets/contact-timing-saved.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-timing-saved.mp4" download>MP4 다운로드</a></div></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-lost-poster.jpg" aria-label="앞당김으로 복귀를 놓친 실행"><source src="assets/contact-timing-lost.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-lost.vtt"></video><figcaption><b>앞당김으로 복귀를 놓친 실행</b><span>Dance1 · 외란 0.94초 · 1.30 m/s</span><span>원래 박자 1.5초 시점 복귀 · +40 ms 앞당김 +1.52초 낙상</span><div class="video-links"><a href="assets/contact-timing-lost.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-timing-lost.mp4" download>MP4 다운로드</a></div></figcaption></figure></div>
+  <p class="note">두 영상은 전체 K1 개발 실행에서 고른 예시다. 앞당기기가 어떤 조건에서는 복귀를 만들고, 다른 조건에서는 복귀를 없앴다.</p>
+  <figure class="paper-figure"><a href="assets/contact-landmark.png"><img src="assets/contact-landmark.png" loading="lazy" alt="착지 기준점을 보호한 시계 변형과 비교 곡선"></a><figcaption>같은 크기와 길이의 두 변형으로 예정 착지 기준점을 보호하거나 이동시켰다. 1.5초 복귀 차이는 −2.34%p였고, 실제 착지 횟수 차이는 작았다.</figcaption></figure>
+  <figure class="paper-figure"><a href="assets/contact-robustness.png"><img src="assets/contact-robustness.png" loading="lazy" alt="지연과 물리 변화 아래의 복귀 가능성 및 충격량별 검출 결과"></a><figcaption>여러 조건에서 모두 복귀한 행동만 성공으로 셌다. 합성 센서 잡음에서 1.3 m/s 외란을 120 ms 안에 발견한 건 100 ms 펄스 57/60건, 220 ms 펄스 12/60건이었다.</figcaption></figure>
+  <p class="note">센서 합성 잡음에서 무외란 오경보 0/60건, 단측 95% 상한 4.87%.</p>
+  <p>관절과 몸통 상태를 기준 모션에 맞춰 위상을 고르는 별도 실험도 수행했다. 1,152조건의 1.5초 복귀는 기준 유지 698건, 고정 앞당김 721건, 자세 직접 비교 701건, 속도 외삽을 포함한 비교 683건이었다.</p>
+  </details>
   <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
-  <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf?v=attitude-final" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li><li><a href="assets/contact-development.jsonl.gz" download>K1 타이밍 지도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-landmark.jsonl.gz" download>착지 기준점 실험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-jitter.jsonl.gz" download>시각·물리 민감도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-g1-transfer.jsonl.gz" download>G1 실행 기록 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-sensor.jsonl.gz" download>센서 검출 시험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert.jsonl.gz" download>검출기 개발 평가 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert-verification.jsonl.gz" download>검출기 독립 확인 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-coupling.jsonl.gz" download>검출과 타이밍 결합 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-pose-timing.jsonl.gz" download>자세 기반 위상 선택 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude.jsonl.gz" download>몸통 자세 보정 파일럿 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-verification.jsonl.gz" download>몸통 자세 보정 독립 검증 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert.jsonl.gz" download>센서 경보와 자세 보정 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert-sham.jsonl.gz" download>자세 보정 무외란 재실행 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-shadow.jsonl.gz" download>짧은 예측으로 개입 선택 <span>JSONL.GZ</span></a></li></ul></details>
+  <ul class="downloads"><li><a href="Push-Detection-and-Motion-Recovery-on-K1.pdf" download="Push-Detection-and-Motion-Recovery-on-K1.pdf">외란 검출과 동작 복귀 실험 보고서 <span>PDF</span></a></li><li><a href="Contact-Timing-Under-Pushes.pdf" download>이전 착지·타이밍 보고서 <span>PDF</span></a></li><li><a href="assets/contact-development.jsonl.gz" download>K1 타이밍 지도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-landmark.jsonl.gz" download>착지 기준점 실험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-jitter.jsonl.gz" download>시각·물리 민감도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-g1-transfer.jsonl.gz" download>G1 실행 기록 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-sensor.jsonl.gz" download>센서 검출 시험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert.jsonl.gz" download>검출기 개발 평가 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert-verification.jsonl.gz" download>검출기 독립 확인 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-coupling.jsonl.gz" download>검출과 타이밍 결합 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-pose-timing.jsonl.gz" download>자세 기반 위상 선택 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude.jsonl.gz" download>몸통 자세 보정 파일럿 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-verification.jsonl.gz" download>몸통 자세 보정 독립 검증 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert.jsonl.gz" download>센서 경보와 자세 보정 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert-sham.jsonl.gz" download>자세 보정 무외란 재실행 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-shadow.jsonl.gz" download>짧은 예측으로 개입 선택 <span>JSONL.GZ</span></a></li></ul></details>
 </section>
 
     <section class="chapter followup" id="adaptive" aria-labelledby="adaptive-title">
