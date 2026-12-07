@@ -1,0 +1,9 @@
+{
+  "stage": "validate",
+  "groups": 8,
+  "rows": 2496,
+  "planned": 96,
+  "eligible": 96,
+  "simulated": 7304,
+  "runtime_s": 109.38
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "squat_cal",
+  "groups": 4,
+  "rows": 672,
+  "planned": 32,
+  "eligible": 32,
+  "simulated": 676,
+  "runtime_s": 18.03
+}

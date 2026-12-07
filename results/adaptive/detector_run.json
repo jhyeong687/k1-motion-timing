@@ -1,0 +1,9 @@
+{
+  "stage": "detector",
+  "groups": 40,
+  "rows": 40,
+  "planned": 40,
+  "eligible": 40,
+  "simulated": 40,
+  "runtime_s": 31.2
+}

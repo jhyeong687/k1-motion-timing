@@ -1,0 +1,9 @@
+{
+  "stage": "train",
+  "groups": 12,
+  "rows": 4056,
+  "planned": 156,
+  "eligible": 156,
+  "simulated": 11868,
+  "runtime_s": 207.49
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "survey",
+  "groups": 6,
+  "rows": 546,
+  "planned": 42,
+  "eligible": 42,
+  "simulated": 552,
+  "runtime_s": 16.84
+}

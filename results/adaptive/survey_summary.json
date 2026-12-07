@@ -1,0 +1,11 @@
+{
+  "clock_delay_ticks": 2,
+  "inspected": 504,
+  "usable": 504,
+  "median_ticks": 3.0,
+  "p90_ticks": 5.0,
+  "early": 0,
+  "no_alarm": 0,
+  "sham_clips": 6,
+  "sham_alarms": 0
+}

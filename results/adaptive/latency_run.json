@@ -1,0 +1,9 @@
+{
+  "stage": "latency",
+  "groups": 4,
+  "rows": 1152,
+  "planned": 32,
+  "eligible": 32,
+  "simulated": 2596,
+  "runtime_s": 86.04
+}

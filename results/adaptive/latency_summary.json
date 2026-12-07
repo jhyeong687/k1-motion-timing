@@ -1,0 +1,46 @@
+{
+  "0": {
+    "n": 256,
+    "arms": [
+      46,
+      41,
+      44
+    ],
+    "ceiling": 62,
+    "room_vs_keep_pp": 6.25,
+    "room_vs_best_pp": 6.25
+  },
+  "2": {
+    "n": 256,
+    "arms": [
+      46,
+      39,
+      45
+    ],
+    "ceiling": 61,
+    "room_vs_keep_pp": 5.859375,
+    "room_vs_best_pp": 5.859375
+  },
+  "4": {
+    "n": 256,
+    "arms": [
+      46,
+      34,
+      41
+    ],
+    "ceiling": 56,
+    "room_vs_keep_pp": 3.90625,
+    "room_vs_best_pp": 3.90625
+  },
+  "6": {
+    "n": 256,
+    "arms": [
+      46,
+      38,
+      47
+    ],
+    "ceiling": 61,
+    "room_vs_keep_pp": 5.859375,
+    "room_vs_best_pp": 5.46875
+  }
+}
