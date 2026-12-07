@@ -214,6 +214,7 @@ def attitude_after_alarm():
     subset=data["primary"]
     groups=[("Reference unchanged","keep"), ("Phase detector + advance","phase-temporal-advance"),
             ("Raw detector + combined","raw-recalibrated-combined"),
+            ("Phase detector + attitude","phase-temporal-attitude"),
             ("Phase detector + combined","phase-temporal-combined")]
     fig,(a,b)=plt.subplots(1,2,figsize=(10.4,3.03),gridspec_kw={"width_ratios":[1.05,1.0]})
     fig.subplots_adjust(left=.25,right=.96,bottom=.19,top=.84,wspace=.75)
@@ -241,6 +242,42 @@ def attitude_after_alarm():
     output(fig,"contact-attitude-alert")
 
 
+def shadow_comparison():
+    study=SUMMARY["shadow"]
+    controls=(("keep","Keep"),("advance","Advance"),("delay","Delay"),
+              ("attitude","Attitude"),("combined","Both"),("worst-320","Shadow"))
+    fig,(a,b)=plt.subplots(1,2,figsize=(10.4,3.01),gridspec_kw={"width_ratios":[1.,1.12]})
+    fig.subplots_adjust(wspace=.42,bottom=.24,top=.84,left=.10,right=.97)
+    for mode,label,color,delta in (("single","One model",LT,-7),("worst","Two models, worst case",BLUE,7)):
+        for i,horizon in enumerate((160,320,480)):
+            item=study["behavior"][f"{mode}-{horizon}"]["vs_keep"][R]
+            x=horizon+delta
+            mean=item["pp"]
+            a.errorbar(x,mean,yerr=[[mean-item["ci"][0]],[item["ci"][1]-mean]],fmt="o",
+                       color=color,ms=4.8,lw=1.15,capsize=2,label=label if i==0 else None)
+    a.axhline(0,color=GRAY,lw=.8)
+    a.set_xticks([160,320,480])
+    a.set_xlabel("Forecast horizon (ms)")
+    a.set_ylabel("1.50 s rejoin change vs. keep (pp)")
+    a.grid(axis="y",color="#DBE4E9",lw=.55)
+    a.legend(loc="upper center",bbox_to_anchor=(.5,-.27),frameon=False,ncol=2)
+    counts=study["primary"]["counts"]
+    n=study["primary"]["n"]
+    for i,(key,label) in enumerate(controls):
+        face=BLUE if key=="worst-320" else LT
+        b.bar(i-.17,100*counts[key][R]/n,.31,color=face,edgecolor=BLUE,linewidth=.5,
+              label="Rejoin at 1.50 s" if i==0 else None)
+        b.bar(i+.17,100*counts[key]["full_fall"]/n,.31,color=RED if key=="worst-320" else "#D1AA9E",
+              edgecolor=RED,linewidth=.5,label="Full-clip fall" if i==0 else None)
+    b.set_xticks(range(len(controls)),[name for _,name in controls])
+    b.set_ylabel("Assigned scenarios (%)")
+    b.grid(axis="y",color="#DBE4E9",lw=.55)
+    b.legend(loc="upper center",bbox_to_anchor=(.5,-.27),frameon=False,ncol=2)
+    title(a,"A   Shadow prediction and horizon")
+    title(b,"B   Primary 320 ms shadow and fixed arms")
+    output(fig,"contact-shadow")
+
+
 if __name__=="__main__":
     atlas()
     landmark()
@@ -252,3 +289,5 @@ if __name__=="__main__":
         attitude_check()
     if "attitude-alert" in SUMMARY:
         attitude_after_alarm()
+    if "shadow" in SUMMARY:
+        shadow_comparison()

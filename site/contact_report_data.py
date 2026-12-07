@@ -78,6 +78,7 @@ def run():
         nominal = check["variants"]["nominal"]
         keep = nominal["paired"]["keep"]
         advance = nominal["paired"]["fixed-advance"]
+        attitude_only = nominal["attitude_only_vs_keep"]
         macro.update(
             AttitudeAvailable=r"\relax", AttitudeCases=f"{check['manifest']['scenarios']:,}",
             AttitudeNominal=f"{nominal['n']:,}", AttitudeBranches=f"{check['manifest']['branches']:,}",
@@ -91,6 +92,8 @@ def run():
             AttitudeFallUpperAdvance=signed(advance[F]["one_sided_upper95"]),
             AttitudeGate="met" if check["passes"] else "failed to meet",
             AttitudePilotVersusKeep=signed(check["pilot"]["paired"]["keep"][R]["pp"]),
+            AttitudeOnlyRejoin=signed(attitude_only[R]["pp"]), AttitudeOnlyRejoinCI=interval(attitude_only[R]),
+            AttitudeOnlyFall=signed(attitude_only[F]["pp"]), AttitudeOnlyFallCI=interval(attitude_only[F]),
         )
     if "attitude-alert" in d:
         closed = d["attitude-alert"]
@@ -98,6 +101,7 @@ def run():
         p = primary["paired"]["phase-temporal-advance"]
         q = primary["paired"]["raw-recalibrated-combined"]
         sham = closed["shams"]["phase-temporal-combined"]
+        only = closed["attitude_only_vs_keep_long"]
         macro.update(
             AttitudeAlertAvailable=r"\relax", AttitudeAlertCases=f"{closed['manifest']['scenarios']:,}",
             AttitudeAlertRollouts=f"{closed['manifest']['rollouts']:,}",
@@ -105,6 +109,23 @@ def run():
             AttitudeAlertDelta=signed(p[R]["pp"]), AttitudeAlertCI=interval(p[R]),
             AttitudeAlarmDelta=signed(q[R]["pp"]), AttitudeAlarmCI=interval(q[R]),
             AttitudeAlertShams=sham["n"], AttitudeAlertActs=sham["alarms"], AttitudeAlertFalls=sham["falls"],
+            AttitudeOnlyAlert=signed(only[R]["pp"]), AttitudeOnlyAlertCI=interval(only[R]),
+            AttitudeOnlyAlertFall=signed(only[F]["pp"]), AttitudeOnlyAlertFallCI=interval(only[F]),
+        )
+    if "shadow" in d:
+        study = d["shadow"]
+        primary = study["primary"]
+        best = study["best_fixed_descriptive"]
+        labels = {"keep":"keep", "advance":"fixed advance", "delay":"fixed delay",
+                  "attitude":"attitude correction", "combined":"combined control"}
+        e = primary["paired"]["keep"][R]
+        f = primary["paired"][best][R]
+        macro.update(
+            ShadowAvailable=r"\relax", ShadowCases=f"{primary['n']:,}", ShadowChosen=primary["counts"]["worst-320"][R],
+            ShadowKeep=primary["counts"]["keep"][R], ShadowBest=labels[best],
+            ShadowKeepDelta=signed(e["pp"]), ShadowKeepCI=interval(e),
+            ShadowBestDelta=signed(f["pp"]), ShadowBestCI=interval(f),
+            ShadowMedian=f"{study['forecast_wall_ms'][0]:.1f}", ShadowTail=f"{study['forecast_wall_ms'][1]:.1f}",
         )
     path=ROOT/"paper/contact-results.tex"
     path.write_text("\n".join("\\newcommand{\\"+name+"}{"+str(value)+"}" for name,value in macro.items())+"\n")

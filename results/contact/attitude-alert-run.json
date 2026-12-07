@@ -1,0 +1,8 @@
+{
+  "scenarios": 1440,
+  "sham_scenarios": 180,
+  "rollouts": 9140,
+  "seconds": 267.43,
+  "sha256": "fd4e9cd74143494b62aea1e48d1c0b5ef76f863883bb05416a1f0bd38796cc33",
+  "sham_sha256": "4b6f113cc1d1821e368be2268b50077c01a9777bf23365f514ac954ccad43668"
+}

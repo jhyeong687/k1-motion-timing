@@ -262,6 +262,10 @@ def audit_attitude():
         assert len(selected) == trials_per_variant
         baseline = ("keep", "fixed-advance", "fixed-delay", "attitude-4")
         result = attitude_endpoints(selected, "combined", baseline)
+        result["attitude_only_vs_keep"] = {
+            metric: comparison(selected, "attitude-4", "keep", metric)
+            for metric in (R, "terminal_rejoin", F)
+        }
         result["motions"] = {
             clip: attitude_endpoints([row for row in selected if row["clip"] == clip], "combined", baseline)
             for clip in spec["clips"]
@@ -296,6 +300,10 @@ def audit_attitude_alert():
     primary = [row for row in rows if row["pulse_ms"] == 240]
     result = {"primary": attitude_endpoints(primary, "phase-temporal-combined", baseline, groups),
               "all": attitude_endpoints(rows, "phase-temporal-combined", baseline, groups), "manifest": run}
+    result["attitude_only_vs_keep_long"] = {
+        metric: comparison(primary, "phase-temporal-attitude", "keep", metric, scene_fields=groups)
+        for metric in (R, "terminal_rejoin", F)
+    }
     result["shams"] = {
         name: {"alarms": sum(row["outcomes"][name]["effective_alarm"] is not None for row in shams),
                "falls": sum(row["outcomes"][name][F] for row in shams),
@@ -303,6 +311,36 @@ def audit_attitude_alert():
         for name in shams[0]["outcomes"]
     }
     return result
+
+
+def audit_shadow():
+    rows = read("shadow")
+    plan = json.loads((OUT / "shadow-lock.json").read_text())
+    run = json.loads((OUT / "shadow-run.json").read_text())
+    expected = (len(plan["clips"]) * plan["n_scenes"] * len(plan["ticks"]) * len(plan["doses_m_s"]) *
+                len(plan["directions"]) * len(plan["pulse_ms"]))
+    assert len(rows) == run["scenarios"] == expected
+    assert len({(keyed(row), row["pulse_ms"]) for row in rows}) == expected
+    modes = list(rows[0]["policies"])
+    baselines = list(plan["arm_set"])
+    for row in rows:
+        assert set(row["outcomes"]) == set(baselines) and set(row["policies"]) == set(modes)
+        row["outcomes"].update({mode: row["outcomes"][arm] for mode, arm in row["policies"].items()})
+    primary = "worst-320"
+    result = attitude_endpoints(rows, primary, baselines)
+    best = max(baselines, key=lambda arm: result["counts"][arm][R])
+    return {
+        "primary": result, "best_fixed_descriptive": best, "oracle": count_oracle(rows, baselines),
+        "behavior": {mode: {"switched": sum(row["policies"][mode] != "keep" for row in rows),
+                            "vs_keep": {m: comparison(rows, mode, "keep", m) for m in (R, F)},
+                            "selections": {arm: sum(row["policies"][mode] == arm for row in rows) for arm in baselines}}
+                     for mode in modes},
+        "pulses": {str(width): attitude_endpoints([r for r in rows if r["pulse_ms"] == width], primary, baselines)
+                   for width in plan["pulse_ms"]},
+        "forecast_wall_ms": [float(value) for value in np.quantile(
+            [row["forecast_wall_ms"] for row in rows], (.5, .9))],
+        "manifest": run,
+    }
 
 
 def main():
@@ -316,7 +354,8 @@ def main():
         if (OUT/(stage+".jsonl.gz")).exists():
             summary[stage]=audit_alert(stage)
     for stage, analysis in (("coupling",audit_coupling),("pose-timing",audit_pose),
-                            ("attitude-verification",audit_attitude),("attitude-alert",audit_attitude_alert)):
+                            ("attitude-verification",audit_attitude),("attitude-alert",audit_attitude_alert),
+                            ("shadow",audit_shadow)):
         if (OUT/(stage+".jsonl.gz")).exists():
             summary[stage]=analysis()
     write_json(OUT/"summary.json",summary)

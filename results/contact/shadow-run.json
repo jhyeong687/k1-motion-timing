@@ -1,0 +1,7 @@
+{
+  "scenarios": 2304,
+  "true_rollouts": 11520,
+  "shadow_rollouts": 23040,
+  "seconds": 299.19,
+  "sha256": "e5179af573380441bcf58e349ec1f7049501ffdffb05d9ce19ee40efa367ecc1"
+}

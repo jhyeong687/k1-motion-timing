@@ -75,6 +75,7 @@ def attitude_section(result):
     nominal = check["variants"]["nominal"]
     vs_keep = nominal["paired"]["keep"]
     vs_advance = nominal["paired"]["fixed-advance"]
+    secondary = nominal["attitude_only_vs_keep"]
     verdict = "사전에 정한 복귀·낙상 기준을 통과했다." if check["passes"] else "사전에 정한 복귀·낙상 기준에 미달했다."
     fixed_plot = figure("contact-attitude-verification", "기준 자세 보정의 복귀율과 클립 종료까지의 낙상률 변화",
                         "왼쪽은 1.5초 복귀율 변화, 오른쪽은 클립 종료까지의 낙상률 변화. 작은 수직선은 낙상률 변화의 단측 95% 상한이다.")
@@ -84,10 +85,13 @@ def attitude_section(result):
         p = alert["primary"]
         same_alarm = p["paired"]["phase-temporal-advance"][R]
         same_action = p["paired"]["raw-recalibrated-combined"][R]
+        attitude_only = alert["attitude_only_vs_keep_long"]
         sham = alert["shams"]["phase-temporal-combined"]
         alarms = (f'<h4>센서 경보 시점에 적용했을 때</h4><p>240 ms 외란 {p["n"]:,}건에서 같은 경보에 자세 보정을 추가한 '
                   f'복귀율 차이는 {effect(same_alarm)}였다. 보정 동작을 고정하고 경보만 바꾼 차이는 {effect(same_action)}였다. '
-                  f'무외란 {sham["n"]}건에서는 새 검출기가 {sham["alarms"]}번 보정을 실행했고 낙상은 {sham["falls"]}건이었다.</p>' +
+                  f'무외란 {sham["n"]}건에서는 새 검출기가 {sham["alarms"]}번 보정을 실행했고 낙상은 {sham["falls"]}건이었다.</p>'
+                  f'<p>부차 비교에서는 새 검출기가 자세 보정만 실행했을 때 유지 대비 복귀율이 {effect(attitude_only[R])}, '
+                  f'전체 낙상률이 {effect(attitude_only["full_fall"])} 변했다.</p>' +
                   figure("contact-attitude-alert", "느린 외란에서 센서 경보와 자세 보정을 조합한 비교",
                          "이전에 독립 검증한 검출기 자료를 새 보정 동작으로 다시 실행했다. 경보가 없었던 경우도 분모에 포함했다."))
     return f'''<div id="attitude-study">
@@ -95,9 +99,32 @@ def attitude_section(result):
 <p>센서로 읽은 몸통 기울기와 각속도로 목표 자세를 최대 4° 보정했다. 새 장면·외란 {check["manifest"]["scenarios"]:,}조건에서 기본 설정, 20 ms 추가 지연, 120 ms 외란을 비교했다.</p>
 <p>기본 설정에서 1.5초 복귀율은 유지 대비 {effect(vs_keep[R])}, 40 ms 고정 앞당김 대비 {effect(vs_advance[R])}였다.
 고정 앞당김 대비 전체 낙상률 변화의 단측 95% 상한은 {signed(vs_advance["full_fall"]["one_sided_upper95"])}%p였다. {verdict}</p>
+<p>부차 비교군인 자세 보정 단독은 기본 설정에서 유지 대비 복귀율 {effect(secondary[R])},
+전체 낙상률 {effect(secondary['full_fall'])}였다. 본 검증의 주 평가 대상은 앞당김과 자세 보정을 합친 동작이었다.</p>
 {fixed_plot}
 {attitude_videos()}
 {alarms}
+</div>'''
+
+
+def shadow_section(result):
+    if "shadow" not in result:
+        return ""
+    study = result["shadow"]
+    primary = study["primary"]
+    names = {"keep": "기준 유지", "advance": "40 ms 앞당김", "delay": "40 ms 지연",
+             "attitude": "4° 자세 보정", "combined": "앞당김과 자세 보정"}
+    best = study["best_fixed_descriptive"]
+    latency, slow = study["forecast_wall_ms"]
+    return f'''<div id="shadow-study">
+<h3>짧은 예측으로 개입을 골랐을 때</h3>
+<p>외란 시작 80 ms 뒤의 MuJoCo 상태에서 다섯 동작을 시험했다. 마찰이 다른 두 예측 모델에 남은 외란을 알려주지 않고,
+두 모델 중 더 나쁜 결과를 기준으로 동작을 골랐다. 320 ms 예측의 복귀율은 {primary['n']:,}조건에서 유지 대비
+{effect(primary['paired']['keep'][R])}, 같은 자료에서 성적이 가장 높았던 고정 동작인
+{names[best]} 대비 {effect(primary['paired'][best][R])}였다.</p>
+<p class="note">MuJoCo 상태를 직접 읽는 시험이다. 한 조건에서 480 ms까지 모든 후보를 계산한 벽시계 시간은 중앙값 {latency:.1f} ms,
+90백분위수 {slow:.1f} ms였다. 시뮬레이션에서 적용한 80 ms 개입 시각에는 계산 시간이 추가되지 않았다.</p>
+{figure('contact-shadow','예측 지평별 복귀율 변화와 고정 동작별 낙상·복귀율','왼쪽은 예측 길이에 따른 복귀율 변화와 95% 구간. 오른쪽은 주 비교인 320 ms 예측과 각 고정 동작의 결과다.')}
 </div>'''
 
 
@@ -135,6 +162,9 @@ def build():
     if "attitude-alert" in result:
         stage_files+=("attitude-alert", "attitude-alert-sham")
         raw_names.update({"attitude-alert":"센서 경보와 자세 보정", "attitude-alert-sham":"자세 보정 무외란 재실행"})
+    if "shadow" in result:
+        stage_files+=("shadow",)
+        raw_names["shadow"]="짧은 예측으로 개입 선택"
     files=[]
     for stage in stage_files:
         sourcefile=RESULTS/(stage+".jsonl.gz")
@@ -191,8 +221,9 @@ def build():
   {update}
   {detector_figure}
   {attitude_section(result)}
+  {shadow_section(result)}
   <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
-  <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li>{assets}</ul></details>
+  <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf?v=attitude-final" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li>{assets}</ul></details>
 </section>
 """
 

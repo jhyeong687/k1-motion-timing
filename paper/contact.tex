@@ -87,6 +87,8 @@ The locked confirmation changes the scene seed, push anchors, and impulses. It c
 
 There are \AttitudeCases{} matched scenarios and \AttitudeBranches{} branches. In the \AttitudeNominal{} nominal scenarios, the combined action rejoins \AttitudeCombined{}, compared with \AttitudeKeep{} for keep and \AttitudeAdvance{} for fixed advance. The scene-paired effects are \AttitudeVersusKeep{}~pp (\AttitudeKeepCI{}) versus keep and \AttitudeVersusAdvance{}~pp (\AttitudeAdvanceCI{}) versus fixed advance. Full-clip fall effects are \AttitudeFallVersusKeep{}~pp and \AttitudeFallVersusAdvance{}~pp, with one-sided 95\% upper bounds \AttitudeFallUpperKeep{}~pp and \AttitudeFallUpperAdvance{}~pp respectively. The candidate \AttitudeGate{} the joint gate: a $+3$~pp change versus keep, $+2$~pp versus advance, both lower rejoin confidence limits above zero, and both fall upper limits at most $+1$~pp.
 
+The attitude-only comparator changes nominal rejoin by \AttitudeOnlyRejoin{}~pp (\AttitudeOnlyRejoinCI{}) and full-clip falls by \AttitudeOnlyFall{}~pp (\AttitudeOnlyFallCI{}) versus keep. This secondary comparison suggests a role for orientation feedback by itself. The combined action was the primary confirmation candidate.
+
 \begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-verification.pdf}
 \caption{Independent combined phase and attitude confirmation. Capped intervals are two-sided 95\% scene-bootstrap intervals. Short vertical ticks in the fall panel denote one-sided 95\% upper limits. The dashed line marks the allowed 1 pp increase in fall risk.}
@@ -96,14 +98,27 @@ There are \AttitudeCases{} matched scenarios and \AttitudeBranches{} branches. I
 \ifdefined\AttitudeAlertAvailable
 \textbf{Causal alarm replay.} We replay the earlier independent detector cohort with the new control arms, using each detector's first alarm and retaining the original state and controller history. A missing alarm leaves the control unchanged. The 1.50~s endpoint includes 200~ms of rejoined tracking. Alarms after the endpoint cannot change earlier recovery. Across \AttitudeAlertCases{} pushes (\AttitudeAlertRollouts{} distinct rollouts), the long-pulse subset of \AttitudeAlertLongN{} is the primary contrast. Adding attitude feedback to advance at the phase detector's alarm changes rejoin by \AttitudeAlertDelta{}~pp (\AttitudeAlertCI{}). With the combined action held fixed, using the phase detector instead of the recalibrated raw detector changes rejoin by \AttitudeAlarmDelta{}~pp (\AttitudeAlarmCI{}). Of \AttitudeAlertShams{} no-push replays the phase detector triggers \AttitudeAlertActs{} combined interventions, with \AttitudeAlertFalls{} falls in that arm. This is a replay on a previously evaluated acquisition cohort.
 
+In a secondary contrast, the attitude-only action after the same phase detector changes rejoin by \AttitudeOnlyAlert{}~pp (\AttitudeOnlyAlertCI{}) and full-clip falls by \AttitudeOnlyAlertFall{}~pp (\AttitudeOnlyAlertFallCI{}) versus keep on long pulses.
+
 \begin{figure*}[t]
 \centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-alert.pdf}
 \caption{Causal alarm replay for 240~ms pulses. Bars include every assigned scenario, including absent alarms. Differences use 95\% paired intervals over clip and randomized scene.}
 \end{figure*}
 \fi
 
+\ifdefined\ShadowAvailable
+\textbf{Force-blind short forecasts.} In a new grid of \ShadowCases{} matched scenarios, we initialize each counterfactual at the simulator state available 80~ms after the push begins. The two shadow plants use different fixed friction values and zero future applied force. The candidate minimizes the worst of two tracking-violation scores over the latter half of a 320~ms forecast, with a penalty for predicted falls. It retains the original reference when the improvement in score is below the frozen margin. The 320~ms candidate rejoins \ShadowChosen{} scenarios versus \ShadowKeep{} for keep, a paired change of \ShadowKeepDelta{}~pp (\ShadowKeepCI{}). Relative to the strongest fixed arm on this grid (\ShadowBest{}), the descriptive difference is \ShadowBestDelta{}~pp (\ShadowBestCI{}).
+
+Forecasts use privileged simulator integration state and a scheduled onset. The test applies every recorded decision at the shared synthetic latency. Measuring both shadow models and all actions out to 480~ms on the Mac gives a median \ShadowMedian{}~ms and 90th percentile \ShadowTail{}~ms of wall time per decision under concurrent execution. A real-time sensor-only implementation and a latency-adjusted comparison remain distinct tests.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/contact-shadow.pdf}
+\caption{Force-blind shadow forecasts. Panel A compares the horizon and model variants to keeping the reference, with paired 95\% scene-bootstrap intervals. Panel B evaluates the primary 320~ms selection and each fixed arm in the same true simulator.}
+\end{figure*}
+\fi
+
 \section{Interpretation and artifacts}
-The state-conditioned timing opportunity in single simulations and the opportunity that persists under execution changes are different quantities. Effects are conditional on the frozen assets, simulated disturbance profiles, and evaluation horizon. The G1 results do not isolate tracker choice from morphology. Hardware contact instrumentation and measured IMU and joint-sensor noise are outside these experiments. Raw trajectories' outcomes, model and program hashes, summary calculations, and two replay examples are archived with the public project.\footnote{\url{https://jhyeong687.github.io/k1-motion-timing/}}
+The state-conditioned timing opportunity in single simulations and the opportunity that persists under execution changes are different quantities. Effects are conditional on the frozen assets, simulated disturbance profiles, and evaluation horizon. The G1 results do not isolate tracker choice from morphology. Hardware contact instrumentation and measured IMU and joint-sensor noise are outside these experiments. Raw trajectories' outcomes, model and program hashes, summary calculations, and paired replay examples are archived with the public project.\footnote{\url{https://jhyeong687.github.io/k1-motion-timing/}}
 
 \begin{thebibliography}{5}
 \bibitem{reset} J.~Nakanishi et al., Phase resetting and frequency adaptation for humanoid locomotion, Humanoids, 2004.
