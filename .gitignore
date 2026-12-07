@@ -7,3 +7,5 @@ __pycache__/
 *.blg
 *.toc
 experiment/_progress/
+
+results/adaptive/_jobs/
