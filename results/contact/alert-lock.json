@@ -1,0 +1,40 @@
+{
+  "clips": [
+    "dance1",
+    "dance2",
+    "squat"
+  ],
+  "seeds": {
+    "fit": 2026120801,
+    "calibrate": 2026120805,
+    "final": 2026120809
+  },
+  "fit_per_clip": 12,
+  "calibrate_per_clip": 30,
+  "final_per_clip": 30,
+  "arrival_ms": 120,
+  "pulse_ms": [
+    100,
+    220
+  ],
+  "doses_m_s": [
+    0.3,
+    0.6,
+    0.9,
+    1.3
+  ],
+  "joint_initial_phase_noise_scales": [
+    0.0,
+    0.75,
+    1.5
+  ],
+  "conformal_alpha": 0.02,
+  "lowpass_poles": [
+    0.55,
+    0.85
+  ],
+  "phase_smoothing_frames": 5,
+  "source_sha256": "956c305829207e51887a0d42a3a59f8ea4c8f6471078e8c991c71768f53d99f7",
+  "synthetic_sensor_sha256": "deffc89375a69f407c5560c4d51526afe2adad9622f9b12fe75a750a8136cae1",
+  "old_detector_sha256": "8f9fd89c829dba90a418947aeed0c194cf393b6ab864026d96eef2f58f9de306"
+}

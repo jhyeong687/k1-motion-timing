@@ -1,0 +1,42 @@
+{
+  "clips": [
+    "dance1",
+    "dance2"
+  ],
+  "scenes_per_clip": 30,
+  "seed": 2026120789,
+  "sensor_seed": 2026120791,
+  "pulse_ms": [
+    100,
+    220
+  ],
+  "doses_m_s": [
+    0.3,
+    0.6,
+    0.9,
+    1.3
+  ],
+  "basis": [
+    "gyroscope rad/s",
+    "gravity direction",
+    "joint rad",
+    "joint rad/s"
+  ],
+  "white_std": [
+    0.05,
+    0.01,
+    0.003,
+    0.05
+  ],
+  "episode_bias_std": [
+    0.025,
+    0.005,
+    0.002,
+    0.02
+  ],
+  "temporal_autocorrelation": 0.65,
+  "target_detection_ms": 120,
+  "source_sha256": "deffc89375a69f407c5560c4d51526afe2adad9622f9b12fe75a750a8136cae1",
+  "old_detector_sha256": "8f9fd89c829dba90a418947aeed0c194cf393b6ab864026d96eef2f58f9de306",
+  "asset_lock_sha256": "5304456ef1ab3c122253ca7a7bad6ff74b2792aafa5ff3d49d8c63e1166bf58d"
+}

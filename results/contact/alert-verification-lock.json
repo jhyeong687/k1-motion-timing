@@ -1,0 +1,49 @@
+{
+  "clips": [
+    "dance1",
+    "dance2",
+    "squat"
+  ],
+  "seeds": {
+    "fit": 2026120821,
+    "calibrate": 2026120825,
+    "final": 2026120829
+  },
+  "fit_per_clip": 16,
+  "calibrate_per_clip": 40,
+  "final_per_clip": 60,
+  "arrival_ms": 120,
+  "pulse_ms": [
+    120,
+    240
+  ],
+  "doses_m_s": [
+    0.45,
+    0.75,
+    1.05,
+    1.35
+  ],
+  "joint_initial_phase_noise_scales": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "conformal_alpha": 0.01,
+  "lowpass_poles": [
+    0.55,
+    0.85
+  ],
+  "phase_smoothing_frames": 5,
+  "comparators": [
+    "frozen",
+    "raw-recalibrated",
+    "pooled-temporal",
+    "phase-temporal"
+  ],
+  "primary_population": "240 ms pulses pooled over the four assigned magnitudes",
+  "utility": "first alarm within 120 ms and before a fall with no pre-onset alarm",
+  "lossless_scores": "for every comparator, the earliest alarm determines the assigned result",
+  "source_sha256": "1f01246e30b4becd763e1dd61f3cc6d685e6a5e494441c0cf46006e1167f74de",
+  "building_block_sha256": "956c305829207e51887a0d42a3a59f8ea4c8f6471078e8c991c71768f53d99f7"
+}
