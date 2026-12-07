@@ -9,3 +9,5 @@ __pycache__/
 experiment/_progress/
 
 results/adaptive/_jobs/
+
+results/contact/_jobs/

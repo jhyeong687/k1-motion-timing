@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "contact_study.py": "ad2bc425068d19cbe0df493b3cc5c68255314f4d3e2532e1d5db9349614ba962",
+    "contact_protocol.json": "1cb3858e44a3dedc8d402c624654a3902bf164fce177f4bf7295028a90cc1be0",
+    "adaptive_control.py": "eea997953c562b986276af92f6c8c72a11c3d7f001ac455073fbe43e7f2138cd",
+    "sim.py": "fd1d31cb546ce21661c228da1c5ea2b9c1da78fde8a4c85a4ac2e724a46d2bec",
+    "robotis.py": "293331ede3d11c2b2ce70c61ea4b22aa7d1528ee630c677c5b4f79a0b5bff5f6",
+    "protocol.json": "6ab93ef39e115b84223721fe200cfcb23daa6449d0b93ec69afb889502680871",
+    "detector.json": "8f9fd89c829dba90a418947aeed0c194cf393b6ab864026d96eef2f58f9de306"
+  },
+  "assets": {
+    "ai_sapiens_sim2real/config/k1_config.yaml": "d46449a1e3134325bafdcc9376932bbaecd01d9501a548bdf0a24a88bb63837f",
+    "ai_sapiens_description/mujoco/k1_rev2/scene.xml": "b323c5b9d80a8d416da34c4aff083f61a96d34c66365c6a9c6d34b733f9450a3",
+    "ai_sapiens_description/mujoco/k1_rev2/k1.xml": "2baf63f7bf113b09719707e5e22ccb125a3cd272758e256524d535a2a0133462",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/exported/policy.onnx": "2e6cac6ba6d5ea5702cee3f47617618b0fb8951783ebcc323b948ccf1c4eb98b",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/params/sim2real.yaml": "1e74ce5f92d3776cb23145dbc8db5c43911754e725cea22cb96c43a19f8668d0",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/params/dance1.csv": "5129fbc1d657d9529eb3fb7beedcf173f05e20839d8b34bf6ce13eef12c2f493",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/exported/policy.onnx": "9be08b1009ab834e8cdead4fe54df80e8a728f947541b653c6396b2071c54c49",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/params/sim2real.yaml": "1e74ce5f92d3776cb23145dbc8db5c43911754e725cea22cb96c43a19f8668d0",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/params/dance2.csv": "aa2add063a7f01336fe47696eee2ac4e25bbf9f95d0cda523ecec1226e0bbeeb"
+  },
+  "versions": {
+    "mujoco": "3.3.7",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.4.6",
+    "machine": "arm64"
+  }
+}
