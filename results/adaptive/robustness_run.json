@@ -1,0 +1,9 @@
+{
+  "stage": "robustness",
+  "groups": 28,
+  "rows": 560,
+  "planned": 112,
+  "eligible": 112,
+  "simulated": 1484,
+  "runtime_s": 56.56
+}

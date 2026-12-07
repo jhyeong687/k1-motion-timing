@@ -1,0 +1,63 @@
+\section{Follow-up: Causal Timing Selection}
+\label{sec:adaptive}
+A retrospective selector could choose whichever timing arm happened to rejoin in 869 of 3,456 original Dance2 conditions. The original clock rejoined in 660. In these same conditions, 62 rejoined only with the original clock. These quantities set a hindsight ceiling and expose a cost of changing phase unnecessarily. A controller can realize an improvement only if it makes the choice from observations available at the time.
+
+\subsection{First alarm and timing choices}
+We detect a disturbance from the angular velocity and gravity direction at the pelvis IMU and from measured joint position and velocity. Four residual groups compare these measurements with the current reference. We normalize group RMS values using undisturbed training clips and take the largest normalized residual. The first two consecutive abnormal 50~Hz samples after a 400~ms warm-up cause a single decision. The threshold is the higher empirical 97th percentile of the maximum sustained score per clean development clip. The detector sees neither the applied wrench nor simulated contact forces. Early alarms are carried through the later imposed push and missed or post-fall alarms remain in the assigned denominator.
+
+Five controllers are paired at that first decision: original clock, fixed delay, fixed advance, a phase-only selector, and a sensor selector. Reference gravity, angular velocity, and knee/ankle references describe phase. The sensor selector also uses the latest, mean and change of the residuals in a six-sample causal history. For each timing arm we fit a ridge-regularized logistic model of terminal rejoin. A change is applied only when the predicted gain clears a threshold tuned on separate development seeds and time blocks. We choose the best fixed comparator on those same development blocks and freeze it before evaluation. The ONNX tracker and clock shape are unchanged. An auxiliary evaluation substitutes the simulator-provided onset and a common fixed latency for the detector. The survey median was \AdaptiveDevMedian{}~ms, yielding a \AdaptiveClockDelay{}~ms scheduled latency under the nearest-grid rule.
+
+\subsection{A new evaluation wave}
+We use \AdaptiveScenes{} independently drawn Dance2 scenes with 16 new onset times in withheld phase blocks, four directions and three impulse levels. The same \AdaptiveContexts{} pushed conditions are evaluated in each timing protocol. A common unchanged probe provides the first alarm and history. Controller branches are re-simulated from the same prefix. Identical event and offset assignments share one simulation. Primary scoring uses terminal rejoin and the original reference at the end of the clip. All contrasts are averaged within scene and bootstrapped across scenes.
+
+The prespecified decision uses a terminal rejoin estimate of at least +3~pp and a 95\% lower endpoint above zero versus keep, a 95\% lower endpoint above zero versus the locked fixed arm, a one-sided 95\% upper bound on full-clip fall increase of at most +1~pp, and an observed undisturbed alarm fraction of at most 5\%. The phase-only comparison tests the additional contribution of the sensor history. The scene-count planning calculation selected \AdaptiveScenes{} from the allowed 12/24/48 grid (normal-approximation target \AdaptiveTargetN{}); it uses development variability and does not guarantee precision for every secondary endpoint.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=.91\textwidth]{figures/adaptive-comparison.pdf}
+ \caption{Locked Dance2 follow-up. (A) Terminal rejoin for the five paired arms with simulator-supplied timing and with the first sensor alarm. (B) Scene-bootstrap 95\% intervals for the comparisons involving the sensor selector. The fall contrast measures any fall before the end of the clip.}
+ \label{fig:adaptive-comparison}
+\end{figure*}
+
+\begin{table*}[!t]
+ \centering
+ \caption{Terminal rejoin counts on assigned pushed conditions. The final two columns report any fall and any nonzero timing command with sensor-triggered Dance2. Rows can share a simulation when commands are identical.}
+ \begin{tabular}{lrrrrr}
+ \toprule
+ Controller & Dance2 onset supplied & Dance2 sensor alarm & Squat sensor alarm & Dance2 falls & Dance2 nonzero commands \\
+ \midrule
+ \AdaptiveOutcomeRows
+ \bottomrule
+ \end{tabular}
+ \label{tab:adaptive-arms}
+\end{table*}
+
+\subsection{Measured gains and alarm latency}
+The sensor selector rejoins in \AdaptiveSensorCount{} conditions, versus \AdaptiveKeepCount{} with the original clock. Its paired terminal rejoin change is $\AdaptiveKeepChange$~pp ($[\AdaptiveKeepCI]$) against the original clock, $\AdaptiveFixedChange$~pp ($[\AdaptiveFixedCI]$) against the locked \AdaptiveFixedName{} arm, and $\AdaptivePhaseChange$~pp ($[\AdaptivePhaseCI]$) against phase-only selection (Fig.~\ref{fig:adaptive-comparison}, Table~\ref{tab:adaptive-arms}). It changes full-clip fall risk by $\AdaptiveFallChange$~pp ($[\AdaptiveFallCI]$), with a one-sided upper bound of $\AdaptiveFallUpper$~pp. The joint decision rule was \AdaptiveGate{}. The locked fixed arm independently rejoined in \AdaptiveFixedCount{} conditions, $\AdaptiveFixedVsKeep$~pp above the original clock. The hindsight ceiling under the same detector was \AdaptiveOracle{} recoveries. Relative to the original clock, the selector gained \AdaptiveGains{} and lost \AdaptiveLosses{} recoveries.
+
+With the simulator-supplied onset, the selector changes terminal rejoin by $\AdaptiveClockChange$~pp ($[\AdaptiveClockCI]$) versus keep and $\AdaptiveClockFixedChange$~pp ($[\AdaptiveClockFixedCI]$) versus its locked fixed arm. These comparisons answer separate questions because the decision time and fitted selectors differ. The sensor detector locates \AdaptiveAlarmCount{} pushes after onset and before a recorded fall, with median \AdaptiveAlarmMedian{}~ms and 90th percentile \AdaptiveAlarmNinety{}~ms (Fig.~\ref{fig:adaptive-latency}). It produces \AdaptiveAlarmPrior{} early, \AdaptiveAlarmMiss{} absent and \AdaptiveAlarmAfterFall{} post-fall first alarms. \AdaptiveShamCount{} of \AdaptiveShamN{} distinct zero-force scenes generate an alarm. The sensor selector shifts the clock in \AdaptiveShamChanges{} of these scenes. These fractions describe a finite scene cohort.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=.71\textwidth]{figures/adaptive-latency.pdf}
+ \caption{Timing in development and evaluation. (A) The per-condition upper bound uses the outcomes of all three clock arms at each assigned latency. (B) Distribution of valid first sensor alarms in held-out Dance2. It excludes pre-push and post-fall alarms and misses, which remain in the primary denominator.}
+ \label{fig:adaptive-latency}
+\end{figure*}
+
+\subsection{Transfer and sensitivity}
+The same fitted detector and timing models are evaluated on a separately trained Squat tracker, with independent scenes and conserved force direction definitions. Impulse doses of \AdaptiveSquatDoses{}~m/s were chosen from separate Squat baseline calibration. Across \AdaptiveSquatCount{} pushed conditions, the selector changes terminal rejoin by $\AdaptiveSquatChange$~pp ($[\AdaptiveSquatCI]$) versus keep. Of these pushes, \AdaptiveSquatValid{} produce a valid first alarm, and \AdaptiveSquatShamCount{} of \AdaptiveSquatShamN{} zero-force scenes generate an alarm (Fig.~\ref{fig:adaptive-transfer}). This is a combined policy/clip transfer check.
+
+The four-scene matched subset separates physics timestep (1 and 0.5~ms), pulse width (80 and 120~ms at fixed impulse), 0.65-fold friction, and one 20~ms sensor or command delay (Fig.~\ref{fig:adaptive-robust}). This is a sensitivity study of the same frozen controller. Results are descriptive and use the matched nominal subset.
+
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=.71\textwidth]{figures/adaptive-squat.pdf}
+ \caption{Final assigned outcomes with the same alarm and selector on Dance2 and Squat. The impulse grid is calibrated per clip. The experiment changes tracker and reference together.}
+ \label{fig:adaptive-transfer}
+\end{figure*}
+\begin{figure*}[!t]
+ \centering
+ \includegraphics[width=.71\textwidth]{figures/adaptive-robustness.pdf}
+ \caption{Change relative to the original clock on a matched held-out subset, varying one setting at a time. Four scene draws are used in each row.}
+ \label{fig:adaptive-robust}
+\end{figure*}

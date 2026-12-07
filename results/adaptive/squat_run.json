@@ -1,0 +1,9 @@
+{
+  "stage": "squat",
+  "groups": 12,
+  "rows": 1872,
+  "planned": 144,
+  "eligible": 144,
+  "simulated": 5336,
+  "runtime_s": 255.35
+}

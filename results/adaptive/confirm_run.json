@@ -1,0 +1,9 @@
+{
+  "stage": "confirm",
+  "groups": 12,
+  "rows": 4992,
+  "planned": 192,
+  "eligible": 192,
+  "simulated": 14604,
+  "runtime_s": 424.68
+}

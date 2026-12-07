@@ -6,7 +6,7 @@
 
 A temporary 40 ms delay in the reference clock reduced acute falls by **2.89 percentage points** on the held-out Dance2 grid. The 95% scene-bootstrap interval was −3.79 to −1.91 pp. The prespecified improvement threshold was 8 pp. Through the remainder of the clip, the delay increased overall fall risk by **2.17 pp** and reduced terminal rejoin by **2.31 pp**. In all arms, 2,640 of 10,368 pushed Dance2 branches registered a first fall after the 1.20 s acute horizon.
 
-The scientific results use two frozen public ROBOTIS K1 trackers in MuJoCo. The 23,808 rollouts include paired repeat simulations and shared no-push controls. The statistical units for confirmation are the 12 independent scene draws. The onset is known to the clock intervention. The paper describes the simulation and policy scope.
+The initial fixed-clock results use two frozen public ROBOTIS K1 trackers in MuJoCo. The 23,808 rollouts include paired repeat simulations and shared no-push controls. The statistical units for confirmation are the 12 independent scene draws. The onset is known to the clock intervention. The paper describes the simulation and policy scope.
 
 ## Published record
 
@@ -20,7 +20,7 @@ The scientific results use two frozen public ROBOTIS K1 trackers in MuJoCo. The 
 | `results/summary.json` | Outcome counts, paired bootstrap effects and runtime |
 | `results/demo.json` | Identity and outcomes of each verified paired replay |
 | `paper/` | RSS-format LaTeX source, generated results and vector figures |
-| `docs/` | GitHub Pages files, including seven MP4 replays |
+| `docs/` | GitHub Pages files, including the original seven MP4 replays and the follow-up comparisons |
 
 Within a stage and variant, pair trials by `scene`, `onset_tick`, `direction_deg` and `dose_m_s`. `clock_offset_ms` identifies the treatment arm. An impulse divided by simulated mass is given in `dose_m_s`. Direction `-1` is the matched no-push branch. Angles are body-relative at branching unless the column is labeled `world_direction_deg`. Event times `first_fall_s` and `first_rejoin_s` are relative to checkpoint onset. An empty event means it was not recorded through `horizon_s`. `first_rejoin_s` describes the first qualifying dwell, whereas `terminal_rejoin` requires the final dwell and no fall. Full fidelity, eligibility and counting rules are in [`experiment/PROTOCOL.md`](experiment/PROTOCOL.md).
 
@@ -48,6 +48,26 @@ python site/build.py
 For a fresh simulation check with the shipped lock, run `python experiment/run.py confirm --workers 8` and `python experiment/run.py sensitivity --workers 8` in a disposable clone. The source, assets and archived Dance1 calibration must match the lock. Use `develop`, `calibrate`, `freeze`, `confirm`, `sensitivity`, then `report` in that order for a separately locked reproduction. Start that reproduction in a separate copy with an empty results directory and no saved worker groups. Contact trajectories and exact replay outcomes can change with numerical platform or runtime, especially near the threshold. We measured that sensitivity directly for selected MuJoCo settings.
 
 Build the experimental report with `cd paper && tectonic main.tex`. The LaTeX class is the official [RSS template](https://roboticsconference.org/information/cfp/). To preview the existing site, run `python -m http.server --directory docs` and open `http://localhost:8000`. The early Dance1 onset-pair clip is an archived pilot and uses a separate pelvis-height fall criterion. The six paired Dance1 and Dance2 examples are regenerated and checked against their recorded trial metrics by `experiment/replays.py`. The site player plots their archived pelvis height traces against replay time.
+
+## Follow-up on the first sensor alarm
+
+The locked follow-up pairs five arms (keep, fixed delay, fixed advance, phase-only selection, and sensor selection) on new Dance2 conditions. It includes a separately trained Squat tracker as a transfer test and matched settings for timestep, force-pulse duration, friction and observation/actuation delays. Read the [follow-up protocol](experiment/ADAPTIVE_PROTOCOL.md) and [frozen model and manifest](results/adaptive/lock.json).
+
+- Follow-up development histories and comparison labels are archived under `results/adaptive/`. The detector and scenario survey consume causal reference-aligned errors from pelvis IMU and joints. Each result records the trial's planned onset, first alarm, eligibility and the actual command.
+- The held-out records contain grouped outcomes for the five assigned arms and the three clock alternatives used for the hindsight ceiling. The CSVs served from `docs/assets/` expand them to one row per arm. Repeated sham rows at different checkpoints share a no-force scene. The published alarm fractions count each physical scene once.
+- The analysis applies paired scene-level bootstrap intervals. `*_run.json` counts executions including nominal traces and probes. Identical controller assignments reuse the same simulation.
+
+In a new checkout, verify the existing assets and wave locks, then reproduce the follow-up analyses and media:
+
+```sh
+python tests/check_adaptive.py
+python experiment/adaptive_analysis.py
+python experiment/adaptive_figures.py
+python experiment/adaptive_replays.py
+python site/build.py
+```
+
+To simulate the held-out wave using the shipped lock, rerun `python experiment/adaptive_study.py confirm --workers 8`, then the same command with `robustness` and `squat`. Use a disposable checkout to avoid replacing the archival outputs. To reconstruct the lock with matching software and CPU behavior, run `detector`, `survey`, `latency`, `train`, `validate`, `squat_cal` and then `freeze` in an independent reproduction. See the JSON protocol for explicit scene seeds and grids.
 
 ## Attribution
 

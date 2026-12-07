@@ -1,0 +1,68 @@
+{
+  "adaptive-dance2-a": {
+    "clip": "Dance2",
+    "scene": 9,
+    "direction": 90,
+    "dose": 1.7,
+    "onset": 2.1,
+    "delay_ms": 80,
+    "pair": [
+      {
+        "policy": "keep",
+        "offset": 0,
+        "outcome": "Late fall",
+        "fall": 2.668
+      },
+      {
+        "policy": "sensor",
+        "offset": 40,
+        "outcome": "Terminal rejoin",
+        "fall": null
+      }
+    ]
+  },
+  "adaptive-dance2-b": {
+    "clip": "Dance2",
+    "scene": 3,
+    "direction": 90,
+    "dose": 1.7,
+    "onset": 2.18,
+    "delay_ms": 60,
+    "pair": [
+      {
+        "policy": "keep",
+        "offset": 0,
+        "outcome": "Terminal rejoin",
+        "fall": null
+      },
+      {
+        "policy": "sensor",
+        "offset": 40,
+        "outcome": "Late fall",
+        "fall": 2.612
+      }
+    ]
+  },
+  "adaptive-squat": {
+    "clip": "Squat",
+    "scene": 2,
+    "direction": 90,
+    "dose": 1.4,
+    "onset": 1.5,
+    "delay_ms": 100,
+    "pair": [
+      {
+        "policy": "keep",
+        "offset": 0,
+        "outcome": "Terminal rejoin",
+        "fall": null
+      },
+      {
+        "policy": "sensor",
+        "offset": -40,
+        "outcome": "Late fall",
+        "fall": 3.178
+      }
+    ]
+  }
+}

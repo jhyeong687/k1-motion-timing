@@ -156,6 +156,13 @@ def main():
               'CONFIRM_NOTE':escape(note), 'TABLE':''.join(table), 'CASES':generate_replays(cases,heights),
               'DEMO_CAPTION':escape(CASE_COPY['holdout'][1])}
     page = TEMPLATE.read_text()
+    from build_adaptive import build
+    adaptive = RESULTS/'adaptive'
+    followup = (adaptive/'summary.json').exists() and (adaptive/'demos.json').exists()
+    page = page.replace('@@ADAPTIVE@@', build() if followup else '')
+    page = page.replace('@@LEDE@@', '밀린 K1이 센서로 외란을 감지하고 박자를 골랐을 때, 원래 동작으로 돌아올 수 있을까?' if followup
+                        else '같은 자세에서 같은 힘으로 밀었을 때, 기준 동작을 40&nbsp;ms 늦추면 로봇은 균형을 되찾을까?')
+    page = page.replace('@@ADAPTIVE_NAV@@', '<a href="#adaptive">후속 실험</a>' if followup else '')
     for key, value in values.items():
         page = page.replace(f'@@{key}@@', value)
     assert '@@' not in page

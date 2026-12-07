@@ -1,0 +1,32 @@
+<section class="chapter followup" id="adaptive" aria-labelledby="adaptive-title">
+  <header>
+    <p class="stamp">FOLLOW-UP / DANCE2 · SQUAT</p>
+    <h2 id="adaptive-title">밀린 로봇이 스스로 박자를 고를 수 있을까?</h2>
+    <p>갱신된 실험에서는 IMU와 관절 상태로 외란을 검출하고 기준 박자를 유지할지, 40 ms 늦출지, 40 ms 앞당길지 선택한다. @@ADAPTIVE_CONTEXT@@</p>
+  </header>
+  <p class="followup-result"><strong>@@ADAPTIVE_GATE@@</strong> @@ADAPTIVE_SUMMARY@@</p>
+  <figure class="paper-figure"><a href="assets/adaptive-comparison.png"><img loading="lazy" src="assets/adaptive-comparison.png" alt="시뮬레이터가 시점을 알려주는 조건과 센서 감지 조건에서 5개 비교군의 동작 복귀율과 장면별 신뢰구간"></a><figcaption>같은 외란과 개입 시점에서 기준 박자, 고정 지연·앞당김, 모션 구간 선택기, 센서 선택기를 비교했다.</figcaption></figure>
+  <details class="fold"><summary>외란을 준 조건별 동작 복귀 수</summary><div class="table-scroll" tabindex="0" role="region" aria-label="후속 동작 복귀 결과"><table><thead><tr><th scope="col">비교군</th><th scope="col">Dance2 · 시점 제공</th><th scope="col">Dance2 · 센서 검출</th><th scope="col">Squat · 센서 검출</th></tr></thead><tbody>@@ADAPTIVE_ROWS@@</tbody></table></div></details>
+  <details class="fold"><summary>사전에 고정한 성능 기준</summary><ul class="followup-checks">@@ADAPTIVE_CHECKS@@</ul></details>
+
+  <h3 class="followup-subhead">같은 외란, 두 갈래</h3>
+  <div class="followup-films">@@ADAPTIVE_UPLOAD@@</div>
+
+  <h3 class="followup-subhead">검출까지 걸린 시간</h3>
+  <p>@@ADAPTIVE_ALARMS@@</p>
+  <figure class="paper-figure"><a href="assets/adaptive-latency.png"><img loading="lazy" src="assets/adaptive-latency.png" alt="개발 중 타이밍 개입의 최대 복귀 여지와 본평가에서 측정한 외란 감지 지연의 분포"></a><figcaption>왼쪽은 시뮬레이터가 외란 시점을 알려준 개발용 상한이고, 오른쪽은 센서로 감지한 본평가 결과다.</figcaption></figure>
+
+  <h3 class="followup-subhead">다른 모션과 물리 설정</h3>
+  <p>@@ADAPTIVE_TRANSFER@@</p>
+  <div class="followup-plots">
+    @@ADAPTIVE_SQUAT_VIDEO@@
+    <figure class="paper-figure"><a href="assets/adaptive-squat.png"><img loading="lazy" src="assets/adaptive-squat.png" alt="Dance2와 Squat 각각에서 센서 기반 선택이 복귀와 낙상에 미치는 결과"></a><figcaption>Dance2와 Squat은 독립 모션·추종기이며 집계는 따로 계산했다.</figcaption></figure>
+  </div>
+  <figure class="paper-figure"><a href="assets/adaptive-robustness.png"><img loading="lazy" src="assets/adaptive-robustness.png" alt="적분 간격, 외란 길이, 마찰과 센서 명령 지연에 따른 복귀와 낙상 차이"></a><figcaption>같은 네 장면의 부분집합에서 설정을 하나씩 바꾼 민감도 실험.</figcaption></figure>
+  <ul class="downloads">
+    <li><a href="assets/adaptive-confirm.csv.gz" download>Dance2 후속 본평가 <span>CSV.GZ</span></a></li>
+    <li><a href="assets/adaptive-squat.csv.gz" download>Squat 전이 평가 <span>CSV.GZ</span></a></li>
+    <li><a href="assets/adaptive-robustness.csv.gz" download>후속 물리·지연 민감도 <span>CSV.GZ</span></a></li>
+    <li><a href="https://github.com/jhyeong687/k1-motion-timing/blob/main/experiment/ADAPTIVE_PROTOCOL.md">평가 기준과 비교군 <span>PROTOCOL</span></a></li>
+  </ul>
+</section>
