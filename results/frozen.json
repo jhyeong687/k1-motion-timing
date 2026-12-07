@@ -1,0 +1,28 @@
+{
+  "protocol_revision": "v1.0.0",
+  "primary_comparison": "delay_vs_original_sham_adjusted_acute_fall",
+  "calibration_scenes": 6,
+  "calibration_scene_sd": 0.015746696857885985,
+  "normal_approximation_target_n": 1,
+  "confirmation_scenes": 12,
+  "estimation_only_by_power_cap": false,
+  "calibration_sha256": "168e3e4a14a417abde3a2f951440ffaa2625cd7a2efa5776a9cb61f0035711ee",
+  "experiment_hashes": {
+    "protocol.json": "6ab93ef39e115b84223721fe200cfcb23daa6449d0b93ec69afb889502680871",
+    "robotis.py": "293331ede3d11c2b2ce70c61ea4b22aa7d1528ee630c677c5b4f79a0b5bff5f6",
+    "sim.py": "fd1d31cb546ce21661c228da1c5ea2b9c1da78fde8a4c85a4ac2e724a46d2bec",
+    "run.py": "4bf8441d66df69de67970cef3ad4fd298aa57ce67e7800eb103c9b0382d525e3",
+    "analyze.py": "03b8d03f0eb0f3f44211103bb57d01787260acd44e52e7bcacd1da8bf32e4387"
+  },
+  "asset_hashes": {
+    "ai_sapiens_sim2real/config/k1_config.yaml": "d46449a1e3134325bafdcc9376932bbaecd01d9501a548bdf0a24a88bb63837f",
+    "ai_sapiens_description/mujoco/k1_rev2/scene.xml": "b323c5b9d80a8d416da34c4aff083f61a96d34c66365c6a9c6d34b733f9450a3",
+    "ai_sapiens_description/mujoco/k1_rev2/k1.xml": "2baf63f7bf113b09719707e5e22ccb125a3cd272758e256524d535a2a0133462",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/exported/policy.onnx": "2e6cac6ba6d5ea5702cee3f47617618b0fb8951783ebcc323b948ccf1c4eb98b",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/params/sim2real.yaml": "1e74ce5f92d3776cb23145dbc8db5c43911754e725cea22cb96c43a19f8668d0",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance1/params/dance1.csv": "5129fbc1d657d9529eb3fb7beedcf173f05e20839d8b34bf6ce13eef12c2f493",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/exported/policy.onnx": "9be08b1009ab834e8cdead4fe54df80e8a728f947541b653c6396b2071c54c49",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/params/sim2real.yaml": "1e74ce5f92d3776cb23145dbc8db5c43911754e725cea22cb96c43a19f8668d0",
+    "ai_sapiens_sim2real/assets/k1/mimic/dance2/params/dance2.csv": "aa2add063a7f01336fe47696eee2ac4e25bbf9f95d0cda523ecec1226e0bbeeb"
+  }
+}
