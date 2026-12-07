@@ -1,0 +1,26 @@
+{
+  "source": "alert-verification",
+  "decision": "first alarm from independently fixed detector, including any pre-push alarms",
+  "primary_ms": 240,
+  "primary_contrasts": [
+    [
+      "phase-temporal-combined",
+      "phase-temporal-advance"
+    ],
+    [
+      "phase-temporal-combined",
+      "raw-recalibrated-combined"
+    ],
+    [
+      "phase-temporal-combined",
+      "keep"
+    ]
+  ],
+  "control": "phase shifts use +/-40 ms; posture feedback is bounded by four degrees",
+  "endpoint": "No first fall through onset+1.5 s and tracking thresholds over the final 0.2 s. An intervention that starts in or before the scoring window must have ended before it.",
+  "late_alarms": "allow later effects on full-clip outcomes; if the alarm is past the scoring window it cannot change earlier recovery",
+  "scope": "earlier detector cohort replay; new control arms; MuJoCo only",
+  "source_sha256": "cee47369f5b759503c6fa2692cd5359477f9256e3c177bd7aebc7df8c527f90c",
+  "alarms_sha256": "6ccd3e5c7feb0ea8f9d27853a57c147be6f34e87e610aa700a06811569517871",
+  "controller_sha256": "9043c9877301ddd5cef50e4bc1dbb47546fbe9e2fe425313e45aafe07b6cf46f"
+}
