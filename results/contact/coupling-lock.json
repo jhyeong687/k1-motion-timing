@@ -1,0 +1,21 @@
+{
+  "intervention": "+40 ms at each first alarm, including pre-push alarms",
+  "primary_endpoint": "1.50 s rejoin on all assigned 240 ms pulse scenarios",
+  "primary_contrasts": [
+    "phase-temporal minus raw-recalibrated",
+    "phase-temporal minus frozen"
+  ],
+  "secondary": [
+    "all pulse scenarios",
+    "end rejoin",
+    "full fall",
+    "keep"
+  ],
+  "estimates": "paired differences aggregated within fresh scene",
+  "warm_start": "retain full integration state and previous action at the earlier of onset and decision",
+  "end_guard": "skip an intervention when fewer than 480 ms remain in the motion",
+  "scope": "detector scores from independent run are causal and shared with each branch until its first alarm",
+  "source_sha256": "34dd390095d76a447df76d15c529ea0d6ed9792dcce7ea401b232a4e052aa463",
+  "acquisition_lock_sha256": "3498969b3a6c3ee2ebf7438f1e7bf4e7d9ed15fdf45b98570d9d05df90720686",
+  "timing_source_sha256": "eea997953c562b986276af92f6c8c72a11c3d7f001ac455073fbe43e7f2138cd"
+}

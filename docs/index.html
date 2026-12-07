@@ -9,7 +9,7 @@
 <meta property="og:description" content="같은 외란에서 기준 박자를 유지하거나 바꾼 K1의 낙상·재합류 비교. Dance2 센서 검출과 Squat 전이 실험.">
 <meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/holdout-poster.jpg">
 <title>Reference Timing Under Pushes · K1 Motion Study</title>
-<link rel="stylesheet" href="style.css?v=adaptive-study">
+<link rel="stylesheet" href="style.css?v=contact-cover-v2">
 <script src="replay.js?v=motion-study" defer></script>
 <script src="explorer.js?v=motion-study" defer></script>
 </head>
@@ -17,7 +17,7 @@
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="brand" href="#main">K1 Motion Study</a>
-  <nav aria-label="주요 메뉴"><a href="#adaptive">후속 실험</a><a href="#replays">실행 영상</a><a href="#results">실험 결과</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
+  <nav aria-label="주요 메뉴"><a href="#contact-study">착지 실험</a><a href="#adaptive">후속 실험</a><a href="#replays">실행 영상</a><a href="#results">실험 결과</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
 </div></header>
 <main id="main">
   <section class="opening" aria-labelledby="title">
@@ -31,6 +31,32 @@
     <div class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 · +0.44초</span></div>
   </section>
   <div class="wrap reading-layout">
+
+<section id="contact-study" class="chapter followup contact-study" aria-labelledby="contact-heading">
+  <header>
+    <p class="stamp">CONTACT TIMING / K1 &amp; UNITREE G1</p>
+    <h2 id="contact-heading">착지 앞뒤로 박자를 바꾸면<br>원래 동작으로 돌아올까?</h2>
+    <p>Dance1·Dance2의 착지와 발 떼기 구간을 중심으로 같은 상태에서 타이밍을 바꿨다. 이어 명령 시각, 물리 설정, 별도의 G1 추종기에서도 회복 여지가 남는지 확인했다.</p>
+  </header>
+  <div class="contact-key">
+    <div><strong>768조건</strong><span>K1 타이밍 지도</span></div>
+    <div><strong>+7.81%p</strong><span>지연·물리 변화에 모두 견딘 사후 개선 여지</span></div>
+    <div><strong>85/896</strong><span>G1 +40 ms의 1.5초 복귀 · 유지 85건</span></div>
+  </div>
+  <figure class="paper-figure"><a href="assets/contact-atlas.png"><img src="assets/contact-atlas.png" loading="lazy" alt="K1 외란 시각별 타이밍 효과와 G1 6개 모션의 앞당김 효과"></a><figcaption>왼쪽은 K1에서 결정 시각과 시계 이동량을 교차한 결과. 오른쪽은 G1에서 고정 앞당김을 검증한 결과다. 구간은 물리 장면을 기준으로 재표집했다.</figcaption></figure>
+  <h3>같은 외란에서 방향이 갈린 두 실행</h3>
+  <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-saved-poster.jpg" aria-label="앞당김으로 복귀한 실행"><source src="assets/contact-timing-saved.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-saved.vtt"></video><figcaption><b>앞당김으로 복귀한 실행</b><span>Dance1 · 외란 0.86초 · 1.30 m/s</span><span>원래 박자 +1.41초 낙상 · +40 ms 앞당김 1.5초 시점 복귀</span><a href="assets/contact-timing-saved.mp4" download>영상 다운로드</a></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-lost-poster.jpg" aria-label="앞당김으로 복귀를 놓친 실행"><source src="assets/contact-timing-lost.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-lost.vtt"></video><figcaption><b>앞당김으로 복귀를 놓친 실행</b><span>Dance1 · 외란 0.94초 · 1.30 m/s</span><span>원래 박자 1.5초 시점 복귀 · +40 ms 앞당김 +1.52초 낙상</span><a href="assets/contact-timing-lost.mp4" download>영상 다운로드</a></figcaption></figure></div>
+  <p class="note">두 영상은 전체 K1 개발 실행에서 고른 예시다. 앞당기기가 어떤 조건에서는 복귀를 만들고, 다른 조건에서는 복귀를 없앴다.</p>
+  <figure class="paper-figure"><a href="assets/contact-landmark.png"><img src="assets/contact-landmark.png" loading="lazy" alt="착지 기준점을 보호한 시계 변형과 비교 곡선"></a><figcaption>같은 크기와 길이의 두 변형으로 예정 착지 기준점을 보호하거나 이동시켰다. 1.5초 복귀 차이는 −2.34%p였고, 실제 착지 횟수 차이는 작았다.</figcaption></figure>
+  <figure class="paper-figure"><a href="assets/contact-robustness.png"><img src="assets/contact-robustness.png" loading="lazy" alt="지연과 물리 변화 아래의 복귀 가능성 및 충격량별 검출 결과"></a><figcaption>여러 조건에서 모두 복귀한 행동만 성공으로 셌다. 합성 센서 잡음에서 1.3 m/s 외란을 120 ms 안에 발견한 건 100 ms 펄스 57/60건, 220 ms 펄스 12/60건이었다.</figcaption></figure>
+  <p class="note">센서 합성 잡음에서 무외란 오경보 0/60건, 단측 95% 상한 4.87%. 실험은 모두 MuJoCo에서 수행했다. G1은 시뮬레이터에서 제공한 외란 시각을 사용했다.</p>
+  <h3>밀리는 속도까지 바꿔 검출기를 시험했다</h3>
+  <p>정상 모션의 위상별 센서 오차를 기준으로 삼고, 두 시간 길이에서 오차를 누적한 검출기를 별도로 평가했다. 120 ms 안에 유효한 경보를 낸 외란은 기존 161/720건, 새 검출기 410/720건이었다. 무외란은 오경보 1/90건과 2/90건이었다.</p><p>새 시드와 240 ms 외란의 독립 확인에서도, 같은 방식으로 오경보를 보정한 기준법 22/720건과 새 검출기 255/720건을 비교했다. 차이는 +32.36%p (95% 구간 +28.33~+36.39%p)였고, 새 검출기의 오경보는 1/180건이었다.</p><p>두 검출기가 각각 경보를 낸 시점에 같은 +40 ms 앞당김을 적용했다. 240 ms 외란 720건의 1.5초 복귀는 새 검출기 486건, 기준 검출기 489건이었다. 복귀 차이는 −0.42%p (95% 구간 −2.78~+1.94%p)였다.</p>
+  <figure class="paper-figure"><a href="assets/contact-detector.png"><img src="assets/contact-detector.png" loading="lazy" alt="별도 장면에서 세 검출기와 오경보 비교"></a><figcaption>검출기마다 같은 무외란 자료에서 기준을 맞춘 결과다. 오른쪽 막대 끝은 오경보율의 단측 95% 상한이다.</figcaption></figure>
+  <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
+  <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li><li><a href="assets/contact-development.jsonl.gz" download>K1 타이밍 지도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-landmark.jsonl.gz" download>착지 기준점 실험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-jitter.jsonl.gz" download>시각·물리 민감도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-g1-transfer.jsonl.gz" download>G1 실행 기록 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-sensor.jsonl.gz" download>센서 검출 시험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert.jsonl.gz" download>검출기 개발 평가 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert-verification.jsonl.gz" download>검출기 독립 확인 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-coupling.jsonl.gz" download>검출과 타이밍 결합 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-pose-timing.jsonl.gz" download>자세 기반 위상 선택 <span>JSONL.GZ</span></a></li></ul></details>
+</section>
+
     <section class="chapter followup" id="adaptive" aria-labelledby="adaptive-title">
   <header>
     <p class="stamp">FOLLOW-UP / DANCE2 · SQUAT</p>

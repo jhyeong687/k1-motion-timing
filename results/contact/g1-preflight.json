@@ -1,0 +1,186 @@
+[
+  {
+    "label": "walk",
+    "scene": 0,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": true,
+      "fall_1500": false,
+      "terminal_rejoin": true,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.1072642152700421,
+      "final_torso_deg": 6.030461084597631
+    },
+    "anchors": [
+      30,
+      54,
+      80,
+      102,
+      130,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "walk",
+    "scene": 1,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": true,
+      "fall_1500": false,
+      "terminal_rejoin": true,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.10783747875437272,
+      "final_torso_deg": 6.358158920344943
+    },
+    "anchors": [
+      30,
+      53,
+      79,
+      102,
+      130,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "walk",
+    "scene": 2,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": true,
+      "fall_1500": false,
+      "terminal_rejoin": true,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.10931014353702923,
+      "final_torso_deg": 6.1998467833113216
+    },
+    "anchors": [
+      30,
+      54,
+      80,
+      102,
+      130,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "walk",
+    "scene": 3,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": true,
+      "fall_1500": false,
+      "terminal_rejoin": true,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.11223631108604826,
+      "final_torso_deg": 7.127418914076293
+    },
+    "anchors": [
+      30,
+      54,
+      80,
+      102,
+      129,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "dance",
+    "scene": 0,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": false,
+      "fall_1500": false,
+      "terminal_rejoin": false,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.14667701295733296,
+      "final_torso_deg": 8.178571986580014
+    },
+    "anchors": [
+      30,
+      37,
+      45,
+      53,
+      102,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "dance",
+    "scene": 1,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": false,
+      "fall_1500": false,
+      "terminal_rejoin": false,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.14535910301994875,
+      "final_torso_deg": 8.760300245800439
+    },
+    "anchors": [
+      30,
+      59,
+      75,
+      92,
+      102,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "dance",
+    "scene": 2,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": false,
+      "fall_1500": false,
+      "terminal_rejoin": false,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.14539341437694855,
+      "final_torso_deg": 8.639875853743884
+    },
+    "anchors": [
+      30,
+      37,
+      44,
+      52,
+      102,
+      173
+    ],
+    "rows": []
+  },
+  {
+    "label": "dance",
+    "scene": 3,
+    "frames": 249,
+    "clean": {
+      "rejoin_1500": false,
+      "fall_1500": false,
+      "terminal_rejoin": false,
+      "full_fall": false,
+      "first_fall_s": null,
+      "final_pose_rms_rad": 0.14789695079891269,
+      "final_torso_deg": 9.271234830145955
+    },
+    "anchors": [
+      30,
+      37,
+      50,
+      63,
+      102,
+      173
+    ],
+    "rows": []
+  }
+]

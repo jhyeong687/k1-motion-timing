@@ -1,0 +1,12 @@
+{
+  "sham": 180,
+  "pushes": 1440,
+  "thresholds": {
+    "frozen": 2.7991388261795027,
+    "raw-recalibrated": 3.020293023426202,
+    "pooled-temporal": 4.195677008469779,
+    "phase-temporal": 6.995384981930252
+  },
+  "seconds": 156.1,
+  "sha256": "6ccd3e5c7feb0ea8f9d27853a57c147be6f34e87e610aa700a06811569517871"
+}

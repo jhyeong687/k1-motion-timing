@@ -1,0 +1,957 @@
+{
+  "qualified": [
+    "jumpjack",
+    "high5",
+    "wave",
+    "library-2",
+    "library-4",
+    "library-7"
+  ],
+  "nominal": [
+    {
+      "label": "jumpjack",
+      "scene": 0,
+      "frames": 199,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1361480089716367,
+        "final_torso_deg": 11.144533904693176
+      },
+      "anchors": [
+        30,
+        43,
+        55,
+        76,
+        123
+      ],
+      "rows": []
+    },
+    {
+      "label": "jumpjack",
+      "scene": 1,
+      "frames": 199,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13490262635849745,
+        "final_torso_deg": 10.893288517893886
+      },
+      "anchors": [
+        30,
+        42,
+        76,
+        123
+      ],
+      "rows": []
+    },
+    {
+      "label": "jumpjack",
+      "scene": 2,
+      "frames": 199,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13574761234258592,
+        "final_torso_deg": 11.259731917474992
+      },
+      "anchors": [
+        30,
+        37,
+        61,
+        76,
+        123
+      ],
+      "rows": []
+    },
+    {
+      "label": "jumpjack",
+      "scene": 3,
+      "frames": 199,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1403053868594242,
+        "final_torso_deg": 10.858056085081786
+      },
+      "anchors": [
+        30,
+        43,
+        76,
+        123
+      ],
+      "rows": []
+    },
+    {
+      "label": "high5",
+      "scene": 0,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.15715065984546622,
+        "final_torso_deg": 8.649122788534136
+      },
+      "anchors": [
+        30,
+        102,
+        110,
+        119,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "high5",
+      "scene": 1,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.15692796670394243,
+        "final_torso_deg": 8.461226272414967
+      },
+      "anchors": [
+        30,
+        102,
+        111,
+        120,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "high5",
+      "scene": 2,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.15777034525213332,
+        "final_torso_deg": 8.322717178813063
+      },
+      "anchors": [
+        30,
+        102,
+        109,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "high5",
+      "scene": 3,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.15755945183326836,
+        "final_torso_deg": 8.437355369277046
+      },
+      "anchors": [
+        30,
+        102,
+        109,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "wave",
+      "scene": 0,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.07994904857929935,
+        "final_torso_deg": 7.881726900406946
+      },
+      "anchors": [
+        30,
+        102,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "wave",
+      "scene": 1,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.07717903549752403,
+        "final_torso_deg": 9.123973074524631
+      },
+      "anchors": [
+        30,
+        64,
+        73,
+        102,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "wave",
+      "scene": 2,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.08043089352415309,
+        "final_torso_deg": 7.840046758591226
+      },
+      "anchors": [
+        30,
+        102,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "wave",
+      "scene": 3,
+      "frames": 249,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.07923843264297944,
+        "final_torso_deg": 7.96702304904333
+      },
+      "anchors": [
+        30,
+        102,
+        173
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-0",
+      "scene": 0,
+      "frames": 104,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13286123872815309,
+        "final_torso_deg": 6.4179756475714465
+      },
+      "anchors": [],
+      "rows": []
+    },
+    {
+      "label": "library-0",
+      "scene": 1,
+      "frames": 104,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13861533254081596,
+        "final_torso_deg": 6.248061113496167
+      },
+      "anchors": [],
+      "rows": []
+    },
+    {
+      "label": "library-0",
+      "scene": 2,
+      "frames": 104,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13065174641072466,
+        "final_torso_deg": 6.642406725379531
+      },
+      "anchors": [],
+      "rows": []
+    },
+    {
+      "label": "library-0",
+      "scene": 3,
+      "frames": 104,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1332826445442188,
+        "final_torso_deg": 6.65638059201654
+      },
+      "anchors": [],
+      "rows": []
+    },
+    {
+      "label": "library-1",
+      "scene": 0,
+      "frames": 434,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.2359250142370376,
+        "final_torso_deg": 10.755948735251378
+      },
+      "anchors": [
+        30,
+        57,
+        84,
+        147,
+        194,
+        358
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-1",
+      "scene": 1,
+      "frames": 434,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.22897572093796328,
+        "final_torso_deg": 9.874952813349898
+      },
+      "anchors": [
+        30,
+        60,
+        87,
+        145,
+        194,
+        358
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-1",
+      "scene": 2,
+      "frames": 434,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.23158213660639085,
+        "final_torso_deg": 11.792796360976292
+      },
+      "anchors": [
+        30,
+        48,
+        85,
+        150,
+        194,
+        358
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-1",
+      "scene": 3,
+      "frames": 434,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.22332875601229343,
+        "final_torso_deg": 12.409204209372358
+      },
+      "anchors": [
+        30,
+        43,
+        50,
+        80,
+        194,
+        358
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-2",
+      "scene": 0,
+      "frames": 193,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1349962978100871,
+        "final_torso_deg": 4.5589726918506965
+      },
+      "anchors": [
+        30,
+        53,
+        62,
+        74,
+        117
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-2",
+      "scene": 1,
+      "frames": 193,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1433694478758177,
+        "final_torso_deg": 4.186427454390778
+      },
+      "anchors": [
+        30,
+        57,
+        66,
+        74,
+        117
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-2",
+      "scene": 2,
+      "frames": 193,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.13278114508187375,
+        "final_torso_deg": 4.138965050054365
+      },
+      "anchors": [
+        30,
+        52,
+        60,
+        74,
+        117
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-2",
+      "scene": 3,
+      "frames": 193,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1340702670258738,
+        "final_torso_deg": 4.368444515356795
+      },
+      "anchors": [
+        30,
+        53,
+        61,
+        74,
+        117
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-3",
+      "scene": 0,
+      "frames": 158,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.2347750598377331,
+        "final_torso_deg": 5.313150967599003
+      },
+      "anchors": [
+        30,
+        37,
+        45,
+        56,
+        67,
+        82
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-3",
+      "scene": 1,
+      "frames": 158,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.22481993143653242,
+        "final_torso_deg": 5.091599378342389
+      },
+      "anchors": [
+        30,
+        37,
+        45,
+        56,
+        67,
+        82
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-3",
+      "scene": 2,
+      "frames": 158,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.22748998390319988,
+        "final_torso_deg": 5.314004164789338
+      },
+      "anchors": [
+        30,
+        37,
+        45,
+        56,
+        67,
+        82
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-3",
+      "scene": 3,
+      "frames": 158,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.23352223826913032,
+        "final_torso_deg": 5.445107760117171
+      },
+      "anchors": [
+        30,
+        38,
+        46,
+        56,
+        82
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-4",
+      "scene": 0,
+      "frames": 363,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.10214931809368036,
+        "final_torso_deg": 7.354287119042003
+      },
+      "anchors": [
+        30,
+        158,
+        185,
+        192,
+        201,
+        287
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-4",
+      "scene": 1,
+      "frames": 363,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.08763716263078276,
+        "final_torso_deg": 6.600199272781931
+      },
+      "anchors": [
+        30,
+        158,
+        190,
+        206,
+        214,
+        287
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-4",
+      "scene": 2,
+      "frames": 363,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.10244589581361405,
+        "final_torso_deg": 7.974306939351095
+      },
+      "anchors": [
+        30,
+        158,
+        192,
+        202,
+        223,
+        287
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-4",
+      "scene": 3,
+      "frames": 363,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.09144148836933415,
+        "final_torso_deg": 4.439592745643132
+      },
+      "anchors": [
+        30,
+        158,
+        184,
+        192,
+        203,
+        287
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-5",
+      "scene": 0,
+      "frames": 448,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1690771294177474,
+        "final_torso_deg": 8.840361741826474
+      },
+      "anchors": [
+        30,
+        37,
+        46,
+        69,
+        201,
+        372
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-5",
+      "scene": 1,
+      "frames": 448,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.2036848988773313,
+        "final_torso_deg": 12.506260309970873
+      },
+      "anchors": [
+        30,
+        49,
+        94,
+        136,
+        201,
+        372
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-5",
+      "scene": 2,
+      "frames": 448,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.21258499335389086,
+        "final_torso_deg": 11.147110399590431
+      },
+      "anchors": [
+        30,
+        37,
+        44,
+        66,
+        201,
+        372
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-5",
+      "scene": 3,
+      "frames": 448,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.2082057840711147,
+        "final_torso_deg": 12.937186902146276
+      },
+      "anchors": [
+        30,
+        37,
+        46,
+        67,
+        201,
+        372
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-6",
+      "scene": 0,
+      "frames": 263,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.21564358482805934,
+        "final_torso_deg": 10.604046941008031
+      },
+      "anchors": [
+        30,
+        108,
+        133,
+        187
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-6",
+      "scene": 1,
+      "frames": 263,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.1903974586656697,
+        "final_torso_deg": 8.537659308782008
+      },
+      "anchors": [
+        30,
+        108,
+        156,
+        187
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-6",
+      "scene": 2,
+      "frames": 263,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.21493131619477004,
+        "final_torso_deg": 10.838243272057365
+      },
+      "anchors": [
+        30,
+        108,
+        137,
+        173,
+        187
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-6",
+      "scene": 3,
+      "frames": 263,
+      "clean": {
+        "rejoin_1500": true,
+        "fall_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.21390651131052113,
+        "final_torso_deg": 10.963742641142868
+      },
+      "anchors": [
+        30,
+        108,
+        140,
+        178,
+        187
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-7",
+      "scene": 0,
+      "frames": 273,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.10574275359367234,
+        "final_torso_deg": 2.8695669558384402
+      },
+      "anchors": [
+        30,
+        42,
+        114,
+        197
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-7",
+      "scene": 1,
+      "frames": 273,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.09645203396503332,
+        "final_torso_deg": 4.973580033167205
+      },
+      "anchors": [
+        30,
+        114,
+        121,
+        142,
+        152,
+        197
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-7",
+      "scene": 2,
+      "frames": 273,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.10542370453497689,
+        "final_torso_deg": 3.106593377220058
+      },
+      "anchors": [
+        30,
+        41,
+        114,
+        197
+      ],
+      "rows": []
+    },
+    {
+      "label": "library-7",
+      "scene": 3,
+      "frames": 273,
+      "clean": {
+        "rejoin_1500": false,
+        "fall_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "final_pose_rms_rad": 0.10537425551653556,
+        "final_torso_deg": 3.7246544467680076
+      },
+      "anchors": [
+        30,
+        41,
+        114,
+        197
+      ],
+      "rows": []
+    }
+  ]
+}

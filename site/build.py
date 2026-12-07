@@ -156,6 +156,10 @@ def main():
               'CONFIRM_NOTE':escape(note), 'TABLE':''.join(table), 'CASES':generate_replays(cases,heights),
               'DEMO_CAPTION':escape(CASE_COPY['holdout'][1])}
     page = TEMPLATE.read_text()
+    from build_contact import build as build_contact
+    contact = build_contact()
+    page = page.replace('@@CONTACT@@', contact)
+    page = page.replace('@@CONTACT_NAV@@', '<a href="#contact-study">착지 실험</a>' if contact else '')
     from build_adaptive import build
     adaptive = RESULTS/'adaptive'
     followup = (adaptive/'summary.json').exists() and (adaptive/'demos.json').exists()

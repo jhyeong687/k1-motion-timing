@@ -1,0 +1,23 @@
+{
+  "training_source": "original K1 jitter/dynamics grid",
+  "features": "reference and six causal proprioceptive samples ending at the scheduled 60 ms",
+  "targets": "rejoin in every assigned condition minus always keeping the clock",
+  "strategy": "fallback to keep unless paired uplift is positive above the threshold",
+  "ridge": [
+    10.0,
+    35.0,
+    100.0
+  ],
+  "thresholds": [
+    0.02,
+    0.04,
+    0.07,
+    0.1,
+    0.15,
+    0.22
+  ],
+  "groups": "outer leave-one-motion or physical-scene-number out; hyperparameters chosen within the outer split",
+  "safety": "unit equally weighted 60 ms nominal full-clip outcome",
+  "source_sha256": "fd1d744016f0a4848e4e0cd454e86db90fb3483af313bc9cdb35b6fcc076f4c2",
+  "grid_sha256": "cd3f2d065f5574e31d777be28d7e54fc5e529be1c164e88b401728fa7b0b565a"
+}

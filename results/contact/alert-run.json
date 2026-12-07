@@ -1,0 +1,11 @@
+{
+  "sham": 90,
+  "pushes": 720,
+  "thresholds": {
+    "phase-instant": 15.0,
+    "phase-temporal": 6.78992160807023,
+    "old": 2.7991388261795027
+  },
+  "secs": 95.44,
+  "sha256": "b89e636b92b9a41c725ecc1d9f34b8350440acd3a6a176b5be6dd9d955618687"
+}

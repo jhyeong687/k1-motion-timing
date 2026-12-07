@@ -1,0 +1,46 @@
+{
+  "clips": [
+    "dance1",
+    "dance2",
+    "squat"
+  ],
+  "seed": 2026120837,
+  "scene_count": 8,
+  "doses": [
+    0.7,
+    1.0,
+    1.3
+  ],
+  "directions": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "decision_ms": 60,
+  "offsets_ms": [
+    -80,
+    -60,
+    -40,
+    -20,
+    0,
+    20,
+    40,
+    60,
+    80
+  ],
+  "lookahead_ticks": [
+    0,
+    3
+  ],
+  "causal_history_ticks": 6,
+  "min_fit_improvement": 0.12,
+  "outcomes": [
+    "rejoin_1500",
+    "terminal_rejoin",
+    "full_fall"
+  ],
+  "fixed_comparison_ms": 40,
+  "source_sha256": "423ce9813985bb9918131331936680720d68108ab31b5b7fd7ef0cfb7e931400",
+  "native_control_sha256": "eea997953c562b986276af92f6c8c72a11c3d7f001ac455073fbe43e7f2138cd"
+}

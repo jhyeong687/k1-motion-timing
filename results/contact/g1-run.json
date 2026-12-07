@@ -1,0 +1,16 @@
+{
+  "rows": 896,
+  "branches": 3584,
+  "scenes": 4,
+  "clips": [
+    "jumpjack",
+    "high5",
+    "wave",
+    "library-2",
+    "library-4",
+    "library-7"
+  ],
+  "runtime_s": 175.41,
+  "sha256": "592a7bad55b941b750784af1714a4d26486a51f1533c8100f72101f64e615a9f",
+  "scope": "The timing interventions use scheduled push onset in simulation."
+}
