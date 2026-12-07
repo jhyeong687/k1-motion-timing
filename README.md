@@ -1,8 +1,8 @@
 # Reference Timing Under Pushes
 
-**Lee Jin Hyeong (이진형)** · Independent simulation research report
+**Lee Jin Hyeong (이진형)** · Independent simulation experiment report
 
-[Project page](https://jhyeong687.github.io/k1-motion-timing/) · [RSS-format report](docs/Reference-Timing-Under-Pushes.pdf) · [Protocol](experiment/PROTOCOL.md) · [Trial data](results/)
+[Project page](https://jhyeong687.github.io/k1-motion-timing/) · [Experiment report (PDF)](docs/Reference-Timing-Under-Pushes.pdf) · [Protocol](experiment/PROTOCOL.md) · [Trial data](results/)
 
 A temporary 40 ms delay in the reference clock reduced acute falls by **2.89 percentage points** on the held-out Dance2 grid. The 95% scene-bootstrap interval was −3.79 to −1.91 pp. The prespecified improvement threshold was 8 pp. Through the remainder of the clip, the delay increased overall fall risk by **2.17 pp** and reduced terminal rejoin by **2.31 pp**. In all arms, 2,640 of 10,368 pushed Dance2 branches registered a first fall after the 1.20 s acute horizon.
 
@@ -47,7 +47,7 @@ python site/build.py
 
 For a fresh simulation check with the shipped lock, run `python experiment/run.py confirm --workers 8` and `python experiment/run.py sensitivity --workers 8` in a disposable clone. The source, assets and archived Dance1 calibration must match the lock. Use `develop`, `calibrate`, `freeze`, `confirm`, `sensitivity`, then `report` in that order for a separately locked reproduction. Start that reproduction in a separate copy with an empty results directory and no saved worker groups. Contact trajectories and exact replay outcomes can change with numerical platform or runtime, especially near the threshold. We measured that sensitivity directly for selected MuJoCo settings.
 
-Build the paper with `cd paper && tectonic main.tex`. The LaTeX class is the official [RSS template](https://roboticsconference.org/information/cfp/). To preview the existing site, run `python -m http.server --directory docs` and open `http://localhost:8000`. The early Dance1 onset-pair clip is an archived pilot and uses a separate pelvis-height fall criterion. The six paired Dance1 and Dance2 examples are regenerated and checked against their recorded trial metrics by `experiment/replays.py`. The site player plots their archived pelvis height traces against replay time.
+Build the experimental report with `cd paper && tectonic main.tex`. The LaTeX class is the official [RSS template](https://roboticsconference.org/information/cfp/). To preview the existing site, run `python -m http.server --directory docs` and open `http://localhost:8000`. The early Dance1 onset-pair clip is an archived pilot and uses a separate pelvis-height fall criterion. The six paired Dance1 and Dance2 examples are regenerated and checked against their recorded trial metrics by `experiment/replays.py`. The site player plots their archived pelvis height traces against replay time.
 
 ## Attribution
 
