@@ -9,7 +9,7 @@ function render(data) {
   const metric = Number(el("metric").value);
   const table = document.createElement("table");
   table.className = "matrix";
-  table.setAttribute("aria-label", "Observed outcome rates by impulse and onset");
+  table.setAttribute("aria-label", "충격량과 외란 시점에 따른 결과 비율");
   const head = table.createTHead().insertRow();
   const first = document.createElement("th");
   first.scope = "col";
@@ -39,23 +39,23 @@ function render(data) {
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-pressed", "false");
-      button.setAttribute("aria-label", `${data.times[index].toFixed(2)} seconds, ${dose} meters per second, ${pct} percent`);
+      button.setAttribute("aria-label", `${data.times[index].toFixed(2)} 초, ${dose} m/s, ${pct}%`);
       button.textContent = pct + "%";
-      button.style.backgroundColor = `rgba(0, 109, 159, ${0.065 + 0.79 * pct / 100})`;
-      if (pct > 63) button.style.color = "white";
+      button.style.backgroundColor = `rgba(52, 133, 183, ${0.04 + 0.68 * pct / 100})`;
+      button.style.color = "#102739";
       button.addEventListener("click", () => {
         if (selected) selected.setAttribute("aria-pressed", "false");
         selected = button;
         button.setAttribute("aria-pressed", "true");
         const [n, acute, late, unrejoined, rejoin] = item;
-        el("cell").textContent = `Onset ${data.times[index].toFixed(2)} s · ${dose.toFixed(1)} m/s · ${n} paired scenes. ${acute} acute falls, ${late} late falls, ${unrejoined} remained upright without rejoin, ${rejoin} terminal rejoins.`;
+        el("cell").textContent = `외란 ${data.times[index].toFixed(2)}초 · ${dose.toFixed(1)} m/s · ${n}개 장면. 조기 낙상 ${acute}회, 지연 낙상 ${late}회, 낙상 없이 미복귀 ${unrejoined}회, 동작 복귀 ${rejoin}회.`;
       });
       td.append(button);
     });
   });
   selected = null;
   el("grid").replaceChildren(table);
-  el("cell").textContent = "Select a cell to inspect its outcome counts.";
+  el("cell").textContent = "셀을 선택하면 실행별 판정 건수를 볼 수 있다.";
 }
 
 fetch("assets/explorer.json")
@@ -68,5 +68,5 @@ fetch("assets/explorer.json")
     render(data);
   })
   .catch(() => {
-    el("cell").textContent = "Explorer data could not be loaded. Use the static results or CSV download.";
+    el("cell").textContent = "탐색 데이터를 불러오지 못했다. 결과 그래프와 CSV에서 수치를 확인할 수 있다.";
   });

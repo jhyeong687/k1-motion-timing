@@ -10,7 +10,8 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS, DOCS, PAPER = (ROOT / name for name in ('results', 'docs', 'paper'))
 TEMPLATE = Path(__file__).with_name('index.template.html')
-ARMS = [('-40', '40 ms delay'), ('0', 'Original clock'), ('40', '40 ms advance')]
+ARMS = [('-40', '40 ms 지연'), ('0', '기준 시각'), ('40', '40 ms 앞당김')]
+PAPER_ARMS = ['40 ms delay', 'Original clock', '40 ms advance']
 OUTCOMES = ['acute_fall', 'late_fall', 'stable_unrejoined', 'terminal_rejoin']
 
 
@@ -60,12 +61,68 @@ def generate_paper(result, delayed, sham, total, pushed):
     macros['PhaseMinutes'] = f"{sum(run['measured_runtime_s'] for run in result['runs'].values())/60:.2f}"
     lines = [rf'\newcommand{{\{name}}}{{{value}}}' for name,value in macros.items()]
     lines.append(r'\newcommand{\OutcomeRows}{%')
-    for offset, label in ARMS:
+    for (offset, _), label in zip(ARMS, PAPER_ARMS):
         row = result['arms'][offset]
         bins = ' & '.join(f'{row[key]:,}' for key in ['n',*OUTCOMES])
         lines.append(label+' & '+bins+' '+chr(92)*2)
     lines.append('}')
     (PAPER/'results.tex').write_text('\n'.join(lines)+'\n')
+
+
+CASE_COPY = {
+    'holdout': ('지연 뒤 늦은 낙상', '기준 시각에서는 조기 낙상이 발생했다. 40 ms 지연에서는 1.20초까지 버텼지만 이후 넘어졌다.'),
+    'rejoin': ('지연 뒤 동작 복귀', '같은 시점에 조금 작은 왼쪽 외란을 줬다. 40 ms 지연을 적용한 실행은 넘어지지 않고 원래 동작으로 돌아왔다.'),
+    'delay-failure': ('지연 뒤 조기 낙상', '앞으로 미는 외란에 기준 시각의 실행은 동작에 복귀했다. 40 ms 늦춘 실행은 조기 낙상으로 끝났다.'),
+    'advance-rejoin': ('앞당긴 뒤 동작 복귀', '뒤로 미는 외란에서 기준 시각의 실행은 넘어졌다. 40 ms 앞당긴 실행은 원래 동작에 복귀했다.'),
+    'onset-window': ('외란 시점 0.20초 차이', 'Dance1에서 같은 크기와 몸 기준 방향의 외란을 두 시점에 줬다. 1.40초에는 조기 낙상, 1.60초에는 동작에 복귀했다.'),
+    'push-control': ('무외란과 외란 비교', '같은 자세에서 힘을 주지 않은 실행은 복귀했다. 왼쪽으로 100 ms 동안 힘을 가한 실행은 조기 낙상했다.'),
+}
+DIRECTIONS = {'-1':'없음', '0':'앞', '90':'왼쪽', '180':'뒤', '270':'오른쪽'}
+OUTCOME_COPY = dict(zip(OUTCOMES, ['조기 낙상','지연 낙상','낙상 없음·미복귀','동작 복귀']))
+
+
+def clip_branches(name, rows):
+    labels = {offset: label for offset, label in ARMS}
+    if name == 'push-control':
+        labels = {'-1':'무외란', '90':'외란 적용'}
+    branches = []
+    for row in rows:
+        label = labels[row['direction_deg'] if name=='push-control' else row['clock_offset_ms']]
+        if name=='onset-window':
+            label = f'{float(row["onset_s"]):.2f}초에 외란'
+        metric = next(metric for metric in OUTCOMES if row[metric]=='True')
+        fall = float(row['first_fall_s']) if row['first_fall_s'] else None
+        outcome = OUTCOME_COPY[metric] + (f' +{fall:.3f}초' if fall is not None else '')
+        branches.append({'label':label, 'outcome':outcome, 'fall':fall,
+                         'end':float(row['horizon_s'])})
+    return branches
+
+
+def generate_replays(cases, heights):
+    entries, tiles = {}, []
+    for name, (title, description) in CASE_COPY.items():
+        rows = cases[name]
+        applied = rows[-1]
+        clip = 'Dance'+applied['clip'][-1]
+        stage = '탐색 실험' if clip=='Dance1' else '확인 실험'
+        facts = [f'{float(row["onset_s"]):.2f}초' for row in rows]
+        onset = facts[0] if facts[0]==facts[1] else ' / '.join(facts)
+        impulse = f'{DIRECTIONS[applied["direction_deg"]]} · {float(applied["dose_m_s"]):.2f} m/s · {1000*float(applied["pulse_s"]):.0f} ms'
+        branches = clip_branches(name,rows)
+        entries[name] = {'title':title, 'description':description, 'stage':f'{clip} / {stage}',
+                         'facts':[['외란 시점',onset],['외란 조건',impulse],['조기 낙상 기준','외란 후 1.20초']],
+                         'branches':branches, 'height':heights['cases'][name]}
+        current = ' aria-current="true"' if name=='holdout' else ''
+        tiles.append(f'<a class="case-choice" data-case="{name}" href="assets/{name}.mp4"{current}>'
+                     f'<img src="assets/{name}-poster.jpg" loading="lazy" alt="">'
+                     f'<span><strong>{escape(title)}</strong><small>{clip} · {onset}</small></span></a>')
+        boundary = max(b['end'] for b in branches)
+        captions = [f'{b["label"]} · {b["outcome"]}' for b in branches]
+        (DOCS/'assets'/f'{name}.vtt').write_text(
+            f'WEBVTT\n\n00:00:00.000 --> 00:00:{boundary:06.3f}\n'+ '\n'.join(captions)+'\n')
+    result = {'step_s':heights['step_s'], 'acute_s':1.2, 'cases':entries}
+    (DOCS/'assets'/'replays.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
+    return ''.join(tiles)
 
 
 def main():
@@ -76,36 +133,28 @@ def main():
     total = sum(run['rows'] for run in result['runs'].values())
     pushed = sum(row['n'] for row in arms.values())
     generate_paper(result, delayed, sham, total, pushed)
-    replay = RESULTS/'demo.json'
-    if not replay.exists():
-        print('Paper macros built; site awaits verified replays.')
+    cases = json.loads((RESULTS/'demo.json').read_text())
+    height_file = DOCS/'assets'/'replay-heights.json'
+    if not height_file.exists():
+        print('Paper macros built. Site awaits synchronized replays.')
         return
-    cases = json.loads(replay.read_text())
-    test, rejoin = (cases[k] for k in ('holdout','rejoin'))
-    effect = delayed['acute_fall']
-    low, high = interval(effect)
+    heights = json.loads(height_file.read_text())
     table = []
     for offset, label in ARMS:
         row = arms[offset]
         cells = ''.join(f'<td>{escape(cell_count(row,k))}</td>' for k in OUTCOMES)
         table.append(f'<tr><th scope="row">{label}</th><td>{row["n"]:,}</td>{cells}</tr>')
-    verdict = ('A 40 ms delay reduced acute falls by '
-               f'{abs(100*effect["mean"]):.2f} percentage points, below the 8-point target. '
-               f'Full-clip falls rose by {100*delayed["full_fall"]["mean"]:.2f} points '
-               f'and terminal rejoin declined by {abs(100*delayed["terminal_rejoin"]["mean"]):.2f} points.')
-    note = (f'The sham-adjusted acute difference for delay was {pp(effect["mean"])} points '
-            f'(95% interval {low} to {high}). All 864 sham branches stayed upright and rejoined the motion. '
-            'The intervention shows how the evaluation horizon changes the answer on this tracker.')
-    demo = (f'The same {1000*float(test[0]["pulse_s"]):.0f} ms leftward push at {float(test[0]["onset_s"]):.2f} s gives an acute fall '
-            f'at +{float(test[0]["first_fall_s"]):.3f} s and a late fall '
-            f'at +{float(test[1]["first_fall_s"]):.3f} s under delay.')
-    rejoin_text = (f'At {float(rejoin[0]["dose_m_s"]):.2f} m/s, the original clock falls at +'
-                   f'{float(rejoin[0]["first_fall_s"]):.3f} s, while the delayed branch clears the fall '
-                   'criterion and rejoins the reference at the end of the clip. This is an illustrative pair.')
-    values = {'TOTAL': f'{total:,}', 'LATECOUNT': f"{sum(a['late_fall'] for a in arms.values()):,}",
-              'CONFIRMPUSH': f'{pushed:,}', 'PRIMARY': pp(effect['mean']).replace('-', '−')+' pp',
-              'WHOLE': pp(delayed['full_fall']['mean'])+' pp', 'VERDICT': escape(verdict), 'CONFIRM_NOTE': escape(note), 'TABLE': ''.join(table),
-              'DEMO_CAPTION': escape(demo), 'REJOIN_CAPTION': escape(rejoin_text)}
+    effect = delayed['acute_fall']
+    low, high = interval(effect)
+    note = (f'40 ms 지연의 조기 낙상 변화는 {pp(effect["mean"])}%p '
+            f'(95% 구간 {low}~{high}%p)로, 사전에 정한 8%p 개선 기준에 못 미쳤다. '
+            '무외란 실행 864회는 모두 끝까지 넘어지지 않고 원래 동작에 복귀했다.')
+    values = {'TOTAL':f'{total:,}', 'LATECOUNT':f"{sum(a['late_fall'] for a in arms.values()):,}",
+              'CONFIRMPUSH':f'{pushed:,}', 'PRIMARY':pp(effect['mean']).replace('-', '−')+'%p',
+              'WHOLE':pp(delayed['full_fall']['mean'])+'%p',
+              'REJOIN':pp(delayed['terminal_rejoin']['mean']).replace('-', '−')+'%p',
+              'CONFIRM_NOTE':escape(note), 'TABLE':''.join(table), 'CASES':generate_replays(cases,heights),
+              'DEMO_CAPTION':escape(CASE_COPY['holdout'][1])}
     page = TEMPLATE.read_text()
     for key, value in values.items():
         page = page.replace(f'@@{key}@@', value)
@@ -114,10 +163,8 @@ def main():
     for stage in ('confirm','sensitivity'):
         name = stage+'.csv.gz'
         shutil.copyfile(RESULTS/name,DOCS/'assets'/name)
-    for name, description in [('holdout', demo), ('rejoin', rejoin_text),
-                              ('pilot','Dance1 pilot. A 560 N leftward pulse at 1.36 seconds completes the clip. The same pulse at 1.32 seconds causes a fall.')]:
-        text = 'WEBVTT\n\n00:00:00.000 --> 00:00:04.000\n'+description+'\n'
-        (DOCS/'assets'/f'{name}.vtt').write_text(text)
+    (DOCS/'assets'/'pilot.vtt').write_text('WEBVTT\n\n00:00:00.000 --> 00:00:04.000\n'
+        'Dance1 탐색 영상. 같은 560 N 왼쪽 외란을 1.36초에 주면 완주했고, 1.32초에 주면 넘어졌다.\n')
 
 
 if __name__ == '__main__':

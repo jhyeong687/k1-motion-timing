@@ -1,147 +1,117 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A paired intervention study of fall timing and motion rejoin in frozen ROBOTIS K1 whole-body trackers.">
-<title>Reference Timing Under Pushes | K1 Motion Tracking</title>
-<link rel="stylesheet" href="style.css">
-<script src="explorer.js" defer></script>
+<meta name="theme-color" content="#132432">
+<meta name="description" content="ROBOTIS K1이 외란을 받은 뒤 언제 넘어지고 원래 동작으로 돌아오는지, 같은 상태에서 분기한 MuJoCo 실행으로 비교합니다.">
+<meta property="og:title" content="Reference Timing Under Pushes · K1 Motion Study">
+<meta property="og:description" content="같은 외란, 다른 낙상 시점. K1 Dance1·Dance2의 비교 영상과 23,808회 실험 기록.">
+<meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/holdout-poster.jpg">
+<title>Reference Timing Under Pushes · K1 Motion Study</title>
+<link rel="stylesheet" href="style.css?v=motion-study">
+<script src="replay.js?v=motion-study" defer></script>
+<script src="explorer.js?v=motion-study" defer></script>
 </head>
 <body>
-<a class="skip" href="#results">Skip to results</a>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="wordmark" href="#top">K1 Motion Timing</a>
-    <nav aria-label="Page sections"><a href="#method">Experiment</a><a href="#results">Results</a><a href="#explore">Explore</a><a href="#reproduce">Reproduce</a></nav>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="#main">K1 Motion Study</a>
+  <nav aria-label="주요 메뉴"><a href="#replays">실행 영상</a><a href="#results">실험 결과</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
+</div></header>
+<main id="main">
+  <section class="opening" aria-labelledby="title">
+    <div class="cover-art"><img src="assets/hero.jpg" width="1600" height="950" alt="외란을 받은 뒤 자세를 유지하는 MuJoCo의 ROBOTIS K1"></div>
+    <div class="wrap opening-copy">
+      <p class="stamp">ROBOTIS K1 REV.2 / MUJOCO</p>
+      <h1 id="title" lang="en">Reference Timing<br>Under Pushes</h1>
+      <p class="lede">같은 자세에서 같은 힘으로 밀었을 때,<br class="lede-break"> 기준 동작을 40&nbsp;ms 늦추면 로봇은 균형을 되찾을까?</p>
+      <div class="actions"><a class="button primary" href="Reference-Timing-Under-Pushes.pdf" download="Reference-Timing-Under-Pushes.pdf">논문 PDF</a><a class="button secondary" href="https://github.com/jhyeong687/k1-motion-timing">코드와 데이터</a></div>
+    </div>
+    <div class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 · +0.44초</span></div>
+  </section>
+  <div class="wrap reading-layout">
+    <section class="takeaway" aria-labelledby="takeaway-title">
+      <div class="takeaway-copy"><p class="stamp">DANCE2 / 확인 실험</p><h2 id="takeaway-title">평가를 끝내는 시각에 따라 <br>낙상 결과가 뒤집혔다</h2><p>40 ms 지연을 적용하면 외란 후 1.20초까지는 낙상이 줄었다. 클립 끝까지 관찰했을 때는 낙상이 늘고 원래 동작으로 복귀한 경우가 줄었다.</p></div>
+      <dl><div><dt>−2.89%p</dt><dd>조기 낙상</dd></div><div><dt>+2.17%p</dt><dd>전체 낙상</dd></div><div><dt>−2.31%p</dt><dd>동작 복귀</dd></div></dl>
+    </section>
+    <div class="chapters">
+      <section class="chapter" id="replays">
+        <header><p class="stamp">DANCE1 / DANCE2</p><h2>같은 외란이 다른 결과를 낳는 순간</h2><p>비교 쌍을 고르고, 외란 뒤 1.20초 또는 첫 낙상으로 이동해 두 실행을 확인할 수 있다. 골반 높이 그래프도 영상 시각을 따라간다.</p></header>
+        <div class="viewer">
+          <div class="viewer-main">
+            <figure class="viewer-film">
+              <video id="case-film" controls muted playsinline preload="none" poster="assets/holdout-poster.jpg" aria-label="선택한 K1 비교 실행">
+                <source id="case-source" src="assets/holdout.mp4" type="video/mp4"><track id="case-captions" kind="captions" label="한국어" srclang="ko" src="assets/holdout.vtt">
+              </video>
+            </figure>
+            <div id="film-controls" class="film-controls" hidden>
+              <div id="event-buttons" class="event-buttons" aria-label="영상 시점 이동"></div>
+              <label for="speed">재생 속도 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+            </div>
+            <figure class="signal" id="signal" hidden>
+              <figcaption><b>골반 높이</b><span id="signal-clock" class="stamp">+0.00 s</span></figcaption>
+              <canvas id="signal-chart" role="img" aria-label="비교 중인 두 실행의 외란 후 골반 높이와 낙상 시점"></canvas>
+              <div class="signal-legend"><span id="signal-a"></span><span id="signal-b"></span></div>
+            </figure>
+          </div>
+          <aside class="case-notes" aria-label="선택한 실행 기록">
+            <p class="stamp" id="case-stage">Dance2 / 확인 실험</p>
+            <h3 id="case-title">40 ms 지연 후 늦은 낙상</h3>
+            <p id="case-description">기준 시각에서는 조기 낙상이 발생했다. 40 ms 지연에서는 1.20초까지 버텼지만 이후 넘어졌다.</p>
+            <dl id="case-facts"><div><dt>외란 시점</dt><dd>1.64초</dd></div><div><dt>외란 조건</dt><dd>왼쪽 · 1.70 m/s · 100 ms</dd></div><div><dt>조기 낙상 기준</dt><dd>외란 후 1.20초</dd></div></dl>
+            <div class="case-outcomes" id="case-outcomes"><div><span>기준 모션</span><strong>조기 낙상 +0.694초</strong></div><div><span>40 ms 지연</span><strong>지연 낙상 +1.628초</strong></div></div>
+            <a id="case-download" href="assets/holdout.mp4" download>선택 영상 MP4</a><span class="sr-only" id="case-status" aria-live="polite"></span>
+          </aside>
+        </div>
+        <nav class="case-grid" aria-label="실행 영상 선택"><a class="case-choice" data-case="holdout" href="assets/holdout.mp4" aria-current="true"><img src="assets/holdout-poster.jpg" loading="lazy" alt=""><span><strong>지연 뒤 늦은 낙상</strong><small>Dance2 · 1.64초</small></span></a><a class="case-choice" data-case="rejoin" href="assets/rejoin.mp4"><img src="assets/rejoin-poster.jpg" loading="lazy" alt=""><span><strong>지연 뒤 동작 복귀</strong><small>Dance2 · 1.64초</small></span></a><a class="case-choice" data-case="delay-failure" href="assets/delay-failure.mp4"><img src="assets/delay-failure-poster.jpg" loading="lazy" alt=""><span><strong>지연 뒤 조기 낙상</strong><small>Dance2 · 1.80초</small></span></a><a class="case-choice" data-case="advance-rejoin" href="assets/advance-rejoin.mp4"><img src="assets/advance-rejoin-poster.jpg" loading="lazy" alt=""><span><strong>앞당긴 뒤 동작 복귀</strong><small>Dance2 · 2.14초</small></span></a><a class="case-choice" data-case="onset-window" href="assets/onset-window.mp4"><img src="assets/onset-window-poster.jpg" loading="lazy" alt=""><span><strong>외란 시점 0.20초 차이</strong><small>Dance1 · 1.40초 / 1.60초</small></span></a><a class="case-choice" data-case="push-control" href="assets/push-control.mp4"><img src="assets/push-control-poster.jpg" loading="lazy" alt=""><span><strong>무외란과 외란 비교</strong><small>Dance2 · 1.64초</small></span></a></nav>
+        <p class="note">영상은 공개 실행에서 고른 예시다. Dance1의 시점 비교는 서로 다른 두 체크포인트를 쓰며, Dance2 영상은 각 쌍이 같은 체크포인트에서 시작한다.</p>
+      </section>
+
+      <section class="chapter" id="results">
+        <header><p class="stamp">DANCE2 / 확인 실험</p><h2>짧게 보면 줄었던 낙상, 끝까지 보면 늘었다</h2><p>40 ms 지연의 조기 낙상 변화는 -2.89%p (95% 구간 -3.79~-1.91%p)로, 사전에 정한 8%p 개선 기준에 못 미쳤다. 무외란 실행 864회는 모두 끝까지 넘어지지 않고 원래 동작에 복귀했다. 세 모션 조건에서 외란을 준 10,368회 중 2,640회가 1.20초 이후에 처음 넘어졌다.</p></header>
+        <figure class="paper-figure"><a href="assets/confirmation.png"><img loading="lazy" src="assets/confirmation.png" alt="기준 모션, 40 ms 지연, 40 ms 앞당김의 낙상과 복귀율 및 기준 대비 변화"></a><figcaption>왼쪽은 외란을 준 실행의 결과 비율. 오른쪽은 무외란 대비 차이를 보정한 값과 장면별 부트스트랩 95% 구간.</figcaption></figure>
+        <details class="fold"><summary>모션 조건별 결과 표</summary><div class="table-scroll" tabindex="0" role="region" aria-label="모션 조건별 낙상과 동작 복귀"><table><thead><tr><th scope="col">조건</th><th scope="col">외란 실행</th><th scope="col">조기 낙상</th><th scope="col">지연 낙상</th><th scope="col">낙상 없음·미복귀</th><th scope="col">동작 복귀</th></tr></thead><tbody><tr><th scope="row">40 ms 지연</th><td>3,456</td><td>1,743 (50.4%)</td><td>971 (28.1%)</td><td>162 (4.7%)</td><td>580 (16.8%)</td></tr><tr><th scope="row">기준 시각</th><td>3,456</td><td>1,843 (53.3%)</td><td>796 (23.0%)</td><td>157 (4.5%)</td><td>660 (19.1%)</td></tr><tr><th scope="row">40 ms 앞당김</th><td>3,456</td><td>1,767 (51.1%)</td><td>873 (25.3%)</td><td>179 (5.2%)</td><td>637 (18.4%)</td></tr></tbody></table></div></details>
+      </section>
+
+      <section class="chapter" id="explore">
+        <header><p class="stamp">DANCE2 / 12개 장면</p><h2>어느 시점과 방향에서 넘어졌나</h2><p>기준 시각, 외란 방향, 보고 싶은 결과를 고른 뒤 셀을 누르면 해당 조건의 12개 장면을 집계한 수치가 나온다.</p></header>
+        <div class="explorer">
+          <div class="controls">
+            <label>기준 모션 <select id="clock"><option value="0">기준 시각</option><option value="-40">40 ms 지연</option><option value="40">40 ms 앞당김</option></select></label>
+            <label>외란 방향 <select id="direction"><option value="0">앞</option><option value="90">왼쪽</option><option value="180">뒤</option><option value="270">오른쪽</option></select></label>
+            <label>결과 <select id="metric"><option value="1">조기 낙상</option><option value="2">지연 낙상</option><option value="4">동작 복귀</option></select></label>
+          </div>
+          <p class="note">세로는 충격량 ÷ 질량(m/s), 가로는 클립이 시작된 뒤 외란을 준 시각(초)이다.</p>
+          <div class="table-scroll explorer-grid" id="grid" tabindex="0" role="region" aria-label="외란 결과 탐색 표"></div>
+          <p id="cell" class="note" aria-live="polite">셀을 선택하면 실행별 판정 건수를 볼 수 있다.</p>
+          <noscript><p>전체 수치는 결과 그래프와 CSV에 있다.</p></noscript>
+        </div>
+        <figure class="paper-figure phase-map"><a href="assets/development-map.png"><img loading="lazy" src="assets/development-map.png" alt="Dance1의 앞·왼쪽·뒤·오른쪽 외란 시점과 충격량별 조기 낙상 비율"></a><figcaption><b>Dance1 탐색.</b> 왼쪽 1.70 m/s 외란을 1.30초, 1.40초, 1.60초에 주면 조기 낙상은 각각 0/6, 6/6, 0/6이다.</figcaption></figure>
+      </section>
+
+      <section class="chapter" id="method">
+        <header><p class="stamp">MUJOCO / 동일 상태 비교</p><h2>물리 상태를 복원하고 기준 시각만 바꿨다</h2><p>Dance1으로 외란 범위와 표본 수를 정한 뒤, Dance2 확인 실험을 열기 전에 분석 기준과 데이터 해시를 고정했다. 네 단계의 실행은 총 23,808회다.</p></header>
+        <ol class="method-list"><li><b>같은 상태에서 시작</b><span>자세, 관절 속도, 솔버 상태, 정책 입력 이력을 복원한다.</span></li><li><b>외란과 무외란 비교</b><span>몸통에 100 ms 동안 힘을 가한다. 무외란 쌍은 힘을 0으로 둔다.</span></li><li><b>기준 모션 시간 변경</b><span>40 ms 앞당기거나 늦춘 뒤 480 ms 안에 원래 시간으로 돌아온다.</span></li><li><b>클립 끝까지 관측</b><span>조기·지연 낙상, 낙상 없이 미복귀, 동작 복귀를 각각 기록한다.</span></li></ol>
+        <details class="fold"><summary>낙상과 복귀 판정 기준</summary><p>골반·몸통·머리가 바닥에서 10 N 이상의 수직 접촉력을 최근 100 ms 중 20 ms 이상 받으면 낙상이다. 1.20초 이내면 조기 낙상으로 기록한다. 복귀는 낙상 없이 원래 모션의 관절 RMS 오차가 0.20 rad 이하이고 몸통 자세 오차가 15° 이하인 상태를 마지막 200 ms 동안 유지했을 때 성립한다.</p></details>
+      </section>
+
+      <section class="chapter" id="sensitivity">
+        <header><p class="stamp">DANCE2 / 설정 비교</p><h2>적분 간격과 지연을 바꿔 다시 돌렸다</h2><p>같은 네 장면의 같은 시점에 외란을 주고 적분 간격, 접촉 계산, 외란 지속 시간, 마찰, 센서·명령 지연을 하나씩 바꿨다.</p></header>
+        <figure class="paper-figure"><a href="assets/sensitivity.png"><img loading="lazy" src="assets/sensitivity.png" alt="적분·솔버·외란 시간·마찰·명령 및 센서 지연을 바꿨을 때 낙상 변화"></a><figcaption>기준 조건도 민감도 실험과 같은 부분집합으로 잘라 비교했다.</figcaption></figure>
+        <div class="archive-grid">
+          <figure class="paper-figure"><a href="assets/pilot.png"><img loading="lazy" src="assets/pilot.png" alt="Dance1 파일럿의 골반 높이와 관절 오차 그래프"></a><figcaption>Dance1 탐색 시 진단. 외란 뒤 첫 접촉 낙상을 점으로 표시했다.</figcaption></figure>
+          <figure class="archive-film"><video controls muted playsinline preload="none" poster="assets/pilot-poster.jpg" aria-label="초기 Dance1 외란 시점 비교"><source src="assets/pilot.mp4" type="video/mp4"><track kind="captions" label="한국어" srclang="ko" src="assets/pilot.vtt"></video><figcaption>초기 Dance1 영상. 이 파일럿은 골반 높이 기준으로 낙상을 판정했다.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="reproduce">
+        <header><p class="stamp">REPRODUCIBILITY</p><h2>논문과 원자료</h2><p>재현 코드와 실행별 판정을 공개했다. 이 연구는 MuJoCo에서 두 공개 K1 추적 정책을 실행한 결과이며, 외란 시작 신호는 시뮬레이터가 제공했다.</p></header>
+        <ul class="downloads"><li><a href="Reference-Timing-Under-Pushes.pdf" download="Reference-Timing-Under-Pushes.pdf">Reference Timing Under Pushes <span>PDF</span></a></li><li><a href="assets/confirm.csv.gz" download>Dance2 확인 실험 <span>CSV.GZ</span></a></li><li><a href="assets/sensitivity.csv.gz" download>민감도 실험 <span>CSV.GZ</span></a></li><li><a href="https://github.com/jhyeong687/k1-motion-timing">재현 코드와 전체 실행 기록 <span>GitHub</span></a></li></ul>
+      </section>
+    </div>
   </div>
-</header>
-<main id="top">
-  <section class="intro wrap" aria-labelledby="title">
-    <div class="intro-copy">
-      <p class="eyebrow">Humanoid control · simulation study</p>
-      <h1 id="title">Reference Timing Under Pushes</h1>
-      <p class="lede">A same-state intervention study of when a frozen K1 tracker falls, stays upright, or rejoins the intended motion.</p>
-      <p class="author">Lee Jin Hyeong <span lang="ko">(이진형)</span></p>
-      <div class="actions">
-        <a class="button primary" href="paper.pdf">Read the paper</a>
-        <a class="button" href="https://github.com/jhyeong687/k1-motion-timing">Code &amp; data</a>
-      </div>
-    </div>
-    <figure class="lead-media">
-      <video controls muted loop playsinline preload="metadata" poster="assets/holdout-poster.jpg" aria-label="Matched Dance2 simulation replays">
-        <source src="assets/holdout.mp4" type="video/mp4">
-        <track kind="captions" label="English" srclang="en" src="assets/holdout.vtt">
-      </video>
-      <figcaption>The same 100 ms leftward push at 1.64 s gives an acute fall at +0.694 s and a late fall at +1.628 s under delay.</figcaption>
-    </figure>
-  </section>
-  <div class="measure-band">
-    <dl class="wrap measure-grid">
-      <div><dt>23,808</dt><dd>systematic rollouts across four stages</dd></div>
-      <div><dt>−2.89 pp</dt><dd>acute fall change with a 40 ms delay</dd></div>
-      <div><dt>+2.17 pp</dt><dd>full-clip fall change with a 40 ms delay</dd></div>
-    </dl>
-  </div>
-
-  <section class="wrap section" aria-labelledby="overview">
-    <div class="narrow">
-      <h2 id="overview">Why follow the robot after the push?</h2>
-      <p>Small changes in reference timing can change whether a tracking policy stays upright following a disturbance. A short test can also end while a fall is still developing or while the robot is far from the reference. We restore identical MuJoCo states and apply the same push while varying only the clock supplied to a frozen ROBOTIS K1 tracker.</p>
-      <p>A 40 ms delay reduced acute falls by 2.89 percentage points, below the 8-point target. Full-clip falls rose by 2.17 points and terminal rejoin declined by 2.31 points.</p>
-      <details><summary lang="ko">한국어 요약</summary><p lang="ko">40ms 지연으로 조기 낙상은 2.89%p 줄었지만 전체 낙상은 2.17%p 늘었습니다. 같은 로봇 상태에서 동일한 외란을 가한 뒤 기준 동작의 시간만 바꿨습니다. 외란 후 1.2초 이내 낙상, 그 이후 낙상, 원래 동작에 다시 합류했는지를 구분해 기록했습니다. 공개 K1 정책을 사용한 MuJoCo 시뮬레이션 연구입니다.</p></details>
-    </div>
-  </section>
-
-  <section class="wrap section" id="method">
-    <div class="section-head">
-      <p class="eyebrow">Experimental design</p><h2>One state, matched branches</h2>
-      <p>Preserve the robot, solver and policy state. Apply a known push, vary the reference clock smoothly, and score against the original timeline.</p>
-    </div>
-    <ol class="protocol">
-      <li><strong>Restore</strong><span>Re-enter the exact MuJoCo state and policy history.</span></li>
-      <li><strong>Push or sham</strong><span>Pair a fixed impulse with a no-push control.</span></li>
-      <li><strong>Displace the clock</strong><span>Delay 40 ms, preserve timing, or advance 40 ms. Return the clock by 480 ms.</span></li>
-      <li><strong>Follow the clip</strong><span>Score acute fall, late fall and terminal rejoin separately.</span></li>
-    </ol>
-    <div class="paired-figures">
-      <figure class="figure">
-        <img loading="lazy" src="assets/pilot.png" alt="Two Dance1 time series for pelvis height and joint error, comparing the original clock and the delayed clock at two simulation step sizes.">
-        <figcaption><strong>Exploratory Dance1 diagnostic.</strong> The dotted line marks the 1.20 s evaluation horizon. Circles mark measured trunk-contact falls.</figcaption>
-      </figure>
-      <figure class="figure">
-        <img loading="lazy" src="assets/development-map.png" alt="Four maps of acute fall fraction by push time, impulse and direction on Dance1.">
-        <figcaption><strong>Directional fall map.</strong> At 1.70 m/s leftward, acute falls go from 0/6 at 1.30 s to 6/6 at 1.40 s and back to 0/6 at 1.60 s.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="wrap section" id="results">
-    <div class="section-head">
-      <p class="eyebrow">Held-out Dance2</p><h2>Short-horizon survival and full-clip outcomes</h2>
-      <p>The sham-adjusted acute difference for delay was -2.89 points (95% interval -3.79 to -1.91). All 864 sham branches stayed upright and rejoined the motion. The intervention shows how the evaluation horizon changes the answer on this tracker. Across the three timing arms, 2,640 of 10,368 pushed branches first fell after 1.20 s.</p>
-    </div>
-    <figure class="figure wide">
-      <img loading="lazy" src="assets/confirmation.png" alt="Stacked Dance2 outcome bars and paired changes for acute falls, any fall, and terminal rejoin.">
-      <figcaption><strong>Confirmation.</strong> Intervals resample scene draws. The fixed timing grid and matched sham branches are held together.</figcaption>
-    </figure>
-    <div class="table-scroll">
-      <table aria-label="Dance2 pushed trials by timing arm">
-        <thead><tr><th scope="col">Reference timing</th><th scope="col">Push trials</th><th scope="col">Acute falls</th><th scope="col">Late falls</th><th scope="col">No fall, no rejoin</th><th scope="col">Terminal rejoin</th></tr></thead>
-        <tbody><tr><th scope="row">40 ms delay</th><td>3,456</td><td>1,743 (50.4%)</td><td>971 (28.1%)</td><td>162 (4.7%)</td><td>580 (16.8%)</td></tr><tr><th scope="row">Original clock</th><td>3,456</td><td>1,843 (53.3%)</td><td>796 (23.0%)</td><td>157 (4.5%)</td><td>660 (19.1%)</td></tr><tr><th scope="row">40 ms advance</th><td>3,456</td><td>1,767 (51.1%)</td><td>873 (25.3%)</td><td>179 (5.2%)</td><td>637 (18.4%)</td></tr></tbody>
-      </table>
-    </div>
-    <div class="paired-figures">
-      <figure class="figure">
-        <img loading="lazy" src="assets/sensitivity.png" alt="Paired effects at two shorter integration steps and variations in solver, pulse width, friction and delay.">
-        <figcaption><strong>Sensitivity.</strong> Independent changes to the integrator, solver, force pulse, friction, and sensing or actuation timing on a fixed matched subset.</figcaption>
-      </figure>
-      <figure class="figure">
-        <video controls muted loop playsinline preload="none" poster="assets/pilot-poster.jpg" aria-label="Original pilot replay with different push onset times">
-          <source src="assets/pilot.mp4" type="video/mp4">
-          <track kind="captions" label="English" srclang="en" src="assets/pilot.vtt">
-        </video>
-        <figcaption><strong>Exploratory pilot.</strong> Same force with two different onset times. This pilot uses a sustained pelvis-height threshold. The main study uses trunk contact.</figcaption>
-      </figure>
-    </div>
-    <figure class="figure wide">
-      <video controls muted loop playsinline preload="none" poster="assets/rejoin-poster.jpg" aria-label="Matched Dance2 replay with terminal rejoin">
-        <source src="assets/rejoin.mp4" type="video/mp4">
-        <track kind="captions" label="English" srclang="en" src="assets/rejoin.vtt">
-      </video>
-      <figcaption><strong>Terminal rejoin example.</strong> At 1.50 m/s, the original clock falls at +0.856 s, while the delayed branch clears the fall criterion and rejoins the reference at the end of the clip. This is an illustrative pair.</figcaption>
-    </figure>
-  </section>
-
-  <section class="wrap section" id="explore">
-    <div class="section-head"><p class="eyebrow">Outcome explorer</p><h2>Inspect the Dance2 perturbation grid</h2>
-    <p>Choose a timing condition and force direction. Each cell summarizes the observed trials at one onset time and one impulse level.</p></div>
-    <div class="explorer">
-      <div class="controls">
-        <label>Clock offset <select id="clock"><option value="0">Original</option><option value="-40">40 ms delay</option><option value="40">40 ms advance</option></select></label>
-        <label>Direction <select id="direction"><option value="0">Forward</option><option value="90">Left</option><option value="180">Backward</option><option value="270">Right</option></select></label>
-        <label>Outcome <select id="metric"><option value="1">Acute fall</option><option value="2">Late fall</option><option value="4">Terminal rejoin</option></select></label>
-      </div>
-      <p class="small">Impulse / mass (m/s) by push onset (s). Darker cells indicate larger observed fractions.</p>
-      <div class="table-scroll explorer-grid" id="grid"></div>
-      <p id="cell" class="small" aria-live="polite">Select a cell to inspect its outcome counts.</p>
-      <noscript><p>The static figures and CSV report the same outcomes with scripting disabled.</p></noscript>
-    </div>
-  </section>
-
-  <section class="wrap section" id="reproduce">
-    <div class="narrow">
-      <h2>Reproduce the experiment</h2>
-      <p>Download the trial-level tables or use the repository to replay the experiment with the pinned ROBOTIS assets. The analysis lock records source, model and calibration-data hashes. The paper details outcome definitions, paired analysis, and simulation scope.</p>
-      <ul class="asset-links">
-        <li><a href="paper.pdf">RSS-format research report (PDF)</a></li>
-        <li><a href="assets/confirm.csv.gz">Dance2 confirmation data (CSV.GZ)</a></li>
-        <li><a href="assets/sensitivity.csv.gz">Sensitivity data (CSV.GZ)</a></li>
-        <li><a href="https://github.com/jhyeong687/k1-motion-timing">Experiment code and all results</a></li>
-      </ul>
-      <p class="small">K1 models and policy weights are provided by ROBOTIS. This page reports a simulation study of two public trackers and an experimenter-triggered clock intervention. All robot footage on this page is MuJoCo simulation.</p>
-    </div>
-  </section>
 </main>
-<footer><div class="wrap">Lee Jin Hyeong <span lang="ko">(이진형)</span> · K1 Motion Timing</div></footer>
-</body></html>
+<footer><div class="wrap">K1 Motion Study <span>Lee Jin Hyeong (이진형)</span></div></footer>
+</body>
+</html>
