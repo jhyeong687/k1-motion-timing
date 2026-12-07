@@ -1,0 +1,47 @@
+{
+  "clips": [
+    "dance1",
+    "dance2",
+    "squat"
+  ],
+  "seed": 2026120851,
+  "n_scenes": 12,
+  "ticks": [
+    58,
+    112,
+    154,
+    206
+  ],
+  "doses": [
+    0.85,
+    1.15
+  ],
+  "directions": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "variants": [
+    "nominal",
+    "jitter-20",
+    "long-pulse"
+  ],
+  "candidate": "40 ms advance plus attitude correction bounded by 4 degrees",
+  "alternatives": [
+    "keep",
+    "fixed-advance",
+    "fixed-delay",
+    "attitude-4"
+  ],
+  "primary": "at 1.5 s, nominal subset; candidate versus fixed-advance and keep",
+  "gate": {
+    "min_improvement_vs_advance_pp": 2.0,
+    "min_improvement_vs_keep_pp": 3.0,
+    "ci_lower_strictly_positive": true,
+    "one_sided_full_fall_increase_max_pp": 1.0
+  },
+  "source_sha256": "2058f23665e96748da0be68806c88412c565eed02f65012066beddbbc830901a",
+  "pilot_sha256": "9a3da27aebed57435e1d7b584242cd1e8fcc16ee174c0f21b5e362342b66d447",
+  "attitude_code_sha256": "9043c9877301ddd5cef50e4bc1dbb47546fbe9e2fe425313e45aafe07b6cf46f"
+}
