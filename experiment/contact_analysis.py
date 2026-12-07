@@ -30,10 +30,11 @@ def bootstrap(values):
                 scenes=len(values),one_sided_upper95=float(np.quantile(distribution,.95)*100))
 
 
-def comparison(rows, left, right, outcome):
+def comparison(rows, left, right, outcome, *, scene_fields=("scene",)):
     groups = defaultdict(list)
     for row in rows:
-        groups[row["scene"]].append(int(row["outcomes"][left][outcome])-int(row["outcomes"][right][outcome]))
+        cluster = tuple(row[field] for field in scene_fields)
+        groups[cluster].append(int(row["outcomes"][left][outcome])-int(row["outcomes"][right][outcome]))
     return bootstrap([np.mean(values) for _,values in sorted(groups.items())])
 
 
@@ -229,6 +230,81 @@ def audit_pose():
     return summarize(rows,"keep")
 
 
+def attitude_endpoints(rows, candidate, baselines, scene_fields=("scene",)):
+    metrics = (R, "terminal_rejoin", F)
+    return {
+        "n": len(rows),
+        "counts": {
+            arm: {metric: sum(row["outcomes"][arm][metric] for row in rows) for metric in metrics}
+            for arm in rows[0]["outcomes"]
+        },
+        "paired": {
+            baseline: {metric: comparison(rows, candidate, baseline, metric, scene_fields=scene_fields)
+                       for metric in metrics}
+            for baseline in baselines
+        },
+    }
+
+
+def audit_attitude():
+    rows = read("attitude-verification")
+    spec = json.loads((OUT / "attitude-verification-lock.json").read_text())
+    run = json.loads((OUT / "attitude-verification-run.json").read_text())
+    trials_per_variant = (len(spec["clips"]) * spec["n_scenes"] * len(spec["ticks"]) *
+                          len(spec["doses"]) * len(spec["directions"]))
+    assert len(rows) == trials_per_variant * len(spec["variants"]) == run["scenarios"]
+    assert len({(row["variant"], keyed(row)) for row in rows}) == len(rows)
+    assert sum(len(row["outcomes"]) for row in rows) == run["branches"]
+    pilot = attitude_endpoints(read("attitude"), "advance+attitude-4", ("keep", "advance"))
+
+    def audit_variant(variant):
+        selected = [row for row in rows if row["variant"] == variant]
+        assert len(selected) == trials_per_variant
+        baseline = ("keep", "fixed-advance", "fixed-delay", "attitude-4")
+        result = attitude_endpoints(selected, "combined", baseline)
+        result["motions"] = {
+            clip: attitude_endpoints([row for row in selected if row["clip"] == clip], "combined", baseline)
+            for clip in spec["clips"]
+        }
+        return result
+
+    variants = {name: audit_variant(name) for name in spec["variants"]}
+    primary = variants["nominal"]["paired"]
+    cutoffs = spec["gate"]
+    gate = {}
+    for baseline, threshold in (("keep", cutoffs["min_improvement_vs_keep_pp"]),
+                                ("fixed-advance", cutoffs["min_improvement_vs_advance_pp"])):
+        effect = primary[baseline]
+        gate[baseline] = {
+            "effect_size": bool(effect[R]["pp"] >= threshold),
+            "positive_ci": bool(effect[R]["ci"][0] > 0),
+            "full_fall_noninferiority": bool(effect[F]["one_sided_upper95"] <=
+                                             cutoffs["one_sided_full_fall_increase_max_pp"]),
+        }
+    return {"pilot": pilot, "variants": variants, "gate": gate, "thresholds": cutoffs,
+            "passes": all(all(criteria.values()) for criteria in gate.values()), "manifest": run}
+
+
+def audit_attitude_alert():
+    rows = read("attitude-alert")
+    shams = read("attitude-alert-sham")
+    run = json.loads((OUT / "attitude-alert-run.json").read_text())
+    assert len(rows) == run["scenarios"] and len(shams) == run["sham_scenarios"]
+    baseline = ("keep", "phase-temporal-advance", "raw-recalibrated-combined", "scheduled-combined",
+                "phase-temporal-attitude")
+    groups = ("clip", "scene")
+    primary = [row for row in rows if row["pulse_ms"] == 240]
+    result = {"primary": attitude_endpoints(primary, "phase-temporal-combined", baseline, groups),
+              "all": attitude_endpoints(rows, "phase-temporal-combined", baseline, groups), "manifest": run}
+    result["shams"] = {
+        name: {"alarms": sum(row["outcomes"][name]["effective_alarm"] is not None for row in shams),
+               "falls": sum(row["outcomes"][name][F] for row in shams),
+               "rejoins": sum(row["outcomes"][name]["terminal_rejoin"] for row in shams), "n": len(shams)}
+        for name in shams[0]["outcomes"]
+    }
+    return result
+
+
 def main():
     summary={}
     checks={"development":audit_development,"landmark":audit_landmark,
@@ -239,7 +315,8 @@ def main():
     for stage in ("alert","alert-verification"):
         if (OUT/(stage+".jsonl.gz")).exists():
             summary[stage]=audit_alert(stage)
-    for stage, analysis in (("coupling",audit_coupling),("pose-timing",audit_pose)):
+    for stage, analysis in (("coupling",audit_coupling),("pose-timing",audit_pose),
+                            ("attitude-verification",audit_attitude),("attitude-alert",audit_attitude_alert)):
         if (OUT/(stage+".jsonl.gz")).exists():
             summary[stage]=analysis()
     write_json(OUT/"summary.json",summary)

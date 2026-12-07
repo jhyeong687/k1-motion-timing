@@ -44,6 +44,63 @@ def videos():
     return "".join(display)
 
 
+def attitude_videos():
+    archive = RESULTS/"attitude-replays.json"
+    if not archive.is_file():
+        return ""
+    display = []
+    for slug, row in json.loads(archive.read_text()).items():
+        title = "자세 보정을 더해 복귀한 장면" if slug.endswith("-rejoined") else "자세 보정 후 복귀하지 못한 장면"
+        details = f"{row['clip'].capitalize()} · 외란 {row['tick'] * .02:.2f}초 · {row['dose']:.2f} m/s"
+        advance, combined = (row["outcomes"][arm][R] for arm in ("fixed-advance", "combined"))
+        result = f"고정 앞당김 {'복귀' if advance else '미복귀'} · 자세 보정 추가 {'복귀' if combined else '미복귀'}"
+        (ASSETS/(slug+".vtt")).write_text(f"WEBVTT\n\n00:00:00.000 --> 00:00:15.000\n{title}. {details}. {result}.\n")
+        display.append(f'<figure class="contact-video"><video controls muted playsinline preload="none" '
+                       f'poster="assets/{slug}-poster.jpg" aria-label="{title}"><source src="assets/{slug}.mp4" type="video/mp4">'
+                       f'<track kind="captions" srclang="ko" label="한국어" src="assets/{slug}.vtt"></video>'
+                       f'<figcaption><b>{title}</b><span>{details}</span><span>{result}</span>'
+                       f'<a href="assets/{slug}.mp4" download>영상 다운로드</a></figcaption></figure>')
+    return ('<div class="contact-replay-grid">'+"".join(display)+'</div>'
+            '<p class="note">독립 검증에서 고정 앞당김과 자세 보정의 1.5초 판정이 서로 다른 예시를 한 쌍씩 재현했다.</p>')
+
+
+def effect(item):
+    return f"{signed(item['pp'])}%p (95% 구간 {signed(item['ci'][0])}~{signed(item['ci'][1])}%p)"
+
+
+def attitude_section(result):
+    if "attitude-verification" not in result:
+        return ""
+    check = result["attitude-verification"]
+    nominal = check["variants"]["nominal"]
+    vs_keep = nominal["paired"]["keep"]
+    vs_advance = nominal["paired"]["fixed-advance"]
+    verdict = "사전에 정한 복귀·낙상 기준을 통과했다." if check["passes"] else "사전에 정한 복귀·낙상 기준에 미달했다."
+    fixed_plot = figure("contact-attitude-verification", "기준 자세 보정의 복귀율과 클립 종료까지의 낙상률 변화",
+                        "왼쪽은 1.5초 복귀율 변화, 오른쪽은 클립 종료까지의 낙상률 변화. 작은 수직선은 낙상률 변화의 단측 95% 상한이다.")
+    alarms = ""
+    if "attitude-alert" in result:
+        alert = result["attitude-alert"]
+        p = alert["primary"]
+        same_alarm = p["paired"]["phase-temporal-advance"][R]
+        same_action = p["paired"]["raw-recalibrated-combined"][R]
+        sham = alert["shams"]["phase-temporal-combined"]
+        alarms = (f'<h4>센서 경보 시점에 적용했을 때</h4><p>240 ms 외란 {p["n"]:,}건에서 같은 경보에 자세 보정을 추가한 '
+                  f'복귀율 차이는 {effect(same_alarm)}였다. 보정 동작을 고정하고 경보만 바꾼 차이는 {effect(same_action)}였다. '
+                  f'무외란 {sham["n"]}건에서는 새 검출기가 {sham["alarms"]}번 보정을 실행했고 낙상은 {sham["falls"]}건이었다.</p>' +
+                  figure("contact-attitude-alert", "느린 외란에서 센서 경보와 자세 보정을 조합한 비교",
+                         "이전에 독립 검증한 검출기 자료를 새 보정 동작으로 다시 실행했다. 경보가 없었던 경우도 분모에 포함했다."))
+    return f'''<div id="attitude-study">
+<h3>박자와 함께 몸통 자세를 보정하면</h3>
+<p>센서로 읽은 몸통 기울기와 각속도로 목표 자세를 최대 4° 보정했다. 새 장면·외란 {check["manifest"]["scenarios"]:,}조건에서 기본 설정, 20 ms 추가 지연, 120 ms 외란을 비교했다.</p>
+<p>기본 설정에서 1.5초 복귀율은 유지 대비 {effect(vs_keep[R])}, 40 ms 고정 앞당김 대비 {effect(vs_advance[R])}였다.
+고정 앞당김 대비 전체 낙상률 변화의 단측 95% 상한은 {signed(vs_advance["full_fall"]["one_sided_upper95"])}%p였다. {verdict}</p>
+{fixed_plot}
+{attitude_videos()}
+{alarms}
+</div>'''
+
+
 def build():
     source=RESULTS/"summary.json"
     report=ROOT/"docs/Contact-Timing-Under-Pushes.pdf"
@@ -72,6 +129,12 @@ def build():
     if "pose-timing" in result:
         stage_files+=("pose-timing",)
         raw_names["pose-timing"]="자세 기반 위상 선택"
+    if "attitude-verification" in result:
+        stage_files+=("attitude", "attitude-verification")
+        raw_names.update({"attitude":"몸통 자세 보정 파일럿", "attitude-verification":"몸통 자세 보정 독립 검증"})
+    if "attitude-alert" in result:
+        stage_files+=("attitude-alert", "attitude-alert-sham")
+        raw_names.update({"attitude-alert":"센서 경보와 자세 보정", "attitude-alert-sham":"자세 보정 무외란 재실행"})
     files=[]
     for stage in stage_files:
         sourcefile=RESULTS/(stage+".jsonl.gz")
@@ -127,6 +190,7 @@ def build():
   <h3>밀리는 속도까지 바꿔 검출기를 시험했다</h3>
   {update}
   {detector_figure}
+  {attitude_section(result)}
   <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
   <ul class="downloads"><li><a href="Contact-Timing-Under-Pushes.pdf" download="Contact-Timing-Under-Pushes.pdf">접촉 전환과 타이밍 실험 보고서 <span>PDF</span></a></li>{assets}</ul></details>
 </section>

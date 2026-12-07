@@ -18,6 +18,7 @@ pyopengl==3.1.10
 pyparsing==3.3.3
 python-dateutil==4.0.0
 pyyaml==6.0.4
+scipy==1.17.1
 typing-extensions==4.16.0
 tzdata==2026.6
 zipp==4.1.2

@@ -180,6 +180,67 @@ def acquisition():
     output(fig,"contact-detector")
 
 
+def attitude_check():
+    check=SUMMARY["attitude-verification"]
+    conditions=(("Nominal","nominal"),("20 ms extra delay","jitter-20"),("120 ms pulse","long-pulse"))
+    baselines=(("Reference unchanged","keep",BLUE),("Fixed 40 ms advance","fixed-advance",RED))
+    fig,(a,b)=plt.subplots(1,2,figsize=(10.4,2.83))
+    fig.subplots_adjust(wspace=.41,bottom=.26,top=.82,left=.16,right=.96)
+    for axis,metric in ((a,R),(b,"full_fall")):
+        for i,(_,variant) in enumerate(conditions):
+            for j,(label,baseline,color) in enumerate(baselines):
+                e=check["variants"][variant]["paired"][baseline][metric]
+                mean=e["pp"]
+                y=i+.13*(2*j-1)
+                axis.errorbar(mean,y,xerr=[[mean-e["ci"][0]],[e["ci"][1]-mean]],fmt="o",ms=4.7,
+                              color=color,lw=1.1,capsize=2,label=label if i==0 and axis==a else None)
+                if axis==b:
+                    axis.plot(e["one_sided_upper95"],y,"|",ms=5.5,color=color,mew=1.4)
+        axis.set_yticks(range(len(conditions)),[label for label,_ in conditions])
+        axis.set_ylim(len(conditions)-.62,-.38)
+        axis.axvline(0,color=GRAY,lw=.8)
+        axis.grid(axis="x",color="#DBE4E9",lw=.55)
+    b.axvline(check["thresholds"]["one_sided_full_fall_increase_max_pp"],color=GRAY,lw=.8,ls="--")
+    title(a,"A   Rejoin by 1.50 s")
+    title(b,"B   Falls through clip end")
+    a.set_xlabel("Combined control minus comparator (pp)")
+    b.set_xlabel("Combined control minus comparator (pp)")
+    fig.legend(loc="lower center",bbox_to_anchor=(.54,-.01),ncol=2,frameon=False)
+    output(fig,"contact-attitude-verification")
+
+
+def attitude_after_alarm():
+    data=SUMMARY["attitude-alert"]
+    subset=data["primary"]
+    groups=[("Reference unchanged","keep"), ("Phase detector + advance","phase-temporal-advance"),
+            ("Raw detector + combined","raw-recalibrated-combined"),
+            ("Phase detector + combined","phase-temporal-combined")]
+    fig,(a,b)=plt.subplots(1,2,figsize=(10.4,3.03),gridspec_kw={"width_ratios":[1.05,1.0]})
+    fig.subplots_adjust(left=.25,right=.96,bottom=.19,top=.84,wspace=.75)
+    for i,(label,arm) in enumerate(groups):
+        count=subset["counts"][arm][R]
+        percent=100*count/subset["n"]
+        color=BLUE if i==len(groups)-1 else LT
+        a.barh(i,percent,color=color,height=.56)
+        a.text(percent+1.0,i,f"{count}/{subset['n']}",ha="left",va="center",fontsize=8.1)
+    a.set_yticks(range(len(groups)),[label for label,_ in groups])
+    a.set_ylim(len(groups)-.48,-.54)
+    a.set_xlim(0,100)
+    a.set_xlabel("Rejoin by 1.50 s (%)")
+    for i,(label,arm) in enumerate(groups[:-1]):
+        e=subset["paired"][arm][R]
+        x=e["pp"]
+        b.errorbar(x,i,xerr=[[x-e["ci"][0]],[e["ci"][1]-x]],fmt="o",ms=4.6,color=BLUE,lw=1.1,capsize=2)
+    b.axvline(0,color=GRAY,lw=.8)
+    b.set_yticks(range(len(groups)-1),[label for label,_ in groups[:-1]])
+    b.set_ylim(len(groups)-1.5,-.54)
+    b.set_xlabel("Phase detector + combined minus comparator (pp)")
+    b.grid(axis="x",color="#DBE4E9",lw=.55)
+    title(a,"A   Closed-loop rejoin on long pulses")
+    title(b,"B   Paired 95% intervals")
+    output(fig,"contact-attitude-alert")
+
+
 if __name__=="__main__":
     atlas()
     landmark()
@@ -187,3 +248,7 @@ if __name__=="__main__":
         robustness()
     if "alert-verification" in SUMMARY:
         acquisition()
+    if "attitude-verification" in SUMMARY:
+        attitude_check()
+    if "attitude-alert" in SUMMARY:
+        attitude_after_alarm()

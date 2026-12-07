@@ -1,0 +1,92 @@
+{
+  "contact-attitude-rejoined": {
+    "clip": "dance1",
+    "scene": 1,
+    "variant": "nominal",
+    "tick": 112,
+    "direction": 180,
+    "dose": 0.85,
+    "outcomes": {
+      "keep": {
+        "rejoin_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": true,
+        "first_fall_s": 1.85,
+        "applied_tick": null
+      },
+      "fixed-advance": {
+        "rejoin_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": true,
+        "first_fall_s": 1.488,
+        "applied_tick": 116
+      },
+      "fixed-delay": {
+        "rejoin_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": true,
+        "first_fall_s": 1.262,
+        "applied_tick": 116
+      },
+      "attitude-4": {
+        "rejoin_1500": true,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": 116
+      },
+      "combined": {
+        "rejoin_1500": true,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": 116
+      }
+    }
+  },
+  "contact-attitude-missed": {
+    "clip": "dance1",
+    "scene": 0,
+    "variant": "nominal",
+    "tick": 58,
+    "direction": 180,
+    "dose": 0.85,
+    "outcomes": {
+      "keep": {
+        "rejoin_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": null
+      },
+      "fixed-advance": {
+        "rejoin_1500": true,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": 62
+      },
+      "fixed-delay": {
+        "rejoin_1500": true,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": 62
+      },
+      "attitude-4": {
+        "rejoin_1500": false,
+        "terminal_rejoin": true,
+        "full_fall": false,
+        "first_fall_s": null,
+        "applied_tick": 62
+      },
+      "combined": {
+        "rejoin_1500": false,
+        "terminal_rejoin": false,
+        "full_fall": true,
+        "first_fall_s": 1.256,
+        "applied_tick": 62
+      }
+    }
+  }
+}

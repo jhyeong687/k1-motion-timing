@@ -11,6 +11,10 @@ This study pairs interventions within a saved MuJoCo state. It separates the out
 | Frozen detector | contact_sensor_audit.py | Equal-impulse short versus long pulses and synthetic acquisition noise |
 | New detector | contact_alert.py | Original alarm versus causal phase-normalized temporal residual score |
 | Independent detector test | contact_alert_verify.py | Phase-temporal detector versus raw recalibrated and pooled-temporal comparisons |
+| Attitude feedback pilot | contact_attitude.py | Bounded torso orientation correction, a clock shift, and the combination |
+| Independent attitude confirmation | contact_attitude_verify.py | Locked combination versus fixed advance and keep, with two timing and dynamics checks |
+| Attitude after causal alarm | contact_attitude_alert.py | Replay with control and detector crossed, including no-push replays |
+| Shadow controller selection | contact_shadow.py | Short force-blind forecasts versus fixed interventions using a privileged simulator snapshot |
 
 The results directory preserves each stage's compressed outcomes, hashes and summary. The contact study's synthetic noise is applied to the alarm's readout while the tracker receives the unperturbed simulated observation. “G1 transfer” concerns the timing intervention applied to a public tracker. The tracker may have trained on motion-library families used in that evaluation.
 
@@ -22,6 +26,7 @@ Rebuild the figures and the experiment report after running the stages:
 python experiment/contact_analysis.py
 python experiment/contact_figures.py
 python experiment/contact_replays.py
+python experiment/contact_attitude_replays.py
 python site/contact_report_data.py
 (cd paper && tectonic contact.tex)
 cp paper/contact.pdf docs/Contact-Timing-Under-Pushes.pdf

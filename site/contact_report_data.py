@@ -73,6 +73,39 @@ def run():
         "ConfirmUpper":f"{100*checked_sham['upper95']:.2f}",
         "AlertOldSham":alert["shams"]["old"]["alarms"],"AlertNewSham":alert["shams"]["phase-temporal"]["alarms"],
     }
+    if "attitude-verification" in d:
+        check = d["attitude-verification"]
+        nominal = check["variants"]["nominal"]
+        keep = nominal["paired"]["keep"]
+        advance = nominal["paired"]["fixed-advance"]
+        macro.update(
+            AttitudeAvailable=r"\relax", AttitudeCases=f"{check['manifest']['scenarios']:,}",
+            AttitudeNominal=f"{nominal['n']:,}", AttitudeBranches=f"{check['manifest']['branches']:,}",
+            AttitudeCombined=nominal["counts"]["combined"][R],
+            AttitudeKeep=nominal["counts"]["keep"][R], AttitudeAdvance=nominal["counts"]["fixed-advance"][R],
+            AttitudeVersusKeep=signed(keep[R]["pp"]), AttitudeKeepCI=interval(keep[R]),
+            AttitudeVersusAdvance=signed(advance[R]["pp"]), AttitudeAdvanceCI=interval(advance[R]),
+            AttitudeFallVersusKeep=signed(keep[F]["pp"]),
+            AttitudeFallVersusAdvance=signed(advance[F]["pp"]),
+            AttitudeFallUpperKeep=signed(keep[F]["one_sided_upper95"]),
+            AttitudeFallUpperAdvance=signed(advance[F]["one_sided_upper95"]),
+            AttitudeGate="met" if check["passes"] else "failed to meet",
+            AttitudePilotVersusKeep=signed(check["pilot"]["paired"]["keep"][R]["pp"]),
+        )
+    if "attitude-alert" in d:
+        closed = d["attitude-alert"]
+        primary = closed["primary"]
+        p = primary["paired"]["phase-temporal-advance"]
+        q = primary["paired"]["raw-recalibrated-combined"]
+        sham = closed["shams"]["phase-temporal-combined"]
+        macro.update(
+            AttitudeAlertAvailable=r"\relax", AttitudeAlertCases=f"{closed['manifest']['scenarios']:,}",
+            AttitudeAlertRollouts=f"{closed['manifest']['rollouts']:,}",
+            AttitudeAlertLongN=primary["n"],
+            AttitudeAlertDelta=signed(p[R]["pp"]), AttitudeAlertCI=interval(p[R]),
+            AttitudeAlarmDelta=signed(q[R]["pp"]), AttitudeAlarmCI=interval(q[R]),
+            AttitudeAlertShams=sham["n"], AttitudeAlertActs=sham["alarms"], AttitudeAlertFalls=sham["falls"],
+        )
     path=ROOT/"paper/contact-results.tex"
     path.write_text("\n".join("\\newcommand{\\"+name+"}{"+str(value)+"}" for name,value in macro.items())+"\n")
 

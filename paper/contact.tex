@@ -79,6 +79,29 @@ A separate held-out software test uses a detector that standardizes residuals ar
 \end{figure*}
 \textbf{Closed-loop acquisition contrast.} Each independently evaluated alarm triggers the same +40~ms action. A no-alarm branch keeps the reference. The intervention is also applied to pre-push alarms; alarms too late to restore the clock within the clip leave the reference unchanged. Across \CoupSlowN{} long pulses, the phase-normalized detector and the raw recalibrated baseline yield \CoupSlowPhase{} and \CoupSlowRaw{} rejoins respectively with the same timing action, a paired difference of \CoupSlowDiff{}~pp (\CoupSlowCI{}). Across the full \CoupN{} push scenarios, the new detector and fixed advance together change rejoin by \CoupAllDiff{}~pp (\CoupAllCI{}) versus keeping the reference. Faster detection and a recovery action appropriate to the detected state are separate control requirements.
 
+\ifdefined\AttitudeAvailable
+\section{Attitude feedback confirmation}
+We modify the reference torso orientation using the current gravity-direction and angular-rate residuals. The joint reference stays unchanged. The attitude term is bounded by $4^\circ$ and follows the same 480~ms envelope as the phase intervention. The selected candidate uses both this term and a 40~ms advance. In a 576-condition pilot it changes 1.50~s rejoin by \AttitudePilotVersusKeep{}~pp versus keeping the reference. The pilot is kept separate from the independent estimate.
+
+The locked confirmation changes the scene seed, push anchors, and impulses. It crosses Dance1, Dance2 and Squat with 12 physical draws, four times, four directions, and two impulses. A nominal 60~ms decision is the primary test. The secondary conditions add 20~ms decision latency or extend the impulse to 120~ms at the same total dose. Every condition uses the same five intervention arms. Deployment on hardware and new motions are outside this test.
+
+There are \AttitudeCases{} matched scenarios and \AttitudeBranches{} branches. In the \AttitudeNominal{} nominal scenarios, the combined action rejoins \AttitudeCombined{}, compared with \AttitudeKeep{} for keep and \AttitudeAdvance{} for fixed advance. The scene-paired effects are \AttitudeVersusKeep{}~pp (\AttitudeKeepCI{}) versus keep and \AttitudeVersusAdvance{}~pp (\AttitudeAdvanceCI{}) versus fixed advance. Full-clip fall effects are \AttitudeFallVersusKeep{}~pp and \AttitudeFallVersusAdvance{}~pp, with one-sided 95\% upper bounds \AttitudeFallUpperKeep{}~pp and \AttitudeFallUpperAdvance{}~pp respectively. The candidate \AttitudeGate{} the joint gate: a $+3$~pp change versus keep, $+2$~pp versus advance, both lower rejoin confidence limits above zero, and both fall upper limits at most $+1$~pp.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-verification.pdf}
+\caption{Independent combined phase and attitude confirmation. Capped intervals are two-sided 95\% scene-bootstrap intervals. Short vertical ticks in the fall panel denote one-sided 95\% upper limits. The dashed line marks the allowed 1 pp increase in fall risk.}
+\end{figure*}
+\fi
+
+\ifdefined\AttitudeAlertAvailable
+\textbf{Causal alarm replay.} We replay the earlier independent detector cohort with the new control arms, using each detector's first alarm and retaining the original state and controller history. A missing alarm leaves the control unchanged. The 1.50~s endpoint includes 200~ms of rejoined tracking. Alarms after the endpoint cannot change earlier recovery. Across \AttitudeAlertCases{} pushes (\AttitudeAlertRollouts{} distinct rollouts), the long-pulse subset of \AttitudeAlertLongN{} is the primary contrast. Adding attitude feedback to advance at the phase detector's alarm changes rejoin by \AttitudeAlertDelta{}~pp (\AttitudeAlertCI{}). With the combined action held fixed, using the phase detector instead of the recalibrated raw detector changes rejoin by \AttitudeAlarmDelta{}~pp (\AttitudeAlarmCI{}). Of \AttitudeAlertShams{} no-push replays the phase detector triggers \AttitudeAlertActs{} combined interventions, with \AttitudeAlertFalls{} falls in that arm. This is a replay on a previously evaluated acquisition cohort.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{figures/contact-attitude-alert.pdf}
+\caption{Causal alarm replay for 240~ms pulses. Bars include every assigned scenario, including absent alarms. Differences use 95\% paired intervals over clip and randomized scene.}
+\end{figure*}
+\fi
+
 \section{Interpretation and artifacts}
 The state-conditioned timing opportunity in single simulations and the opportunity that persists under execution changes are different quantities. Effects are conditional on the frozen assets, simulated disturbance profiles, and evaluation horizon. The G1 results do not isolate tracker choice from morphology. Hardware contact instrumentation and measured IMU and joint-sensor noise are outside these experiments. Raw trajectories' outcomes, model and program hashes, summary calculations, and two replay examples are archived with the public project.\footnote{\url{https://jhyeong687.github.io/k1-motion-timing/}}
 
