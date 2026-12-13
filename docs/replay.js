@@ -189,11 +189,14 @@ fetch("assets/replays.json")
   .catch(() => { lookup("case-status").textContent = "영상 분석을 불러오지 못했습니다. 각 MP4는 열 수 있습니다."; });
 
 const contents = [...document.querySelectorAll(".mast nav a")].filter(link => link.hash);
-const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (!entry.isIntersecting) return;
-  contents.forEach(link => {
-    if (link.hash === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+function highlightCurrent() {
+  const line = Math.min(160, innerHeight * .25);
+  const current = contents.filter(link => document.querySelector(link.hash)?.getBoundingClientRect().top <= line).pop();
+  for (const link of contents) {
+    if (link === current) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
-  });
-}), {rootMargin:"-18% 0px -67% 0px"});
-contents.forEach(link => observer.observe(document.querySelector(link.hash)));
+  }
+}
+window.addEventListener("scroll", highlightCurrent, {passive:true});
+window.addEventListener("resize", highlightCurrent);
+highlightCurrent();

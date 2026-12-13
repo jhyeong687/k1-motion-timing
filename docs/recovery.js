@@ -170,7 +170,17 @@
   const controls = document.querySelector(".trace-player");
   const film = document.querySelector(".cover-art video");
   const poster = document.querySelector(".cover-art img");
-  if (!controls || !film.canPlayType("video/mp4")) return;
+  if (!controls || !film || !film.canPlayType("video/mp4")) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let automatic = !reduce.matches;
+  let inView = false;
+  let failed = false;
+  film.muted = true;
+  film.loop = automatic;
+  film.defaultPlaybackRate = .5;
+  film.playbackRate = .5;
+  film.hidden = false;
+  poster.hidden = true;
   const timeline = controls.querySelector("input");
   const clock = controls.querySelector(".trace-time");
   const height = controls.querySelector(".trace-height b");
@@ -224,16 +234,32 @@
   });
   film.addEventListener("seeked", show);
   film.addEventListener("error", () => {
+    failed = true;
     controls.hidden = film.hidden = true;
     poster.hidden = document.querySelector(".cover-caption").hidden = false;
   });
-  button.addEventListener("click", () => {
+  function playCover() {
+    if (failed) return;
     film.playbackRate = .5;
-    if (film.paused) film.play().catch(() => state(false));
+    film.play().catch(() => {
+      if (film.paused) state(false);
+    });
+  }
+  function updateCover() {
+    if (!inView || document.hidden) {
+      film.pause();
+    } else if (automatic && film.paused) {
+      playCover();
+    }
+  }
+  button.addEventListener("click", () => {
+    automatic = film.paused && !reduce.matches;
+    if (film.paused) playCover();
     else film.pause();
   });
   timeline.addEventListener("input", () => {
     const t = Number(timeline.value);
+    automatic = false;
     film.pause();
     draw(t);
     if (film.readyState) film.currentTime = t;
@@ -243,8 +269,17 @@
     }
   });
   new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) film.pause();
-  }).observe(controls);
+    inView = entries[entries.length - 1].intersectionRatio >= .25;
+    updateCover();
+  }, {threshold: [0, .25]}).observe(film);
+  document.addEventListener("visibilitychange", updateCover);
+  reduce.addEventListener("change", () => {
+    film.loop = !reduce.matches;
+    if (reduce.matches) {
+      automatic = false;
+      film.pause();
+    }
+  });
   draw(.44);
   document.querySelector(".cover-caption").hidden = true;
   controls.hidden = false;
