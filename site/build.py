@@ -159,17 +159,28 @@ def main():
     from build_contact import REPORT_NAME, REPORT_URL, build as build_contact
     contact = build_contact()
     page = page.replace('@@CONTACT@@', contact)
-    page = page.replace('@@CONTACT_NAV@@', '<a href="#contact-study">핵심 결과</a><a href="#featured-replays">비교 영상</a>' if contact else '')
+    page = page.replace('@@CONTACT_NAV@@', '<a href="#contact-study">실험과 결과</a><a href="#featured-replays">비교 영상</a><a href="#interpretation">해석</a>' if contact else '')
     report_name = REPORT_NAME if contact else 'Reference-Timing-Under-Pushes.pdf'
     report_url = REPORT_URL if contact else report_name+'?v=author-20261207'
     page = page.replace('@@REPORT_URL@@', report_url).replace('@@REPORT_NAME@@', report_name)
     from build_adaptive import build
     adaptive = RESULTS/'adaptive'
     followup = (adaptive/'summary.json').exists() and (adaptive/'demos.json').exists()
-    page = page.replace('@@ADAPTIVE@@', build() if followup else '')
-    page = page.replace('@@LEDE@@', '외란을 빨리 감지하면 원래 동작으로 더 잘 돌아올까? 같은 상태에서 다시 실행해, 경보와 그 뒤에 취하는 동작의 효과를 비교했다.' if contact
-                        else '같은 자세에서 같은 힘으로 밀었을 때, 기준 동작을 40&nbsp;ms 늦추면 로봇은 균형을 되찾을까?')
-    page = page.replace('@@ADAPTIVE_NAV@@', '<a href="#adaptive">후속 실험</a>' if followup else '')
+    extra = ('<details class="fold extension"><summary>추가 실험 · 센서로 동작 타이밍 선택하기</summary>'
+             + build() + '</details>') if followup else ''
+    page = page.replace('@@ADAPTIVE@@', extra)
+    curve = heights["cases"]["holdout"][1][:101]
+    assert len(curve) == 101 and heights["step_s"] == .02
+    values["HEIGHTS"] = json.dumps(curve)
+    values["WAVE"] = " ".join(f"{4*i},{37-z*43:.3f}" for i,z in enumerate(curve))
+    from recovery import strip
+    values["STRIP"] = strip(json.loads((RESULTS/'contact/summary.json').read_text())) if contact else ''
+    values["REPORT_ITEM"] = (f'<li><a href="{report_url}" download>{report_name[:-4].replace("-", " ")} <span>PDF</span></a></li>'
+                             '<li><a href="#contact-data">검출과 복귀 실험 실행별 기록 <span>JSONL.GZ ↑</span></a></li>') if contact else ''
+    target = "#featured-replays" if contact else "#replays"
+    values["FOCUS_LINK"] = f'<a class="button primary" href="{target}">▶ &nbsp;비교 영상 보기</a>'
+    values["LEDE"] = ('K1이 춤을 추거나 스쿼트를 할 때 몸통을 밀어 봤다. 동작 구간별로 센서 오차를 해석하자 120&nbsp;ms 안에 밀림을 감지한 횟수는 늘었지만, 대응 방식을 고정하면 복귀율은 거의 달라지지 않았다.'
+                      if contact else '같은 자세에서 같은 힘으로 밀었을 때, 기준 동작을 40&nbsp;ms 늦추면 로봇은 균형을 되찾을까?')
     for key, value in values.items():
         page = page.replace(f'@@{key}@@', value)
     assert '@@' not in page

@@ -188,7 +188,7 @@ fetch("assets/replays.json")
   })
   .catch(() => { lookup("case-status").textContent = "영상 분석을 불러오지 못했습니다. 각 MP4는 열 수 있습니다."; });
 
-const contents = [...document.querySelectorAll(".mast nav a")];
+const contents = [...document.querySelectorAll(".mast nav a")].filter(link => link.hash);
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (!entry.isIntersecting) return;
   contents.forEach(link => {

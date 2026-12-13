@@ -9,55 +9,199 @@
 <meta property="og:description" content="센서 경보와 경보 뒤 개입이 동작 복귀에 미치는 영향을 같은 외란에서 비교했습니다.">
 <meta property="og:image" content="https://jhyeong687.github.io/k1-motion-timing/assets/hero.jpg">
 <title>Push Detection and Motion Recovery on K1</title>
-<link rel="stylesheet" href="style.css?v=recovery-report-20261207">
-<script src="replay.js?v=motion-study" defer></script>
+<link rel="stylesheet" href="style.css?v=k1-dec13-2">
+<script src="replay.js?v=k1-dec13-2" defer></script>
 <script src="explorer.js?v=motion-study" defer></script>
+<script src="recovery.js?v=k1-dec13-2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="mast"><div class="wrap mast-inner">
-  <a class="brand" href="#main">K1 Motion Study</a>
-  <nav aria-label="주요 메뉴"><a href="#contact-study">핵심 결과</a><a href="#featured-replays">비교 영상</a><a href="#replays">영상 탐색기</a><a href="#adaptive">후속 실험</a><a href="#method">실험 설계</a><a href="#reproduce">자료</a></nav>
+  <a class="brand" href="#main">K1 <span>/</span> RECOVERY</a>
+  <nav aria-label="주요 메뉴"><a href="#contact-study">실험과 결과</a><a href="#featured-replays">비교 영상</a><a href="#interpretation">해석</a><a href="#replays">영상 탐색기</a><a href="#reproduce">자료</a><a class="source-link" href="https://github.com/jhyeong687/k1-motion-timing">GitHub ↗</a></nav>
 </div></header>
 <main id="main">
   <section class="opening" aria-labelledby="title">
     <figure class="cover-art">
-      <img src="assets/hero.jpg" width="1600" height="950" fetchpriority="high" alt="Dance2 도중 외란을 받은 MuJoCo의 ROBOTIS K1 전신">
-      <figcaption class="wrap cover-caption"><span>Dance2 · 왼쪽 외란 후 0.44초</span></figcaption>
+      <img src="assets/dance2-cover.jpg" width="1280" height="760" fetchpriority="high" alt="Dance2 도중 외란을 받은 MuJoCo의 ROBOTIS K1 전신">
+      <video muted playsinline preload="none" aria-label="1차 실험 Dance2, 왼쪽 외란 뒤 40 ms 지연 조건에서 1.628초에 낙상" hidden src="assets/dance2-holdout.mp4"></video>
+      <figcaption class="cover-caption"><span>Dance2 · 왼쪽 외란 후 0.44초</span></figcaption>
     </figure>
     <div class="wrap opening-copy">
-      <p class="stamp">ROBOTIS K1 REV.2 / MUJOCO</p>
-      <h1 id="title" lang="en">Push Detection<br>and Motion Recovery</h1>
-      <p class="lede">외란을 빨리 감지하면 원래 동작으로 더 잘 돌아올까? 같은 상태에서 다시 실행해, 경보와 그 뒤에 취하는 동작의 효과를 비교했다.</p>
-      <p class="byline" lang="en">Lee Jin Hyeong</p>
-      <div class="actions"><a class="button primary" href="Push-Detection-and-Motion-Recovery-on-K1.pdf" download="Push-Detection-and-Motion-Recovery-on-K1.pdf">실험 보고서 PDF</a><a class="button secondary" href="https://github.com/jhyeong687/k1-motion-timing">코드와 데이터</a></div>
+      <p class="stamp">이진형 &nbsp; / &nbsp; 개인 프로젝트 &nbsp; / &nbsp; 2026.12</p>
+      <h1 id="title" lang="en">Push Detection<br><span>&amp;</span> Motion Recovery</h1>
+      <p class="question">외란을 빨리 감지하면 더 잘 복귀할까?</p>
+      <p class="lede">K1이 춤을 추거나 스쿼트를 할 때 몸통을 밀어 봤다. 동작 구간별로 센서 오차를 해석하자 120&nbsp;ms 안에 밀림을 감지한 횟수는 늘었지만, 대응 방식을 고정하면 복귀율은 거의 달라지지 않았다.</p>
+      <p class="byline">ROBOTIS K1 Rev.2 &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; 50&nbsp;Hz</p>
+      <div class="actions"><a class="button primary" href="#featured-replays">▶ &nbsp;비교 영상 보기</a><a class="button secondary" href="Push-Detection-and-Motion-Recovery-on-K1.pdf">실험 보고서 PDF ↗</a></div>
+    </div>
+    <div class="trace-player" title="1차 실험 · 동작을 40 ms 늦춘 경우 · 왼쪽 외란 후 2초 구간" data-heights="[0.7604, 0.7533, 0.7474, 0.7442, 0.7435, 0.7456, 0.7504, 0.7578, 0.7675, 0.7787, 0.7898, 0.7983, 0.8015, 0.7983, 0.7875, 0.7696, 0.749, 0.7277, 0.7062, 0.684, 0.6621, 0.6469, 0.6413, 0.6416, 0.6427, 0.6425, 0.6397, 0.6342, 0.6263, 0.6177, 0.6101, 0.6038, 0.5993, 0.598, 0.6, 0.6048, 0.6121, 0.6216, 0.6335, 0.6471, 0.6615, 0.676, 0.6902, 0.7037, 0.7162, 0.7269, 0.7345, 0.7377, 0.7379, 0.7354, 0.7316, 0.7236, 0.7096, 0.6915, 0.6704, 0.6484, 0.6284, 0.6119, 0.5989, 0.5886, 0.579, 0.5685, 0.5567, 0.5442, 0.5321, 0.5216, 0.5126, 0.5029, 0.4897, 0.474, 0.4557, 0.4316, 0.4013, 0.3654, 0.3256, 0.2899, 0.263, 0.2403, 0.2166, 0.19, 0.1649, 0.1588, 0.1683, 0.1795, 0.188, 0.1954, 0.2005, 0.2021, 0.2023, 0.2053, 0.2065, 0.2053, 0.2028, 0.1995, 0.1941, 0.1841, 0.1686, 0.1584, 0.1602, 0.1629, 0.1651]" hidden>
+      <button type="button" aria-label="표지 영상 재생">▶</button>
+      <div class="trace-seek">
+        <div><span>Dance2 · 0.5×</span><span class="trace-time">+0.44 s</span></div>
+        <div class="wave">
+          <svg viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 37H400" stroke="#547086"/>
+            <polyline points="0,4.303 4,4.608 8,4.862 12,4.999 16,5.029 20,4.939 24,4.733 28,4.415 32,3.998 36,3.516 40,3.039 44,2.673 48,2.535 52,2.673 56,3.138 60,3.907 64,4.793 68,5.709 72,6.633 76,7.588 80,8.530 84,9.183 88,9.424 92,9.411 96,9.364 100,9.373 104,9.493 108,9.729 112,10.069 116,10.439 120,10.766 124,11.037 128,11.230 132,11.286 136,11.200 140,10.994 144,10.680 148,10.271 152,9.760 156,9.175 160,8.556 164,7.932 168,7.321 172,6.741 176,6.203 180,5.743 184,5.416 188,5.279 192,5.270 196,5.378 200,5.541 204,5.885 208,6.487 212,7.265 216,8.173 220,9.119 224,9.979 228,10.688 232,11.247 236,11.690 240,12.103 244,12.555 248,13.062 252,13.599 256,14.120 260,14.571 264,14.958 268,15.375 272,15.943 276,16.618 280,17.405 284,18.441 288,19.744 292,21.288 296,22.999 300,24.534 304,25.691 308,26.667 312,27.686 316,28.830 320,29.909 324,30.172 328,29.763 332,29.282 336,28.916 340,28.598 344,28.378 348,28.310 352,28.301 356,28.172 360,28.120 364,28.172 368,28.280 372,28.422 376,28.654 380,29.084 384,29.750 388,30.189 392,30.111 396,29.995 400,29.901" fill="none" stroke="#88ebd2" vector-effect="non-scaling-stroke" stroke-width="2"/>
+            <line x1="0" y1="0" x2="0" y2="38" stroke="white" stroke-width="1.5" />
+          </svg>
+          <input type="range" aria-label="외란 후 경과 시간과 골반 높이" min="0" max="2" step="0.02" value=".44">
+        </div>
+      </div>
+      <div class="trace-height"><span>골반 높이</span><b></b></div>
     </div>
   </section>
+  <div class="result-strip">
+      <div class="wrap summary-inner">
+        <p><strong>같은 외란 720건</strong> <span>240 ms 동안 밀었을 때</span><br>기준 검출기 → 구간별 검출기</p>
+        <dl>
+        <div><dt>120 ms 안에 감지</dt><dd>22<span aria-hidden="true"> → </span><span class="sr-only">건에서 </span><b>255</b>건 <small>+32.36%p</small></dd></div>
+        <div><dt>1.5초 시점에 복귀</dt><dd>489<span aria-hidden="true"> → </span><span class="sr-only">건에서 </span><b>486</b>건 <small>−0.42%p</small></dd></div>
+        </dl>
+      </div></div>
   <div class="wrap reading-layout">
 
 <section id="contact-study" class="chapter followup contact-study" aria-labelledby="contact-heading">
   <header>
-    <h2 id="contact-heading">외란은 더 잘 감지했다. 복귀율은 개입에 따라 달랐다.</h2>
-    <p>같은 K1 초기 상태와 외란에서 검출기와 개입을 하나씩 바꿨다. 느린 외란에서 경보는 크게 늘었지만, 두 검출기에 같은 앞당김을 적용했을 때 1.5초 복귀율 차이는 작았다.</p>
+    <p class="stamp">01 &nbsp; / &nbsp; DETECTION</p>
+    <h2 id="contact-heading">경보가 울린 뒤, K1은 동작을 되찾았을까?</h2>
+    <p>춤을 추거나 스쿼트를 하는 중에는 몸을 기울이는 일이 자연스럽다. 정상적인 기울임과 외부에서 밀린 움직임을 구별하기 위해 동작 구간마다 센서 오차를 다르게 해석하는 검출기를 구현했다. K1의 공개 동작 추종 정책은 다시 학습하지 않고 그대로 사용했다.</p>
   </header>
-  <div class="contact-key">
-    <div><strong>+32.36%p</strong><span>120 ms 안에 검출 · 위상 정규화 검출기와 기준 검출기</span></div>
-    <div><strong>−0.42%p</strong><span>1.5초 복귀 · 같은 40 ms 앞당김에서 검출기 교체</span></div>
-    <div><strong>+2.64%p</strong><span>1.5초 복귀 · 같은 경보에서 자세 보정 단독과 앞당김 비교</span></div>
+  <div class="protocol">
+    <div><h3>무엇을 바꿨나</h3><p>기준 검출기는 센서값이 목표에서 크게 벗어난 상태가 두 번 이어지면 경보를 울린다. 새 검출기는 동작 구간마다 평소 오차의 범위를 구해 두고, 그 범위를 얼마나 벗어나는지 두 시간 척도로 누적한다.</p></div>
+    <div><h3>무엇을 고정했나</h3><p>같은 자세와 제어 이력을 복원해 같은 힘으로 밀었다. 두 검출기 모두 첫 경보가 울리면 K1이 40 ms 뒤의 자세를 먼저 따라가도록 했다. 경보가 없으면 원래 동작을 유지했다.</p></div>
   </div>
-  <figure class="paper-figure"><a href="assets/contact-summary.png"><img src="assets/contact-summary.png" loading="lazy" alt="240 ms 외란에서 검출기별 경보 수와 제어 방식별 복귀율 변화"></a><figcaption>같은 240 ms 외란 720건을 비교했다. 오른쪽 첫 줄은 개입을 고정한 검출기 비교, 둘째 줄은 경보를 고정한 개입 비교다. 가로선은 95% 구간이다.</figcaption></figure>
-  <p class="note">자세 보정 단독은 저장된 경보 실행으로 계산한 부차 비교다. 앞당김과 자세 보정을 합친 주 검증군은 사전 기준을 충족하지 못했다. 모든 결과는 MuJoCo에서 얻었다.</p>
-
-  <div id="featured-replays">
-    <h3>같은 외란에서 복귀와 미복귀가 갈린 장면</h3>
-    <p>각 영상의 두 실행은 한 상태에서 시작한다. 낙상과 1.5초 복귀 판정은 각각 독립적으로 기록했다.</p>
-    <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-rejoined-poster.jpg" aria-label="자세 보정을 더해 복귀한 장면"><source src="assets/contact-attitude-rejoined.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-rejoined.vtt"></video><figcaption><b>자세 보정을 더해 복귀한 장면</b><span>Dance1 · 외란 2.24초 · 0.85 m/s</span><span>고정 앞당김 미복귀 · 자세 보정 추가 복귀</span><div class="video-links"><a href="assets/contact-attitude-rejoined.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-rejoined.mp4" download>MP4 다운로드</a></div></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-attitude-missed-poster.jpg" aria-label="자세 보정 후 복귀하지 못한 장면"><source src="assets/contact-attitude-missed.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-missed.vtt"></video><figcaption><b>자세 보정 후 복귀하지 못한 장면</b><span>Dance1 · 외란 1.16초 · 0.85 m/s</span><span>고정 앞당김 복귀 · 자세 보정 추가 미복귀</span><div class="video-links"><a href="assets/contact-attitude-missed.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-missed.mp4" download>MP4 다운로드</a></div></figcaption></figure></div><p class="note">독립 검증에서 고정 앞당김과 자세 보정의 1.5초 판정이 서로 다른 예시를 한 쌍씩 재현했다.</p>
+  <div class="comparison-block">
+      <fieldset class="pulse-switch">
+        <legend>몸통을 민 시간</legend>
+        <label><input type="radio" name="pulse" value="240" checked><span>240 ms</span></label>
+        <label><input type="radio" name="pulse" value="120"><span>120 ms</span></label>
+      </fieldset>
+      <span class="denominator">각 검출기 720건 · 경보가 없던 경우 포함</span>
+      <div class="pulse-panel" id="pulse-240">
+      <div class="comparison-grid">
+        <figure class="comparison">
+      <figcaption>120 ms 안에 감지 <strong>+32.36%p</strong></figcaption>
+      <div class="comparison-row"><span>기준</span><i aria-hidden="true"><i style="width:3.0556%"></i></i><b>22건</b></div><div class="comparison-row"><span>구간별</span><i aria-hidden="true"><i style="width:35.4167%"></i></i><b>255건</b></div>
+      <p class="interval">차이의 95% 신뢰구간 &nbsp; +28.33 ~ +36.39%p</p>
+    </figure>
+        <figure class="comparison">
+      <figcaption>1.5초 시점에 복귀 <strong>−0.42%p</strong></figcaption>
+      <div class="comparison-row"><span>기준</span><i aria-hidden="true"><i style="width:67.9167%"></i></i><b>489건</b></div><div class="comparison-row"><span>구간별</span><i aria-hidden="true"><i style="width:67.5000%"></i></i><b>486건</b></div>
+      <p class="interval">차이의 95% 신뢰구간 &nbsp; −2.78 ~ +1.94%p</p>
+    </figure>
+      </div>
+      <div class="pair-layout"><figure class="pairs">
+      <svg viewBox="0 0 400 180" aria-hidden="true"><path class="gain" d="M1 1h7v7h-7zM11 1h7v7h-7zM21 1h7v7h-7zM31 1h7v7h-7zM41 1h7v7h-7zM51 1h7v7h-7zM61 1h7v7h-7zM71 1h7v7h-7zM81 1h7v7h-7zM91 1h7v7h-7zM101 1h7v7h-7zM111 1h7v7h-7zM121 1h7v7h-7zM131 1h7v7h-7zM141 1h7v7h-7zM151 1h7v7h-7zM161 1h7v7h-7zM171 1h7v7h-7zM181 1h7v7h-7zM191 1h7v7h-7zM201 1h7v7h-7zM211 1h7v7h-7zM221 1h7v7h-7zM231 1h7v7h-7zM241 1h7v7h-7zM251 1h7v7h-7zM261 1h7v7h-7zM271 1h7v7h-7zM281 1h7v7h-7zM291 1h7v7h-7zM301 1h7v7h-7zM311 1h7v7h-7zM321 1h7v7h-7z"/><path class="loss" d="M331 1h7v7h-7zM341 1h7v7h-7zM351 1h7v7h-7zM361 1h7v7h-7zM371 1h7v7h-7zM381 1h7v7h-7zM391 1h7v7h-7zM1 11h7v7h-7zM11 11h7v7h-7zM21 11h7v7h-7zM31 11h7v7h-7zM41 11h7v7h-7zM51 11h7v7h-7zM61 11h7v7h-7zM71 11h7v7h-7zM81 11h7v7h-7zM91 11h7v7h-7zM101 11h7v7h-7zM111 11h7v7h-7zM121 11h7v7h-7zM131 11h7v7h-7zM141 11h7v7h-7zM151 11h7v7h-7zM161 11h7v7h-7zM171 11h7v7h-7zM181 11h7v7h-7zM191 11h7v7h-7zM201 11h7v7h-7zM211 11h7v7h-7zM221 11h7v7h-7zM231 11h7v7h-7zM241 11h7v7h-7zM251 11h7v7h-7zM261 11h7v7h-7zM271 11h7v7h-7zM281 11h7v7h-7z"/><path class="both" d="M291 11h7v7h-7zM301 11h7v7h-7zM311 11h7v7h-7zM321 11h7v7h-7zM331 11h7v7h-7zM341 11h7v7h-7zM351 11h7v7h-7zM361 11h7v7h-7zM371 11h7v7h-7zM381 11h7v7h-7zM391 11h7v7h-7zM1 21h7v7h-7zM11 21h7v7h-7zM21 21h7v7h-7zM31 21h7v7h-7zM41 21h7v7h-7zM51 21h7v7h-7zM61 21h7v7h-7zM71 21h7v7h-7zM81 21h7v7h-7zM91 21h7v7h-7zM101 21h7v7h-7zM111 21h7v7h-7zM121 21h7v7h-7zM131 21h7v7h-7zM141 21h7v7h-7zM151 21h7v7h-7zM161 21h7v7h-7zM171 21h7v7h-7zM181 21h7v7h-7zM191 21h7v7h-7zM201 21h7v7h-7zM211 21h7v7h-7zM221 21h7v7h-7zM231 21h7v7h-7zM241 21h7v7h-7zM251 21h7v7h-7zM261 21h7v7h-7zM271 21h7v7h-7zM281 21h7v7h-7zM291 21h7v7h-7zM301 21h7v7h-7zM311 21h7v7h-7zM321 21h7v7h-7zM331 21h7v7h-7zM341 21h7v7h-7zM351 21h7v7h-7zM361 21h7v7h-7zM371 21h7v7h-7zM381 21h7v7h-7zM391 21h7v7h-7zM1 31h7v7h-7zM11 31h7v7h-7zM21 31h7v7h-7zM31 31h7v7h-7zM41 31h7v7h-7zM51 31h7v7h-7zM61 31h7v7h-7zM71 31h7v7h-7zM81 31h7v7h-7zM91 31h7v7h-7zM101 31h7v7h-7zM111 31h7v7h-7zM121 31h7v7h-7zM131 31h7v7h-7zM141 31h7v7h-7zM151 31h7v7h-7zM161 31h7v7h-7zM171 31h7v7h-7zM181 31h7v7h-7zM191 31h7v7h-7zM201 31h7v7h-7zM211 31h7v7h-7zM221 31h7v7h-7zM231 31h7v7h-7zM241 31h7v7h-7zM251 31h7v7h-7zM261 31h7v7h-7zM271 31h7v7h-7zM281 31h7v7h-7zM291 31h7v7h-7zM301 31h7v7h-7zM311 31h7v7h-7zM321 31h7v7h-7zM331 31h7v7h-7zM341 31h7v7h-7zM351 31h7v7h-7zM361 31h7v7h-7zM371 31h7v7h-7zM381 31h7v7h-7zM391 31h7v7h-7zM1 41h7v7h-7zM11 41h7v7h-7zM21 41h7v7h-7zM31 41h7v7h-7zM41 41h7v7h-7zM51 41h7v7h-7zM61 41h7v7h-7zM71 41h7v7h-7zM81 41h7v7h-7zM91 41h7v7h-7zM101 41h7v7h-7zM111 41h7v7h-7zM121 41h7v7h-7zM131 41h7v7h-7zM141 41h7v7h-7zM151 41h7v7h-7zM161 41h7v7h-7zM171 41h7v7h-7zM181 41h7v7h-7zM191 41h7v7h-7zM201 41h7v7h-7zM211 41h7v7h-7zM221 41h7v7h-7zM231 41h7v7h-7zM241 41h7v7h-7zM251 41h7v7h-7zM261 41h7v7h-7zM271 41h7v7h-7zM281 41h7v7h-7zM291 41h7v7h-7zM301 41h7v7h-7zM311 41h7v7h-7zM321 41h7v7h-7zM331 41h7v7h-7zM341 41h7v7h-7zM351 41h7v7h-7zM361 41h7v7h-7zM371 41h7v7h-7zM381 41h7v7h-7zM391 41h7v7h-7zM1 51h7v7h-7zM11 51h7v7h-7zM21 51h7v7h-7zM31 51h7v7h-7zM41 51h7v7h-7zM51 51h7v7h-7zM61 51h7v7h-7zM71 51h7v7h-7zM81 51h7v7h-7zM91 51h7v7h-7zM101 51h7v7h-7zM111 51h7v7h-7zM121 51h7v7h-7zM131 51h7v7h-7zM141 51h7v7h-7zM151 51h7v7h-7zM161 51h7v7h-7zM171 51h7v7h-7zM181 51h7v7h-7zM191 51h7v7h-7zM201 51h7v7h-7zM211 51h7v7h-7zM221 51h7v7h-7zM231 51h7v7h-7zM241 51h7v7h-7zM251 51h7v7h-7zM261 51h7v7h-7zM271 51h7v7h-7zM281 51h7v7h-7zM291 51h7v7h-7zM301 51h7v7h-7zM311 51h7v7h-7zM321 51h7v7h-7zM331 51h7v7h-7zM341 51h7v7h-7zM351 51h7v7h-7zM361 51h7v7h-7zM371 51h7v7h-7zM381 51h7v7h-7zM391 51h7v7h-7zM1 61h7v7h-7zM11 61h7v7h-7zM21 61h7v7h-7zM31 61h7v7h-7zM41 61h7v7h-7zM51 61h7v7h-7zM61 61h7v7h-7zM71 61h7v7h-7zM81 61h7v7h-7zM91 61h7v7h-7zM101 61h7v7h-7zM111 61h7v7h-7zM121 61h7v7h-7zM131 61h7v7h-7zM141 61h7v7h-7zM151 61h7v7h-7zM161 61h7v7h-7zM171 61h7v7h-7zM181 61h7v7h-7zM191 61h7v7h-7zM201 61h7v7h-7zM211 61h7v7h-7zM221 61h7v7h-7zM231 61h7v7h-7zM241 61h7v7h-7zM251 61h7v7h-7zM261 61h7v7h-7zM271 61h7v7h-7zM281 61h7v7h-7zM291 61h7v7h-7zM301 61h7v7h-7zM311 61h7v7h-7zM321 61h7v7h-7zM331 61h7v7h-7zM341 61h7v7h-7zM351 61h7v7h-7zM361 61h7v7h-7zM371 61h7v7h-7zM381 61h7v7h-7zM391 61h7v7h-7zM1 71h7v7h-7zM11 71h7v7h-7zM21 71h7v7h-7zM31 71h7v7h-7zM41 71h7v7h-7zM51 71h7v7h-7zM61 71h7v7h-7zM71 71h7v7h-7zM81 71h7v7h-7zM91 71h7v7h-7zM101 71h7v7h-7zM111 71h7v7h-7zM121 71h7v7h-7zM131 71h7v7h-7zM141 71h7v7h-7zM151 71h7v7h-7zM161 71h7v7h-7zM171 71h7v7h-7zM181 71h7v7h-7zM191 71h7v7h-7zM201 71h7v7h-7zM211 71h7v7h-7zM221 71h7v7h-7zM231 71h7v7h-7zM241 71h7v7h-7zM251 71h7v7h-7zM261 71h7v7h-7zM271 71h7v7h-7zM281 71h7v7h-7zM291 71h7v7h-7zM301 71h7v7h-7zM311 71h7v7h-7zM321 71h7v7h-7zM331 71h7v7h-7zM341 71h7v7h-7zM351 71h7v7h-7zM361 71h7v7h-7zM371 71h7v7h-7zM381 71h7v7h-7zM391 71h7v7h-7zM1 81h7v7h-7zM11 81h7v7h-7zM21 81h7v7h-7zM31 81h7v7h-7zM41 81h7v7h-7zM51 81h7v7h-7zM61 81h7v7h-7zM71 81h7v7h-7zM81 81h7v7h-7zM91 81h7v7h-7zM101 81h7v7h-7zM111 81h7v7h-7zM121 81h7v7h-7zM131 81h7v7h-7zM141 81h7v7h-7zM151 81h7v7h-7zM161 81h7v7h-7zM171 81h7v7h-7zM181 81h7v7h-7zM191 81h7v7h-7zM201 81h7v7h-7zM211 81h7v7h-7zM221 81h7v7h-7zM231 81h7v7h-7zM241 81h7v7h-7zM251 81h7v7h-7zM261 81h7v7h-7zM271 81h7v7h-7zM281 81h7v7h-7zM291 81h7v7h-7zM301 81h7v7h-7zM311 81h7v7h-7zM321 81h7v7h-7zM331 81h7v7h-7zM341 81h7v7h-7zM351 81h7v7h-7zM361 81h7v7h-7zM371 81h7v7h-7zM381 81h7v7h-7zM391 81h7v7h-7zM1 91h7v7h-7zM11 91h7v7h-7zM21 91h7v7h-7zM31 91h7v7h-7zM41 91h7v7h-7zM51 91h7v7h-7zM61 91h7v7h-7zM71 91h7v7h-7zM81 91h7v7h-7zM91 91h7v7h-7zM101 91h7v7h-7zM111 91h7v7h-7zM121 91h7v7h-7zM131 91h7v7h-7zM141 91h7v7h-7zM151 91h7v7h-7zM161 91h7v7h-7zM171 91h7v7h-7zM181 91h7v7h-7zM191 91h7v7h-7zM201 91h7v7h-7zM211 91h7v7h-7zM221 91h7v7h-7zM231 91h7v7h-7zM241 91h7v7h-7zM251 91h7v7h-7zM261 91h7v7h-7zM271 91h7v7h-7zM281 91h7v7h-7zM291 91h7v7h-7zM301 91h7v7h-7zM311 91h7v7h-7zM321 91h7v7h-7zM331 91h7v7h-7zM341 91h7v7h-7zM351 91h7v7h-7zM361 91h7v7h-7zM371 91h7v7h-7zM381 91h7v7h-7zM391 91h7v7h-7zM1 101h7v7h-7zM11 101h7v7h-7zM21 101h7v7h-7zM31 101h7v7h-7zM41 101h7v7h-7zM51 101h7v7h-7zM61 101h7v7h-7zM71 101h7v7h-7zM81 101h7v7h-7zM91 101h7v7h-7zM101 101h7v7h-7zM111 101h7v7h-7zM121 101h7v7h-7zM131 101h7v7h-7zM141 101h7v7h-7zM151 101h7v7h-7zM161 101h7v7h-7zM171 101h7v7h-7zM181 101h7v7h-7zM191 101h7v7h-7zM201 101h7v7h-7zM211 101h7v7h-7zM221 101h7v7h-7zM231 101h7v7h-7zM241 101h7v7h-7zM251 101h7v7h-7zM261 101h7v7h-7zM271 101h7v7h-7zM281 101h7v7h-7zM291 101h7v7h-7zM301 101h7v7h-7zM311 101h7v7h-7zM321 101h7v7h-7zM331 101h7v7h-7zM341 101h7v7h-7zM351 101h7v7h-7zM361 101h7v7h-7zM371 101h7v7h-7zM381 101h7v7h-7zM391 101h7v7h-7zM1 111h7v7h-7zM11 111h7v7h-7zM21 111h7v7h-7zM31 111h7v7h-7zM41 111h7v7h-7zM51 111h7v7h-7zM61 111h7v7h-7zM71 111h7v7h-7zM81 111h7v7h-7zM91 111h7v7h-7zM101 111h7v7h-7zM111 111h7v7h-7zM121 111h7v7h-7zM131 111h7v7h-7zM141 111h7v7h-7zM151 111h7v7h-7zM161 111h7v7h-7zM171 111h7v7h-7zM181 111h7v7h-7zM191 111h7v7h-7zM201 111h7v7h-7zM211 111h7v7h-7zM221 111h7v7h-7zM231 111h7v7h-7zM241 111h7v7h-7zM251 111h7v7h-7zM261 111h7v7h-7zM271 111h7v7h-7zM281 111h7v7h-7zM291 111h7v7h-7zM301 111h7v7h-7zM311 111h7v7h-7zM321 111h7v7h-7zM331 111h7v7h-7zM341 111h7v7h-7zM351 111h7v7h-7zM361 111h7v7h-7zM371 111h7v7h-7zM381 111h7v7h-7zM391 111h7v7h-7zM1 121h7v7h-7zM11 121h7v7h-7zM21 121h7v7h-7zM31 121h7v7h-7zM41 121h7v7h-7zM51 121h7v7h-7zM61 121h7v7h-7zM71 121h7v7h-7zM81 121h7v7h-7zM91 121h7v7h-7zM101 121h7v7h-7zM111 121h7v7h-7zM121 121h7v7h-7zM131 121h7v7h-7zM141 121h7v7h-7zM151 121h7v7h-7zM161 121h7v7h-7zM171 121h7v7h-7zM181 121h7v7h-7zM191 121h7v7h-7zM201 121h7v7h-7zM211 121h7v7h-7zM221 121h7v7h-7zM231 121h7v7h-7zM241 121h7v7h-7zM251 121h7v7h-7zM261 121h7v7h-7zM271 121h7v7h-7zM281 121h7v7h-7zM291 121h7v7h-7zM301 121h7v7h-7zM311 121h7v7h-7zM321 121h7v7h-7zM331 121h7v7h-7zM341 121h7v7h-7zM351 121h7v7h-7zM361 121h7v7h-7zM371 121h7v7h-7zM381 121h7v7h-7zM391 121h7v7h-7zM1 131h7v7h-7zM11 131h7v7h-7z"/><path class="neither" d="M21 131h7v7h-7zM31 131h7v7h-7zM41 131h7v7h-7zM51 131h7v7h-7zM61 131h7v7h-7zM71 131h7v7h-7zM81 131h7v7h-7zM91 131h7v7h-7zM101 131h7v7h-7zM111 131h7v7h-7zM121 131h7v7h-7zM131 131h7v7h-7zM141 131h7v7h-7zM151 131h7v7h-7zM161 131h7v7h-7zM171 131h7v7h-7zM181 131h7v7h-7zM191 131h7v7h-7zM201 131h7v7h-7zM211 131h7v7h-7zM221 131h7v7h-7zM231 131h7v7h-7zM241 131h7v7h-7zM251 131h7v7h-7zM261 131h7v7h-7zM271 131h7v7h-7zM281 131h7v7h-7zM291 131h7v7h-7zM301 131h7v7h-7zM311 131h7v7h-7zM321 131h7v7h-7zM331 131h7v7h-7zM341 131h7v7h-7zM351 131h7v7h-7zM361 131h7v7h-7zM371 131h7v7h-7zM381 131h7v7h-7zM391 131h7v7h-7zM1 141h7v7h-7zM11 141h7v7h-7zM21 141h7v7h-7zM31 141h7v7h-7zM41 141h7v7h-7zM51 141h7v7h-7zM61 141h7v7h-7zM71 141h7v7h-7zM81 141h7v7h-7zM91 141h7v7h-7zM101 141h7v7h-7zM111 141h7v7h-7zM121 141h7v7h-7zM131 141h7v7h-7zM141 141h7v7h-7zM151 141h7v7h-7zM161 141h7v7h-7zM171 141h7v7h-7zM181 141h7v7h-7zM191 141h7v7h-7zM201 141h7v7h-7zM211 141h7v7h-7zM221 141h7v7h-7zM231 141h7v7h-7zM241 141h7v7h-7zM251 141h7v7h-7zM261 141h7v7h-7zM271 141h7v7h-7zM281 141h7v7h-7zM291 141h7v7h-7zM301 141h7v7h-7zM311 141h7v7h-7zM321 141h7v7h-7zM331 141h7v7h-7zM341 141h7v7h-7zM351 141h7v7h-7zM361 141h7v7h-7zM371 141h7v7h-7zM381 141h7v7h-7zM391 141h7v7h-7zM1 151h7v7h-7zM11 151h7v7h-7zM21 151h7v7h-7zM31 151h7v7h-7zM41 151h7v7h-7zM51 151h7v7h-7zM61 151h7v7h-7zM71 151h7v7h-7zM81 151h7v7h-7zM91 151h7v7h-7zM101 151h7v7h-7zM111 151h7v7h-7zM121 151h7v7h-7zM131 151h7v7h-7zM141 151h7v7h-7zM151 151h7v7h-7zM161 151h7v7h-7zM171 151h7v7h-7zM181 151h7v7h-7zM191 151h7v7h-7zM201 151h7v7h-7zM211 151h7v7h-7zM221 151h7v7h-7zM231 151h7v7h-7zM241 151h7v7h-7zM251 151h7v7h-7zM261 151h7v7h-7zM271 151h7v7h-7zM281 151h7v7h-7zM291 151h7v7h-7zM301 151h7v7h-7zM311 151h7v7h-7zM321 151h7v7h-7zM331 151h7v7h-7zM341 151h7v7h-7zM351 151h7v7h-7zM361 151h7v7h-7zM371 151h7v7h-7zM381 151h7v7h-7zM391 151h7v7h-7zM1 161h7v7h-7zM11 161h7v7h-7zM21 161h7v7h-7zM31 161h7v7h-7zM41 161h7v7h-7zM51 161h7v7h-7zM61 161h7v7h-7zM71 161h7v7h-7zM81 161h7v7h-7zM91 161h7v7h-7zM101 161h7v7h-7zM111 161h7v7h-7zM121 161h7v7h-7zM131 161h7v7h-7zM141 161h7v7h-7zM151 161h7v7h-7zM161 161h7v7h-7zM171 161h7v7h-7zM181 161h7v7h-7zM191 161h7v7h-7zM201 161h7v7h-7zM211 161h7v7h-7zM221 161h7v7h-7zM231 161h7v7h-7zM241 161h7v7h-7zM251 161h7v7h-7zM261 161h7v7h-7zM271 161h7v7h-7zM281 161h7v7h-7zM291 161h7v7h-7zM301 161h7v7h-7zM311 161h7v7h-7zM321 161h7v7h-7zM331 161h7v7h-7zM341 161h7v7h-7zM351 161h7v7h-7zM361 161h7v7h-7zM371 161h7v7h-7zM381 161h7v7h-7zM391 161h7v7h-7zM1 171h7v7h-7zM11 171h7v7h-7zM21 171h7v7h-7zM31 171h7v7h-7zM41 171h7v7h-7zM51 171h7v7h-7zM61 171h7v7h-7zM71 171h7v7h-7zM81 171h7v7h-7zM91 171h7v7h-7zM101 171h7v7h-7zM111 171h7v7h-7zM121 171h7v7h-7zM131 171h7v7h-7zM141 171h7v7h-7zM151 171h7v7h-7zM161 171h7v7h-7zM171 171h7v7h-7zM181 171h7v7h-7zM191 171h7v7h-7zM201 171h7v7h-7zM211 171h7v7h-7zM221 171h7v7h-7zM231 171h7v7h-7zM241 171h7v7h-7zM251 171h7v7h-7zM261 171h7v7h-7zM271 171h7v7h-7zM281 171h7v7h-7zM291 171h7v7h-7zM301 171h7v7h-7zM311 171h7v7h-7zM321 171h7v7h-7zM331 171h7v7h-7zM341 171h7v7h-7zM351 171h7v7h-7zM361 171h7v7h-7zM371 171h7v7h-7zM381 171h7v7h-7zM391 171h7v7h-7z"/></svg>
+      <figcaption>한 칸은 외란 한 건을 뜻한다. 같은 결과끼리 모았다.</figcaption>
+    </figure><div class="breakdown">
+      <h3>복귀 여부가 바뀐 69건</h3>
+      <p>검출기를 바꾸자 33건은 새로 복귀했고, 반대로 36건은 복귀하지 못했다.</p>
+      <ul><li class="gain"><span>구간별 검출기에서만 복귀</span><b>33건</b></li><li class="loss"><span>기준 검출기에서만 복귀</span><b>36건</b></li><li class="both"><span>둘 다 복귀</span><b>453건</b></li><li class="neither"><span>둘 다 미복귀</span><b>198건</b></li></ul>
+    </div></div>
+    </div><div class="pulse-panel" id="pulse-120">
+      <div class="comparison-grid">
+        <figure class="comparison">
+      <figcaption>120 ms 안에 감지 <strong>+47.64%p</strong></figcaption>
+      <div class="comparison-row"><span>기준</span><i aria-hidden="true"><i style="width:30.2778%"></i></i><b>218건</b></div><div class="comparison-row"><span>구간별</span><i aria-hidden="true"><i style="width:77.9167%"></i></i><b>561건</b></div>
+      <p class="interval">차이의 95% 신뢰구간 &nbsp; +43.47 ~ +51.81%p</p>
+    </figure>
+        <figure class="comparison">
+      <figcaption>1.5초 시점에 복귀 <strong>−0.83%p</strong></figcaption>
+      <div class="comparison-row"><span>기준</span><i aria-hidden="true"><i style="width:64.4444%"></i></i><b>464건</b></div><div class="comparison-row"><span>구간별</span><i aria-hidden="true"><i style="width:63.6111%"></i></i><b>458건</b></div>
+      <p class="interval">차이의 95% 신뢰구간 &nbsp; −2.92 ~ +1.39%p</p>
+    </figure>
+      </div>
+      <div class="pair-layout"><figure class="pairs">
+      <svg viewBox="0 0 400 180" aria-hidden="true"><path class="gain" d="M1 1h7v7h-7zM11 1h7v7h-7zM21 1h7v7h-7zM31 1h7v7h-7zM41 1h7v7h-7zM51 1h7v7h-7zM61 1h7v7h-7zM71 1h7v7h-7zM81 1h7v7h-7zM91 1h7v7h-7zM101 1h7v7h-7zM111 1h7v7h-7zM121 1h7v7h-7zM131 1h7v7h-7zM141 1h7v7h-7zM151 1h7v7h-7zM161 1h7v7h-7zM171 1h7v7h-7zM181 1h7v7h-7zM191 1h7v7h-7zM201 1h7v7h-7zM211 1h7v7h-7zM221 1h7v7h-7zM231 1h7v7h-7zM241 1h7v7h-7zM251 1h7v7h-7zM261 1h7v7h-7z"/><path class="loss" d="M271 1h7v7h-7zM281 1h7v7h-7zM291 1h7v7h-7zM301 1h7v7h-7zM311 1h7v7h-7zM321 1h7v7h-7zM331 1h7v7h-7zM341 1h7v7h-7zM351 1h7v7h-7zM361 1h7v7h-7zM371 1h7v7h-7zM381 1h7v7h-7zM391 1h7v7h-7zM1 11h7v7h-7zM11 11h7v7h-7zM21 11h7v7h-7zM31 11h7v7h-7zM41 11h7v7h-7zM51 11h7v7h-7zM61 11h7v7h-7zM71 11h7v7h-7zM81 11h7v7h-7zM91 11h7v7h-7zM101 11h7v7h-7zM111 11h7v7h-7zM121 11h7v7h-7zM131 11h7v7h-7zM141 11h7v7h-7zM151 11h7v7h-7zM161 11h7v7h-7zM171 11h7v7h-7zM181 11h7v7h-7zM191 11h7v7h-7z"/><path class="both" d="M201 11h7v7h-7zM211 11h7v7h-7zM221 11h7v7h-7zM231 11h7v7h-7zM241 11h7v7h-7zM251 11h7v7h-7zM261 11h7v7h-7zM271 11h7v7h-7zM281 11h7v7h-7zM291 11h7v7h-7zM301 11h7v7h-7zM311 11h7v7h-7zM321 11h7v7h-7zM331 11h7v7h-7zM341 11h7v7h-7zM351 11h7v7h-7zM361 11h7v7h-7zM371 11h7v7h-7zM381 11h7v7h-7zM391 11h7v7h-7zM1 21h7v7h-7zM11 21h7v7h-7zM21 21h7v7h-7zM31 21h7v7h-7zM41 21h7v7h-7zM51 21h7v7h-7zM61 21h7v7h-7zM71 21h7v7h-7zM81 21h7v7h-7zM91 21h7v7h-7zM101 21h7v7h-7zM111 21h7v7h-7zM121 21h7v7h-7zM131 21h7v7h-7zM141 21h7v7h-7zM151 21h7v7h-7zM161 21h7v7h-7zM171 21h7v7h-7zM181 21h7v7h-7zM191 21h7v7h-7zM201 21h7v7h-7zM211 21h7v7h-7zM221 21h7v7h-7zM231 21h7v7h-7zM241 21h7v7h-7zM251 21h7v7h-7zM261 21h7v7h-7zM271 21h7v7h-7zM281 21h7v7h-7zM291 21h7v7h-7zM301 21h7v7h-7zM311 21h7v7h-7zM321 21h7v7h-7zM331 21h7v7h-7zM341 21h7v7h-7zM351 21h7v7h-7zM361 21h7v7h-7zM371 21h7v7h-7zM381 21h7v7h-7zM391 21h7v7h-7zM1 31h7v7h-7zM11 31h7v7h-7zM21 31h7v7h-7zM31 31h7v7h-7zM41 31h7v7h-7zM51 31h7v7h-7zM61 31h7v7h-7zM71 31h7v7h-7zM81 31h7v7h-7zM91 31h7v7h-7zM101 31h7v7h-7zM111 31h7v7h-7zM121 31h7v7h-7zM131 31h7v7h-7zM141 31h7v7h-7zM151 31h7v7h-7zM161 31h7v7h-7zM171 31h7v7h-7zM181 31h7v7h-7zM191 31h7v7h-7zM201 31h7v7h-7zM211 31h7v7h-7zM221 31h7v7h-7zM231 31h7v7h-7zM241 31h7v7h-7zM251 31h7v7h-7zM261 31h7v7h-7zM271 31h7v7h-7zM281 31h7v7h-7zM291 31h7v7h-7zM301 31h7v7h-7zM311 31h7v7h-7zM321 31h7v7h-7zM331 31h7v7h-7zM341 31h7v7h-7zM351 31h7v7h-7zM361 31h7v7h-7zM371 31h7v7h-7zM381 31h7v7h-7zM391 31h7v7h-7zM1 41h7v7h-7zM11 41h7v7h-7zM21 41h7v7h-7zM31 41h7v7h-7zM41 41h7v7h-7zM51 41h7v7h-7zM61 41h7v7h-7zM71 41h7v7h-7zM81 41h7v7h-7zM91 41h7v7h-7zM101 41h7v7h-7zM111 41h7v7h-7zM121 41h7v7h-7zM131 41h7v7h-7zM141 41h7v7h-7zM151 41h7v7h-7zM161 41h7v7h-7zM171 41h7v7h-7zM181 41h7v7h-7zM191 41h7v7h-7zM201 41h7v7h-7zM211 41h7v7h-7zM221 41h7v7h-7zM231 41h7v7h-7zM241 41h7v7h-7zM251 41h7v7h-7zM261 41h7v7h-7zM271 41h7v7h-7zM281 41h7v7h-7zM291 41h7v7h-7zM301 41h7v7h-7zM311 41h7v7h-7zM321 41h7v7h-7zM331 41h7v7h-7zM341 41h7v7h-7zM351 41h7v7h-7zM361 41h7v7h-7zM371 41h7v7h-7zM381 41h7v7h-7zM391 41h7v7h-7zM1 51h7v7h-7zM11 51h7v7h-7zM21 51h7v7h-7zM31 51h7v7h-7zM41 51h7v7h-7zM51 51h7v7h-7zM61 51h7v7h-7zM71 51h7v7h-7zM81 51h7v7h-7zM91 51h7v7h-7zM101 51h7v7h-7zM111 51h7v7h-7zM121 51h7v7h-7zM131 51h7v7h-7zM141 51h7v7h-7zM151 51h7v7h-7zM161 51h7v7h-7zM171 51h7v7h-7zM181 51h7v7h-7zM191 51h7v7h-7zM201 51h7v7h-7zM211 51h7v7h-7zM221 51h7v7h-7zM231 51h7v7h-7zM241 51h7v7h-7zM251 51h7v7h-7zM261 51h7v7h-7zM271 51h7v7h-7zM281 51h7v7h-7zM291 51h7v7h-7zM301 51h7v7h-7zM311 51h7v7h-7zM321 51h7v7h-7zM331 51h7v7h-7zM341 51h7v7h-7zM351 51h7v7h-7zM361 51h7v7h-7zM371 51h7v7h-7zM381 51h7v7h-7zM391 51h7v7h-7zM1 61h7v7h-7zM11 61h7v7h-7zM21 61h7v7h-7zM31 61h7v7h-7zM41 61h7v7h-7zM51 61h7v7h-7zM61 61h7v7h-7zM71 61h7v7h-7zM81 61h7v7h-7zM91 61h7v7h-7zM101 61h7v7h-7zM111 61h7v7h-7zM121 61h7v7h-7zM131 61h7v7h-7zM141 61h7v7h-7zM151 61h7v7h-7zM161 61h7v7h-7zM171 61h7v7h-7zM181 61h7v7h-7zM191 61h7v7h-7zM201 61h7v7h-7zM211 61h7v7h-7zM221 61h7v7h-7zM231 61h7v7h-7zM241 61h7v7h-7zM251 61h7v7h-7zM261 61h7v7h-7zM271 61h7v7h-7zM281 61h7v7h-7zM291 61h7v7h-7zM301 61h7v7h-7zM311 61h7v7h-7zM321 61h7v7h-7zM331 61h7v7h-7zM341 61h7v7h-7zM351 61h7v7h-7zM361 61h7v7h-7zM371 61h7v7h-7zM381 61h7v7h-7zM391 61h7v7h-7zM1 71h7v7h-7zM11 71h7v7h-7zM21 71h7v7h-7zM31 71h7v7h-7zM41 71h7v7h-7zM51 71h7v7h-7zM61 71h7v7h-7zM71 71h7v7h-7zM81 71h7v7h-7zM91 71h7v7h-7zM101 71h7v7h-7zM111 71h7v7h-7zM121 71h7v7h-7zM131 71h7v7h-7zM141 71h7v7h-7zM151 71h7v7h-7zM161 71h7v7h-7zM171 71h7v7h-7zM181 71h7v7h-7zM191 71h7v7h-7zM201 71h7v7h-7zM211 71h7v7h-7zM221 71h7v7h-7zM231 71h7v7h-7zM241 71h7v7h-7zM251 71h7v7h-7zM261 71h7v7h-7zM271 71h7v7h-7zM281 71h7v7h-7zM291 71h7v7h-7zM301 71h7v7h-7zM311 71h7v7h-7zM321 71h7v7h-7zM331 71h7v7h-7zM341 71h7v7h-7zM351 71h7v7h-7zM361 71h7v7h-7zM371 71h7v7h-7zM381 71h7v7h-7zM391 71h7v7h-7zM1 81h7v7h-7zM11 81h7v7h-7zM21 81h7v7h-7zM31 81h7v7h-7zM41 81h7v7h-7zM51 81h7v7h-7zM61 81h7v7h-7zM71 81h7v7h-7zM81 81h7v7h-7zM91 81h7v7h-7zM101 81h7v7h-7zM111 81h7v7h-7zM121 81h7v7h-7zM131 81h7v7h-7zM141 81h7v7h-7zM151 81h7v7h-7zM161 81h7v7h-7zM171 81h7v7h-7zM181 81h7v7h-7zM191 81h7v7h-7zM201 81h7v7h-7zM211 81h7v7h-7zM221 81h7v7h-7zM231 81h7v7h-7zM241 81h7v7h-7zM251 81h7v7h-7zM261 81h7v7h-7zM271 81h7v7h-7zM281 81h7v7h-7zM291 81h7v7h-7zM301 81h7v7h-7zM311 81h7v7h-7zM321 81h7v7h-7zM331 81h7v7h-7zM341 81h7v7h-7zM351 81h7v7h-7zM361 81h7v7h-7zM371 81h7v7h-7zM381 81h7v7h-7zM391 81h7v7h-7zM1 91h7v7h-7zM11 91h7v7h-7zM21 91h7v7h-7zM31 91h7v7h-7zM41 91h7v7h-7zM51 91h7v7h-7zM61 91h7v7h-7zM71 91h7v7h-7zM81 91h7v7h-7zM91 91h7v7h-7zM101 91h7v7h-7zM111 91h7v7h-7zM121 91h7v7h-7zM131 91h7v7h-7zM141 91h7v7h-7zM151 91h7v7h-7zM161 91h7v7h-7zM171 91h7v7h-7zM181 91h7v7h-7zM191 91h7v7h-7zM201 91h7v7h-7zM211 91h7v7h-7zM221 91h7v7h-7zM231 91h7v7h-7zM241 91h7v7h-7zM251 91h7v7h-7zM261 91h7v7h-7zM271 91h7v7h-7zM281 91h7v7h-7zM291 91h7v7h-7zM301 91h7v7h-7zM311 91h7v7h-7zM321 91h7v7h-7zM331 91h7v7h-7zM341 91h7v7h-7zM351 91h7v7h-7zM361 91h7v7h-7zM371 91h7v7h-7zM381 91h7v7h-7zM391 91h7v7h-7zM1 101h7v7h-7zM11 101h7v7h-7zM21 101h7v7h-7zM31 101h7v7h-7zM41 101h7v7h-7zM51 101h7v7h-7zM61 101h7v7h-7zM71 101h7v7h-7zM81 101h7v7h-7zM91 101h7v7h-7zM101 101h7v7h-7zM111 101h7v7h-7zM121 101h7v7h-7zM131 101h7v7h-7zM141 101h7v7h-7zM151 101h7v7h-7zM161 101h7v7h-7zM171 101h7v7h-7zM181 101h7v7h-7zM191 101h7v7h-7zM201 101h7v7h-7zM211 101h7v7h-7zM221 101h7v7h-7zM231 101h7v7h-7zM241 101h7v7h-7zM251 101h7v7h-7zM261 101h7v7h-7zM271 101h7v7h-7zM281 101h7v7h-7zM291 101h7v7h-7zM301 101h7v7h-7zM311 101h7v7h-7zM321 101h7v7h-7zM331 101h7v7h-7zM341 101h7v7h-7zM351 101h7v7h-7zM361 101h7v7h-7zM371 101h7v7h-7zM381 101h7v7h-7zM391 101h7v7h-7zM1 111h7v7h-7zM11 111h7v7h-7zM21 111h7v7h-7zM31 111h7v7h-7zM41 111h7v7h-7zM51 111h7v7h-7zM61 111h7v7h-7zM71 111h7v7h-7zM81 111h7v7h-7zM91 111h7v7h-7zM101 111h7v7h-7zM111 111h7v7h-7zM121 111h7v7h-7zM131 111h7v7h-7zM141 111h7v7h-7zM151 111h7v7h-7zM161 111h7v7h-7zM171 111h7v7h-7zM181 111h7v7h-7zM191 111h7v7h-7zM201 111h7v7h-7zM211 111h7v7h-7zM221 111h7v7h-7zM231 111h7v7h-7zM241 111h7v7h-7zM251 111h7v7h-7zM261 111h7v7h-7zM271 111h7v7h-7zM281 111h7v7h-7zM291 111h7v7h-7zM301 111h7v7h-7zM311 111h7v7h-7zM321 111h7v7h-7zM331 111h7v7h-7zM341 111h7v7h-7zM351 111h7v7h-7zM361 111h7v7h-7zM371 111h7v7h-7zM381 111h7v7h-7zM391 111h7v7h-7zM1 121h7v7h-7zM11 121h7v7h-7zM21 121h7v7h-7zM31 121h7v7h-7zM41 121h7v7h-7zM51 121h7v7h-7zM61 121h7v7h-7zM71 121h7v7h-7zM81 121h7v7h-7zM91 121h7v7h-7zM101 121h7v7h-7z"/><path class="neither" d="M111 121h7v7h-7zM121 121h7v7h-7zM131 121h7v7h-7zM141 121h7v7h-7zM151 121h7v7h-7zM161 121h7v7h-7zM171 121h7v7h-7zM181 121h7v7h-7zM191 121h7v7h-7zM201 121h7v7h-7zM211 121h7v7h-7zM221 121h7v7h-7zM231 121h7v7h-7zM241 121h7v7h-7zM251 121h7v7h-7zM261 121h7v7h-7zM271 121h7v7h-7zM281 121h7v7h-7zM291 121h7v7h-7zM301 121h7v7h-7zM311 121h7v7h-7zM321 121h7v7h-7zM331 121h7v7h-7zM341 121h7v7h-7zM351 121h7v7h-7zM361 121h7v7h-7zM371 121h7v7h-7zM381 121h7v7h-7zM391 121h7v7h-7zM1 131h7v7h-7zM11 131h7v7h-7zM21 131h7v7h-7zM31 131h7v7h-7zM41 131h7v7h-7zM51 131h7v7h-7zM61 131h7v7h-7zM71 131h7v7h-7zM81 131h7v7h-7zM91 131h7v7h-7zM101 131h7v7h-7zM111 131h7v7h-7zM121 131h7v7h-7zM131 131h7v7h-7zM141 131h7v7h-7zM151 131h7v7h-7zM161 131h7v7h-7zM171 131h7v7h-7zM181 131h7v7h-7zM191 131h7v7h-7zM201 131h7v7h-7zM211 131h7v7h-7zM221 131h7v7h-7zM231 131h7v7h-7zM241 131h7v7h-7zM251 131h7v7h-7zM261 131h7v7h-7zM271 131h7v7h-7zM281 131h7v7h-7zM291 131h7v7h-7zM301 131h7v7h-7zM311 131h7v7h-7zM321 131h7v7h-7zM331 131h7v7h-7zM341 131h7v7h-7zM351 131h7v7h-7zM361 131h7v7h-7zM371 131h7v7h-7zM381 131h7v7h-7zM391 131h7v7h-7zM1 141h7v7h-7zM11 141h7v7h-7zM21 141h7v7h-7zM31 141h7v7h-7zM41 141h7v7h-7zM51 141h7v7h-7zM61 141h7v7h-7zM71 141h7v7h-7zM81 141h7v7h-7zM91 141h7v7h-7zM101 141h7v7h-7zM111 141h7v7h-7zM121 141h7v7h-7zM131 141h7v7h-7zM141 141h7v7h-7zM151 141h7v7h-7zM161 141h7v7h-7zM171 141h7v7h-7zM181 141h7v7h-7zM191 141h7v7h-7zM201 141h7v7h-7zM211 141h7v7h-7zM221 141h7v7h-7zM231 141h7v7h-7zM241 141h7v7h-7zM251 141h7v7h-7zM261 141h7v7h-7zM271 141h7v7h-7zM281 141h7v7h-7zM291 141h7v7h-7zM301 141h7v7h-7zM311 141h7v7h-7zM321 141h7v7h-7zM331 141h7v7h-7zM341 141h7v7h-7zM351 141h7v7h-7zM361 141h7v7h-7zM371 141h7v7h-7zM381 141h7v7h-7zM391 141h7v7h-7zM1 151h7v7h-7zM11 151h7v7h-7zM21 151h7v7h-7zM31 151h7v7h-7zM41 151h7v7h-7zM51 151h7v7h-7zM61 151h7v7h-7zM71 151h7v7h-7zM81 151h7v7h-7zM91 151h7v7h-7zM101 151h7v7h-7zM111 151h7v7h-7zM121 151h7v7h-7zM131 151h7v7h-7zM141 151h7v7h-7zM151 151h7v7h-7zM161 151h7v7h-7zM171 151h7v7h-7zM181 151h7v7h-7zM191 151h7v7h-7zM201 151h7v7h-7zM211 151h7v7h-7zM221 151h7v7h-7zM231 151h7v7h-7zM241 151h7v7h-7zM251 151h7v7h-7zM261 151h7v7h-7zM271 151h7v7h-7zM281 151h7v7h-7zM291 151h7v7h-7zM301 151h7v7h-7zM311 151h7v7h-7zM321 151h7v7h-7zM331 151h7v7h-7zM341 151h7v7h-7zM351 151h7v7h-7zM361 151h7v7h-7zM371 151h7v7h-7zM381 151h7v7h-7zM391 151h7v7h-7zM1 161h7v7h-7zM11 161h7v7h-7zM21 161h7v7h-7zM31 161h7v7h-7zM41 161h7v7h-7zM51 161h7v7h-7zM61 161h7v7h-7zM71 161h7v7h-7zM81 161h7v7h-7zM91 161h7v7h-7zM101 161h7v7h-7zM111 161h7v7h-7zM121 161h7v7h-7zM131 161h7v7h-7zM141 161h7v7h-7zM151 161h7v7h-7zM161 161h7v7h-7zM171 161h7v7h-7zM181 161h7v7h-7zM191 161h7v7h-7zM201 161h7v7h-7zM211 161h7v7h-7zM221 161h7v7h-7zM231 161h7v7h-7zM241 161h7v7h-7zM251 161h7v7h-7zM261 161h7v7h-7zM271 161h7v7h-7zM281 161h7v7h-7zM291 161h7v7h-7zM301 161h7v7h-7zM311 161h7v7h-7zM321 161h7v7h-7zM331 161h7v7h-7zM341 161h7v7h-7zM351 161h7v7h-7zM361 161h7v7h-7zM371 161h7v7h-7zM381 161h7v7h-7zM391 161h7v7h-7zM1 171h7v7h-7zM11 171h7v7h-7zM21 171h7v7h-7zM31 171h7v7h-7zM41 171h7v7h-7zM51 171h7v7h-7zM61 171h7v7h-7zM71 171h7v7h-7zM81 171h7v7h-7zM91 171h7v7h-7zM101 171h7v7h-7zM111 171h7v7h-7zM121 171h7v7h-7zM131 171h7v7h-7zM141 171h7v7h-7zM151 171h7v7h-7zM161 171h7v7h-7zM171 171h7v7h-7zM181 171h7v7h-7zM191 171h7v7h-7zM201 171h7v7h-7zM211 171h7v7h-7zM221 171h7v7h-7zM231 171h7v7h-7zM241 171h7v7h-7zM251 171h7v7h-7zM261 171h7v7h-7zM271 171h7v7h-7zM281 171h7v7h-7zM291 171h7v7h-7zM301 171h7v7h-7zM311 171h7v7h-7zM321 171h7v7h-7zM331 171h7v7h-7zM341 171h7v7h-7zM351 171h7v7h-7zM361 171h7v7h-7zM371 171h7v7h-7zM381 171h7v7h-7zM391 171h7v7h-7z"/></svg>
+      <figcaption>한 칸은 외란 한 건을 뜻한다. 같은 결과끼리 모았다.</figcaption>
+    </figure><div class="breakdown">
+      <h3>복귀 여부가 바뀐 60건</h3>
+      <p>검출기를 바꾸자 27건은 새로 복귀했고, 반대로 33건은 복귀하지 못했다.</p>
+      <ul><li class="gain"><span>구간별 검출기에서만 복귀</span><b>27건</b></li><li class="loss"><span>기준 검출기에서만 복귀</span><b>33건</b></li><li class="both"><span>둘 다 복귀</span><b>431건</b></li><li class="neither"><span>둘 다 미복귀</span><b>229건</b></li></ul>
+    </div></div>
+    </div>
+    </div>
+  <p class="note">외란 시작 후 120 ms 이내에 첫 경보가 울리고 그때까지 넘어지지 않아야 감지로 셌다. 복귀하려면 1.5초까지 넘어지지 않고 마지막 0.2초 동안 관절 각도 오차(RMS) 0.20 rad 이하, 몸통 방향 오차 15° 이하를 유지해야 한다.</p>
+  <details class="fold"><summary>센서 신호와 오경보, 신뢰구간 산출 방법</summary>
+    <p>Dance1, Dance2, Squat의 공개 추종 정책을 그대로 사용했다. 몸통 각속도와 중력 방향, 관절 각도와 속도를 참조 동작과 비교했다. 두 검출기의 경보 기준은 밀지 않은 별도 실행 120건에서 각각 정했다. 검증용 무외란 180건에서 기준 검출기는 0건, 구간별 검출기는 1건의 오경보를 냈다.</p>
+    <p>각 외란 길이에서 동작 3개 × 장면 60개 × 세기 4단계를 비교했다. 같은 동작과 장면의 결과를 함께 재표집해 두 비율 차이의 95% 신뢰구간을 구했다. %p는 두 백분율의 차이다.</p>
+    <p>정상 모션의 위상별 센서 오차를 기준으로 삼고, 두 시간 길이에서 오차를 누적한 검출기를 별도로 평가했다. 120 ms 안에 유효한 경보를 낸 외란은 기존 161/720건, 새 검출기 410/720건이었다. 무외란은 오경보 1/90건과 2/90건이었다.</p><p>새 시드와 240 ms 외란의 독립 확인에서도, 같은 방식으로 오경보를 보정한 기준법 22/720건과 새 검출기 255/720건을 비교했다. 차이는 +32.36%p (95% 구간 +28.33~+36.39%p)였고, 새 검출기의 오경보는 1/180건이었다.</p><p>두 검출기가 각각 경보를 낸 시점에 같은 +40 ms 앞당김을 적용했다. 240 ms 외란 720건의 1.5초 복귀는 새 검출기 486건, 기준 검출기 489건이었다. 복귀 차이는 −0.42%p (95% 구간 −2.78~+1.94%p)였다.</p>
+    <figure class="paper-figure"><a href="assets/contact-detector.png"><img src="assets/contact-detector.png" loading="lazy" alt="별도 장면에서 세 검출기와 오경보 비교"></a><figcaption>검출기마다 같은 무외란 자료에서 기준을 맞춘 결과다. 오른쪽 막대 끝은 오경보율의 단측 95% 상한이다.</figcaption></figure>
+    <figure class="paper-figure"><a href="assets/contact-summary.png"><img src="assets/contact-summary.png" loading="lazy" alt="240 ms 외란에서 검출기별 경보 수와 제어 방식별 복귀율 변화"></a><figcaption>같은 240 ms 외란 720건을 비교했다. 오른쪽 첫 줄은 개입을 고정한 검출기 비교, 둘째 줄은 경보를 고정한 개입 비교다. 가로선은 95% 구간이다.</figcaption></figure>
+  </details>
+  <div id="featured-replays" class="study-part">
+    <p class="stamp">02 &nbsp; / &nbsp; MOTION RECOVERY</p>
+    <h2>몸통 자세까지 보정하면 어떻게 될까?</h2>
+    <p>이번에는 검출기 없이 밀기 시작한 지 60&nbsp;ms 뒤에 대응을 결정했다. 왼쪽은 동작을 40&nbsp;ms 앞당겼다. 오른쪽은 여기에 몸통 기울기와 각속도에 따라 최대 4°의 자세 보정을 더했다.</p>
+    <p class="note">결과가 엇갈린 두 장면을 골랐다. 각 영상의 좌우는 시작 상태와 외란이 같다. 두 영상은 시작 자세와 물리 조건이 다르다.</p>
+    <div class="motion-switch" aria-label="Dance1 외란 시점" role="group" hidden><button type="button" aria-controls="contact-attitude-rejoined" aria-pressed="true">2.24초에 밀기</button><button type="button" aria-controls="contact-attitude-missed" aria-pressed="false">1.16초에 밀기</button></div>
+        <figure class="motion-case" id="contact-attitude-rejoined" data-fall="1.488">
+          <div class="duel">
+            <div class="duel-head"><span>40 ms 앞당김</span><span>앞당김 + 자세 보정</span></div>
+            <div class="footage"><video controls muted playsinline preload="none"
+              poster="assets/contact-attitude-rejoined-poster.jpg" aria-label="Dance1 · 외란 2.24초 · 0.85 m/s. 왼쪽은 앞당김, 오른쪽은 자세 보정 추가">
+              <source src="assets/contact-attitude-rejoined.mp4" type="video/mp4">
+              <track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-rejoined.vtt">
+            </video></div>
+            <div class="transport" hidden>
+              <button type="button" data-toggle>재생</button>
+              <input type="range" min="0" max="1" step="0.01" value="0" aria-label="외란 후 경과 시간">
+              <span class="clock">0.00 s</span>
+              <select aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select>
+              <button type="button" data-expand aria-label="전체 화면">⛶</button>
+            </div>
+          </div>
+          <figcaption>
+            <div class="moments" hidden>
+              <button type="button" data-time="0">외란 시작</button>
+              <button type="button" data-time="1.488">왼쪽 낙상 · 1.488초</button>
+              <button type="button" data-time="1.5">복귀 판정 · 1.50초</button>
+            </div>
+            <p><b>Dance1 · 2.24초에 밀었을 때</b> 왼쪽 K1이 외란을 받은 지 1.488초 뒤에 넘어졌다. 자세를 보정한 오른쪽만 1.5초 시점에 원래 동작을 따라갔다.</p>
+            <p class="note">외란 지속 시간 100 ms · 충격량 ÷ 질량 0.85 m/s · 영상 25 fps. 시점 버튼은 해당 시각 이후 첫 프레임을 표시한다.</p>
+            <div class="video-links"><a href="assets/contact-attitude-rejoined.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-rejoined.mp4" download>MP4 다운로드</a></div>
+          </figcaption>
+        </figure><figure class="motion-case" id="contact-attitude-missed" data-fall="1.256">
+          <div class="duel">
+            <div class="duel-head"><span>40 ms 앞당김</span><span>앞당김 + 자세 보정</span></div>
+            <div class="footage"><video controls muted playsinline preload="none"
+              poster="assets/contact-attitude-missed-poster.jpg" aria-label="Dance1 · 외란 1.16초 · 0.85 m/s. 왼쪽은 앞당김, 오른쪽은 자세 보정 추가">
+              <source src="assets/contact-attitude-missed.mp4" type="video/mp4">
+              <track kind="captions" srclang="ko" label="한국어" src="assets/contact-attitude-missed.vtt">
+            </video></div>
+            <div class="transport" hidden>
+              <button type="button" data-toggle>재생</button>
+              <input type="range" min="0" max="1" step="0.01" value="0" aria-label="외란 후 경과 시간">
+              <span class="clock">0.00 s</span>
+              <select aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select>
+              <button type="button" data-expand aria-label="전체 화면">⛶</button>
+            </div>
+          </div>
+          <figcaption>
+            <div class="moments" hidden>
+              <button type="button" data-time="0">외란 시작</button>
+              <button type="button" data-time="1.256">오른쪽 낙상 · 1.256초</button>
+              <button type="button" data-time="1.5">복귀 판정 · 1.50초</button>
+            </div>
+            <p><b>Dance1 · 1.16초에 밀었을 때</b> 오른쪽 K1이 외란을 받은 지 1.256초 뒤에 넘어졌다. 동작만 앞당긴 왼쪽만 1.5초 시점에 원래 동작을 따라갔다.</p>
+            <p class="note">외란 지속 시간 100 ms · 충격량 ÷ 질량 0.85 m/s · 영상 25 fps. 시점 버튼은 해당 시각 이후 첫 프레임을 표시한다.</p>
+            <div class="video-links"><a href="assets/contact-attitude-missed.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-attitude-missed.mp4" download>MP4 다운로드</a></div>
+          </figcaption>
+        </figure>
   </div>
-
-  <h3>외란 검출과 복귀를 각각 검증했다</h3>
-  <p>정상 모션의 위상별 센서 오차를 기준으로 삼고, 두 시간 길이에서 오차를 누적한 검출기를 별도로 평가했다. 120 ms 안에 유효한 경보를 낸 외란은 기존 161/720건, 새 검출기 410/720건이었다. 무외란은 오경보 1/90건과 2/90건이었다.</p><p>새 시드와 240 ms 외란의 독립 확인에서도, 같은 방식으로 오경보를 보정한 기준법 22/720건과 새 검출기 255/720건을 비교했다. 차이는 +32.36%p (95% 구간 +28.33~+36.39%p)였고, 새 검출기의 오경보는 1/180건이었다.</p><p>두 검출기가 각각 경보를 낸 시점에 같은 +40 ms 앞당김을 적용했다. 240 ms 외란 720건의 1.5초 복귀는 새 검출기 486건, 기준 검출기 489건이었다. 복귀 차이는 −0.42%p (95% 구간 −2.78~+1.94%p)였다.</p>
-  <figure class="paper-figure"><a href="assets/contact-detector.png"><img src="assets/contact-detector.png" loading="lazy" alt="별도 장면에서 세 검출기와 오경보 비교"></a><figcaption>검출기마다 같은 무외란 자료에서 기준을 맞춘 결과다. 오른쪽 막대 끝은 오경보율의 단측 95% 상한이다.</figcaption></figure>
-  <div id="attitude-study">
+  <div id="interpretation" class="study-part">
+    <p class="stamp">03 &nbsp; / &nbsp; FINDINGS</p>
+    <h2>자세 보정의 효과는 장면에 따라 달랐다</h2>
+    <div class="interpret-grid">
+      <div><h3>사전에 정한 검증</h3>
+        <p>기본 조건 1,152건에서 동작을 앞당기고 자세까지 보정한 경우 705건이 복귀했다. 앞당김만 적용한 경우보다 +1.74%p, 원래 동작을 유지한 경우보다 +1.04%p 높았다. 두 차이 모두 미리 정한 개선 폭(각각 2%p와 3%p)에 못 미쳤다.</p></div>
+      <div><h3>같은 경보 기록을 다시 비교한 결과</h3>
+        <p>240 ms 외란에서 구간별 검출기를 그대로 두고, 동작을 앞당기는 대신 몸통 자세만 보정하자 복귀율 차이는 +2.64%p (95% 구간 +0.14~+5.28%p)였다. 기존 자료를 다시 분석해 얻은 결과라서 새로운 장면에서도 효과가 이어지는지 확인해야 한다.</p></div>
+    </div>
+    <p class="conclusion">이번 실험에서 감지율이 올라도 복귀율이 함께 오르지는 않았다. 다음 질문은 경보가 울린 순간의 발 접촉 상태와 몸통 기울기로 어떤 대응이 유리한지 구별할 수 있느냐는 것이다. 실물 K1에서는 아직 검증하지 않았다.</p>
+  </div>
+  <details class="fold"><summary>자세 보정 검증과 낙상률 상세 결과</summary><div id="attitude-study">
 <h3>박자와 함께 몸통 자세를 보정하면</h3>
 <p>센서로 읽은 몸통 기울기와 각속도로 목표 자세를 최대 4° 보정했다. 새 장면·외란 3,456조건에서 기본 설정, 20 ms 추가 지연, 120 ms 외란을 비교했다.</p>
 <p>기본 설정에서 1.5초 복귀율은 유지 대비 +1.04%p (95% 구간 −1.39~+3.56%p), 40 ms 고정 앞당김 대비 +1.74%p (95% 구간 +0.26~+3.12%p)였다.
@@ -66,20 +210,19 @@
 전체 낙상률 −4.95%p (95% 구간 −5.99~−3.73%p)였다. 본 검증의 주 평가 대상은 앞당김과 자세 보정을 합친 동작이었다.</p>
 <figure class="paper-figure"><a href="assets/contact-attitude-verification.png"><img src="assets/contact-attitude-verification.png" loading="lazy" alt="기준 자세 보정의 복귀율과 클립 종료까지의 낙상률 변화"></a><figcaption>왼쪽은 1.5초 복귀율 변화, 오른쪽은 클립 종료까지의 낙상률 변화. 작은 수직선은 낙상률 변화의 단측 95% 상한이다.</figcaption></figure>
 <h4>센서 경보 시점에 적용했을 때</h4><p>240 ms 외란 720건에서 같은 경보에 자세 보정을 추가한 복귀율 차이는 +1.11%p (95% 구간 −0.83~+3.06%p)였다. 보정 동작을 고정하고 경보만 바꾼 차이는 +1.94%p (95% 구간 −0.56~+4.44%p)였다. 무외란 180건에서는 새 검출기가 1번 보정을 실행했고 낙상은 0건이었다.</p><p>부차 비교에서는 새 검출기가 자세 보정만 실행했을 때 유지 대비 복귀율이 +3.06%p (95% 구간 +0.83~+5.28%p), 전체 낙상률이 −2.22%p (95% 구간 −4.03~−0.56%p) 변했다.</p><p>저장된 같은 경보 재실행을 다시 비교했다. 앞당김을 자세 보정 단독으로 바꾸자 240 ms 외란에서 복귀율은 +2.64%p (95% 구간 +0.14~+5.28%p), 전체 낙상률은 −2.64%p (95% 구간 −4.86~−0.56%p) 변했다. 120 ms 외란에서 자세 보정 단독과 유지의 복귀율 차이는 −0.42%p (95% 구간 −2.36~+1.53%p)였다.</p><figure class="paper-figure"><a href="assets/contact-attitude-alert.png"><img src="assets/contact-attitude-alert.png" loading="lazy" alt="느린 외란에서 센서 경보와 자세 보정을 조합한 비교"></a><figcaption>이전에 독립 검증한 검출기 자료를 새 보정 동작으로 다시 실행했다. 경보가 없었던 경우도 분모에 포함했다.</figcaption></figure>
-</div>
-  <div id="shadow-study">
+</div></details>
+  <details class="fold"><summary>다섯 가지 대응을 미리 시뮬레이션한 결과</summary><div id="shadow-study">
 <h3>짧은 예측으로 개입을 골랐을 때</h3>
 <p>외란 시작 80 ms 뒤의 MuJoCo 상태에서 다섯 동작을 시험했다. 마찰이 다른 두 예측 모델에 남은 외란을 알려주지 않고,
 두 모델 중 더 나쁜 결과를 기준으로 동작을 골랐다. 320 ms 예측의 복귀율은 2,304조건에서 유지 대비
 +0.30%p (95% 구간 −0.04~+0.65%p), 같은 자료에서 성적이 가장 높았던 고정 동작인
 4° 자세 보정 대비 −4.47%p (95% 구간 −5.99~−2.65%p)였다.</p>
-<p class="note">MuJoCo 상태를 직접 읽는 시험이다. 한 조건에서 480 ms까지 모든 후보를 계산한 벽시계 시간은 중앙값 156.1 ms,
+<p class="note">MuJoCo 상태를 직접 읽는 시험이다. 한 조건에서 480 ms까지 모든 후보를 계산한 실제 계산 시간은 중앙값 156.1 ms,
 90백분위수 196.4 ms였다. 시뮬레이션에서 적용한 80 ms 개입 시각에는 계산 시간이 추가되지 않았다.</p>
 <figure class="paper-figure"><a href="assets/contact-shadow.png"><img src="assets/contact-shadow.png" loading="lazy" alt="예측 지평별 복귀율 변화와 고정 동작별 낙상·복귀율"></a><figcaption>왼쪽은 예측 길이에 따른 복귀율 변화와 95% 구간. 오른쪽은 주 비교인 320 ms 예측과 각 고정 동작의 결과다.</figcaption></figure>
-</div>
-
+</div></details>
   <details class="fold" id="timing-study"><summary>착지 전후의 타이밍, 물리 조건과 G1 결과</summary>
-  <p>K1의 착지와 발 떼기 부근 768조건에서 기준 시계를 바꿨다. 지연과 물리 설정 모두에서 성공해야 한다는 조건 아래, 사후에 고른 개입의 복귀 여지는 최선의 고정 개입 대비 +7.81%p (95% 구간 +5.86~+9.57%p)였다. G1 6개 동작에서는 고정 앞당김과 유지가 각각 85/896조건에서 복귀했다. G1은 시뮬레이터에서 제공한 외란 시각을 사용했다.</p>
+  <p>K1의 착지와 발 떼기 부근 768조건에서 참조 동작의 시각을 바꿨다. 지연과 물리 설정 모두에서 성공해야 한다는 조건 아래, 사후에 고른 개입의 복귀 여지는 최선의 고정 개입 대비 +7.81%p (95% 구간 +5.86~+9.57%p)였다. G1 6개 동작에서는 고정 앞당김과 유지가 모두 85/896조건에서 복귀했다. G1은 시뮬레이터에서 제공한 외란 시각을 사용했다.</p>
   <figure class="paper-figure"><a href="assets/contact-atlas.png"><img src="assets/contact-atlas.png" loading="lazy" alt="K1 외란 시각별 타이밍 효과와 G1 6개 모션의 앞당김 효과"></a><figcaption>왼쪽은 K1에서 결정 시각과 시계 이동량을 교차한 결과. 오른쪽은 G1에서 고정 앞당김을 검증한 결과다. 구간은 물리 장면을 기준으로 재표집했다.</figcaption></figure>
   <h3>앞당김으로 결과가 바뀐 두 실행</h3>
   <div class="contact-replay-grid"><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-saved-poster.jpg" aria-label="앞당김으로 복귀한 실행"><source src="assets/contact-timing-saved.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-saved.vtt"></video><figcaption><b>앞당김으로 복귀한 실행</b><span>Dance1 · 외란 0.86초 · 1.30 m/s</span><span>원래 박자 +1.41초 낙상 · +40 ms 앞당김 1.5초 시점 복귀</span><div class="video-links"><a href="assets/contact-timing-saved.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-timing-saved.mp4" download>MP4 다운로드</a></div></figcaption></figure><figure class="contact-video"><video controls muted playsinline preload="none" poster="assets/contact-timing-lost-poster.jpg" aria-label="앞당김으로 복귀를 놓친 실행"><source src="assets/contact-timing-lost.mp4" type="video/mp4"><track kind="captions" srclang="ko" label="한국어" src="assets/contact-timing-lost.vtt"></video><figcaption><b>앞당김으로 복귀를 놓친 실행</b><span>Dance1 · 외란 0.94초 · 1.30 m/s</span><span>원래 박자 1.5초 시점 복귀 · +40 ms 앞당김 +1.52초 낙상</span><div class="video-links"><a href="assets/contact-timing-lost.mp4" target="_blank" rel="noopener">새 창에서 크게 보기</a><a href="assets/contact-timing-lost.mp4" download>MP4 다운로드</a></div></figcaption></figure></div>
@@ -89,11 +232,11 @@
   <p class="note">센서 합성 잡음에서 무외란 오경보 0/60건, 단측 95% 상한 4.87%.</p>
   <p>관절과 몸통 상태를 기준 모션에 맞춰 위상을 고르는 별도 실험도 수행했다. 1,152조건의 1.5초 복귀는 기준 유지 698건, 고정 앞당김 721건, 자세 직접 비교 701건, 속도 외삽을 포함한 비교 683건이었다.</p>
   </details>
-  <details class="fold"><summary>실험 보고서와 실행별 기록</summary>
+  <details class="fold" id="contact-data"><summary>실험 보고서와 실행별 기록</summary>
   <ul class="downloads"><li><a href="Push-Detection-and-Motion-Recovery-on-K1.pdf" download="Push-Detection-and-Motion-Recovery-on-K1.pdf">외란 검출과 동작 복귀 실험 보고서 <span>PDF</span></a></li><li><a href="Contact-Timing-Under-Pushes.pdf" download>이전 착지·타이밍 보고서 <span>PDF</span></a></li><li><a href="assets/contact-development.jsonl.gz" download>K1 타이밍 지도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-landmark.jsonl.gz" download>착지 기준점 실험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-jitter.jsonl.gz" download>시각·물리 민감도 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-g1-transfer.jsonl.gz" download>G1 실행 기록 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-sensor.jsonl.gz" download>센서 검출 시험 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert.jsonl.gz" download>검출기 개발 평가 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-alert-verification.jsonl.gz" download>검출기 독립 확인 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-coupling.jsonl.gz" download>검출과 타이밍 결합 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-pose-timing.jsonl.gz" download>자세 기반 위상 선택 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude.jsonl.gz" download>몸통 자세 보정 파일럿 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-verification.jsonl.gz" download>몸통 자세 보정 독립 검증 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert.jsonl.gz" download>센서 경보와 자세 보정 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-attitude-alert-sham.jsonl.gz" download>자세 보정 무외란 재실행 <span>JSONL.GZ</span></a></li><li><a href="assets/contact-shadow.jsonl.gz" download>짧은 예측으로 개입 선택 <span>JSONL.GZ</span></a></li></ul></details>
 </section>
 
-    <section class="chapter followup" id="adaptive" aria-labelledby="adaptive-title">
+    <details class="fold extension"><summary>추가 실험 · 센서로 동작 타이밍 선택하기</summary><section class="chapter followup" id="adaptive" aria-labelledby="adaptive-title">
   <header>
     <p class="stamp">FOLLOW-UP / DANCE2 · SQUAT</p>
     <h2 id="adaptive-title">밀린 로봇이 스스로 박자를 고를 수 있을까?</h2>
@@ -137,9 +280,11 @@
     <li><a href="https://github.com/jhyeong687/k1-motion-timing/blob/main/experiment/ADAPTIVE_PROTOCOL.md">평가 기준과 비교군 <span>PROTOCOL</span></a></li>
   </ul>
 </section>
-
+</details>
+    <div class="archive-start"><p class="stamp">EARLIER STUDY &nbsp; / &nbsp; 1차 실험</p>
+    <p>여기부터는 시뮬레이터가 외란 시점을 알려준 초기 실험이다. 검출기 없이 기준 동작의 시각을 바꿨을 때, 짧은 평가에서 놓친 낙상을 확인했다.</p></div>
     <section class="takeaway" aria-labelledby="takeaway-title">
-      <div class="takeaway-copy"><p class="stamp">DANCE2 / 1차 실험</p><h2 id="takeaway-title">평가를 끝내는 시각에 따라 <br>낙상 결과가 뒤집혔다</h2><p>40 ms 지연을 적용하면 외란 후 1.20초까지는 낙상이 줄었다. 클립 끝까지 관찰했을 때는 낙상이 늘고 원래 동작으로 복귀한 경우가 줄었다.</p></div>
+      <div class="takeaway-copy"><p class="stamp">DANCE2 / 40 ms 지연</p><h2 id="takeaway-title">평가를 끝내는 시각에 따라 <br>낙상 결과가 뒤집혔다</h2><p>40 ms 지연을 적용하면 외란 후 1.20초까지는 낙상이 줄었다. 클립 끝까지 관찰했을 때는 낙상이 늘고 원래 동작으로 복귀한 경우가 줄었다.</p></div>
       <dl><div><dt>−2.89%p</dt><dd>조기 낙상</dd></div><div><dt>+2.17%p</dt><dd>전체 낙상</dd></div><div><dt>−2.31%p</dt><dd>동작 복귀</dd></div></dl>
     </section>
     <div class="chapters">
@@ -214,7 +359,7 @@
 
       <section class="chapter" id="reproduce">
         <header><p class="stamp">REPRODUCIBILITY</p><h2>실험 보고서와 원자료</h2><p>재현 코드와 실행별 판정을 공개했다. 1차 실험은 시뮬레이터에서 외란 시점을 알려줬다. 후속 실험에는 IMU와 관절 신호로 외란을 검출하는 조건과 별도 Squat 추종기 평가를 추가했다.</p></header>
-        <ul class="downloads"><li><a href="Reference-Timing-Under-Pushes.pdf?v=author-20261207" download="Reference-Timing-Under-Pushes.pdf">Reference Timing Under Pushes <span>PDF</span></a></li><li><a href="assets/confirm.csv.gz" download>Dance2 확인 실험 <span>CSV.GZ</span></a></li><li><a href="assets/sensitivity.csv.gz" download>민감도 실험 <span>CSV.GZ</span></a></li><li><a href="https://github.com/jhyeong687/k1-motion-timing">재현 코드와 전체 실행 기록 <span>GitHub</span></a></li></ul>
+        <ul class="downloads"><li><a href="Push-Detection-and-Motion-Recovery-on-K1.pdf" download>Push Detection and Motion Recovery on K1 <span>PDF</span></a></li><li><a href="#contact-data">검출과 복귀 실험 실행별 기록 <span>JSONL.GZ ↑</span></a></li><li><a href="Reference-Timing-Under-Pushes.pdf?v=author-20261207" download="Reference-Timing-Under-Pushes.pdf">Reference Timing Under Pushes <span>PDF</span></a></li><li><a href="assets/confirm.csv.gz" download>Dance2 확인 실험 <span>CSV.GZ</span></a></li><li><a href="assets/sensitivity.csv.gz" download>민감도 실험 <span>CSV.GZ</span></a></li><li><a href="https://github.com/jhyeong687/k1-motion-timing">재현 코드와 전체 실행 기록 <span>GitHub</span></a></li></ul>
       </section>
     </div>
   </div>
